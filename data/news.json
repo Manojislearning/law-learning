@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T07:51:43Z",
+  "generatedAt": "2026-12-04T08:03:29Z",
   "items": [
     {
-      "id": "7931f3925cff9e9d",
-      "title": "Apple wins appeal against $502 million lump sum in UK patent dispute with Optis",
-      "url": "https://legal.economictimes.indiatimes.com/news/international/apple-wins-appeal-against-502-million-lump-sum-in-uk-patent-dispute-with-optis/136387085",
+      "id": "963c0380037fede3",
+      "title": "Pine Labs gets ₹73 crore tax demand, to appeal before ITAT",
+      "url": "https://legal.economictimes.indiatimes.com/news/corporate-business/pine-labs-gets-73-crore-tax-demand-to-appeal-before-itat/136442977",
       "source": "ET LegalWorld",
-      "publishedAt": "2026-12-02T18:06:08Z",
+      "publishedAt": "2026-12-04T06:22:55Z",
       "category": "Latest",
       "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136387085,imgsize-1216022,width-1200,height=627,overlay-etlegal,resizemode-75/international/apple-wins-appeal-against-502-million-lump-sum-in-uk-patent-dispute-with-optis.jpg",
-      "brief": "Apple on Wednesday overturned an order that it must pay US patent owner Optis $502 million plus interest for a patent licence, with the…"
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136442977,imgsize-34542,width-1200,height=627,overlay-etlegal,resizemode-75/corporate-business/pine-labs-gets-73-crore-tax-demand-to-appeal-before-itat.jpg",
+      "brief": "The demand comprises a tax liability of ₹64.68 crore and interest of ₹8.62 crore."
     },
     {
       "id": "5d34b34a8547db56",
@@ -111,39 +111,6 @@
       "priority": 1,
       "image": "https://etimg.etb2bimg.com/thumb/msid-136044254,imgsize-222841,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/centre-files-review-petition-in-sc-over-yes-bank-bonds-case.jpg",
       "brief": "The Central government has filed a petition in the Supreme Court seeking a review of the top court's October 15, 2026 judgment that set…"
-    },
-    {
-      "id": "492825ad7137b8ee",
-      "title": "Former SC judge Justice Rajesh Bindal takes charge as NCLAT Chairperson",
-      "url": "https://legal.economictimes.indiatimes.com/news/litigation/former-sc-judge-justice-rajesh-bindal-takes-charge-as-nclat-chairperson/136012783",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-11-20T04:06:15Z",
-      "category": "Supreme Court",
-      "priority": 1,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136012783,imgsize-62199,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/former-sc-judge-justice-rajesh-bindal-takes-charge-as-nclat-chairperson.jpg",
-      "brief": "Former Supreme Court judge Justice Rajesh Bindal on Thursday assumed charge as the Chairperson of the National Company Law Appellate Tribunal (NCLAT)."
-    },
-    {
-      "id": "af993cfc2d63d868",
-      "title": "Govt proposes amendments to CSR framework under companies law",
-      "url": "https://legal.economictimes.indiatimes.com/news/law-policy/govt-proposes-amendments-to-csr-framework-under-companies-law/136012758",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-11-20T04:05:27Z",
-      "category": "Legislation",
-      "priority": 1,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136012758,imgsize-124102,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/govt-proposes-amendments-to-csr-framework-under-companies-law.jpg",
-      "brief": "Besides, one-off events, financing of government schemes, corpus fund contributions and in-kind contributions of a company's own products, other than immediate disaster relief, are…"
-    },
-    {
-      "id": "0cd658ae93cee0fd",
-      "title": "Allied Blenders moves Bombay High Court against order terminating arbitration with Defence Ministry's CSD",
-      "url": "https://legal.economictimes.indiatimes.com/news/litigation/allied-blenders-moves-bombay-high-court-against-order-terminating-arbitration-with-defence-ministrys-csd/136012328",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-11-20T03:56:19Z",
-      "category": "Latest",
-      "priority": 1,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136012328,imgsize-90976,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/allied-blenders-moves-bombay-high-court-against-order-terminating-arbitration-with-defence-ministrys-csd.jpg",
-      "brief": "The company has filed an appeal under Section 37 of the Arbitration and Conciliation Act, 1996, challenging the arbitrator's finding that no arbitration agreement…"
     }
   ]
 }
