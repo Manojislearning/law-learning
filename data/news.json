@@ -1,7 +1,18 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-06T07:50:40Z",
+  "generatedAt": "2026-12-06T20:43:40Z",
   "items": [
+    {
+      "id": "ed346e5c418a5b50",
+      "title": "Glenmark USA settles antitrust litigation for USD 6.6 mn",
+      "url": "https://legal.economictimes.indiatimes.com/news/corporate-business/glenmark-usa-settles-antitrust-litigation-for-usd-6-6-mn/136501256",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-06T13:24:19Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136501256,imgsize-45226,width-1200,height=627,overlay-etlegal,resizemode-75/corporate-business/glenmark-usa-settles-antitrust-litigation-for-usd-6-6-mn.jpg",
+      "brief": "The settlement, payable in two instalments, is subject to court approval and aims to resolve the dispute and avoid uncertainty, Glenmark Pharmaceuticals said in…"
+    },
     {
       "id": "dedd5bfc1c0196d3",
       "title": "SEBI launches criminal proceedings against Avadhut Sathe Trading Academy, founder",
@@ -58,17 +69,6 @@
       "brief": "Amid the Opposition parties' concerns over the composition of the proposed Delimitation Commission, government sources indicated that with the panel being headed by a…"
     },
     {
-      "id": "fb23313dc04e7ca0",
-      "title": "Tata Sons board meeting to proceed on November 30 despite Tata Trusts' legal challenge",
-      "url": "https://legal.economictimes.indiatimes.com/news/regulators/tata-sons-board-meeting-to-proceed-on-november-30-despite-tata-trusts-legal-challenge/136238016",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-11-28T03:59:19Z",
-      "category": "Latest",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136238016,imgsize-47966,width-1200,height=627,overlay-etlegal,resizemode-75/regulators/tata-sons-board-meeting-to-proceed-on-november-30-despite-tata-trusts-legal-challenge.jpg",
-      "brief": "Tata Sons' shareholder charities sought to halt a board meeting in a fight over the chairman's re-election, while the Bombay High Court allowed for…"
-    },
-    {
       "id": "02e30f70bb74ff1b",
       "title": "Why India’s agentic AI boom needs both strong corporate governance and a light legal floor",
       "url": "https://legal.economictimes.indiatimes.com/news/law-policy/why-indias-agentic-ai-boom-needs-both-strong-corporate-governance-and-a-light-legal-floor/136148701",
@@ -89,17 +89,6 @@
       "priority": 1,
       "image": "https://etimg.etb2bimg.com/thumb/msid-136112340,imgsize-67404,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/cji-stresses-constitutional-morality-integrity-in-legal-profession.jpg",
       "brief": "CJI Kant was delivering the inaugural lecture of the colloquium series on Law, Society and Governance -- 'Dharmakshetra: The Path of Righteousness' -- at…"
-    },
-    {
-      "id": "cbc7181d3cbc276c",
-      "title": "RailTel bags Rs 27 crore order to develop AI-powered legal platform for Andhra Pradesh government",
-      "url": "https://legal.economictimes.indiatimes.com/news/law-policy/railtel-bags-rs-27-crore-order-to-develop-ai-powered-legal-platform-for-andhra-pradesh-government/136075880",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-11-22T13:45:00Z",
-      "category": "Latest",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136075880,imgsize-375038,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/railtel-bags-rs-27-crore-order-to-develop-ai-powered-legal-platform-for-andhra-pradesh-government.jpg",
-      "brief": "State-owned telecom and IT services company RailTel Corporation of India on Sunday announced that it has secured an order worth about Rs 27.03 crore…"
     }
   ]
 }
