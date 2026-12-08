@@ -108,7 +108,7 @@ async function run(){
   }
   { const ctx=await browser.newContext({viewport:{width:390,height:780},isMobile:true,hasTouch:true});await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
     const page=await ctx.newPage();await page.goto(base+"#torts",{waitUntil:"load"});
-    await page.locator(".tp .cw-title").waitFor();assert.equal(await page.locator(".tp").isVisible(),true,"#torts opens the path directly");
+    await page.locator(".tp .cw-title").waitFor();assert.equal(await page.locator(".tp[aria-label=\"Torts Path game\"]").isVisible(),true,"#torts opens the path directly");
     await ctx.close(); }
  }finally{await browser.close();server.close();}
 }

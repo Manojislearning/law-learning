@@ -1,3 +1,12 @@
+## Version 82 — BNS Path and Constitution Path
+
+**Games** now has two more Duolingo-style paths, built on the same engine as Torts Path (now reusable as `law-path-game.js`):
+
+- **BNS Path** (`#bnspath`) — Criminal Law–I, Unit I: what a crime is, BNS and jurisdiction, punishments, and the general exceptions (mistake, accident, necessity, child, insanity, intoxication, consent, threats, trifles, private defence). 7 lessons, 43 questions, 12 case briefs.
+- **Constitution Path** (`#conpath`) — Article 14: meaning, reasonable classification, classic and modern cases. 4 lessons, 22 questions, 11 case briefs.
+
+Each path has its own saved progress (`law-learning-bns-path-v1`, `law-learning-constitution-path-v1`, included in backups) and adds rank points like Torts Path. Content is written in our own simple words from Unit I/II class notes. Law Notes for BNS Unit I and Article 14 (Unit II) are no longer outlines.
+
 ## Version 81 — Case Book: every case is a link
 
 **Every case name anywhere in the app is now a link** (underlined, with ⓘ) — in Torts Path, Timelines, Law Notes, Marriage Law Cases, exam answers and more. Tapping it opens an exam-ready summary:
