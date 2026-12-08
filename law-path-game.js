@@ -1,4 +1,4 @@
-/* Law Paths v82 — the Torts Path game made reusable for more subjects (BNS, Constitution).
+/* Law Paths v82 (v83: mistakes practice) — the Torts Path game made reusable for more subjects (BNS, Constitution).
    Each entry in window.LAW_PATHS gets its own button in Games, its own saved progress key,
    its own #hash deep link and its own point ids. Same rules as Torts Path: units → lessons
    unlocked one by one, quick notes, mixed questions, 3 hearts, missed questions come back,
@@ -23,8 +23,8 @@ function day(offset){var d=new Date();d.setDate(d.getDate()+(offset||0));return 
 function load(){
  try{var v=JSON.parse(root.localStorage.getItem(KEY)||"{}")||{};
   return {done:v.done&&typeof v.done==="object"?v.done:{},xp:Number(v.xp)||0,streak:Number(v.streak)||0,lastDay:typeof v.lastDay==="string"?v.lastDay:"",
-   dayXp:Number(v.dayXp)||0,dayXpDate:typeof v.dayXpDate==="string"?v.dayXpDate:"",perfect:v.perfect&&typeof v.perfect==="object"?v.perfect:{}};}
- catch(e){return {done:{},xp:0,streak:0,lastDay:"",dayXp:0,dayXpDate:"",perfect:{}};}
+   dayXp:Number(v.dayXp)||0,dayXpDate:typeof v.dayXpDate==="string"?v.dayXpDate:"",perfect:v.perfect&&typeof v.perfect==="object"?v.perfect:{},weak:v.weak&&typeof v.weak==="object"?v.weak:{}};}
+ catch(e){return {done:{},xp:0,streak:0,lastDay:"",dayXp:0,dayXpDate:"",perfect:{},weak:{}};}
 }
 function save(){try{root.localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 var store=load();
@@ -46,12 +46,13 @@ function unlocked(i){return i===0||!!store.done[LESSONS[i-1].lesson.id];}
 function current(){for(var i=0;i<LESSONS.length;i++)if(!store.done[LESSONS[i].lesson.id])return i;return -1;}
 
 var entry=el("button",undefined,"w-level",chooser);entry.type="button";entry.setAttribute("data-path",P.id);
-el("strong",P.name,undefined,entry);el("span","→",undefined,entry).setAttribute("aria-hidden","true");
+el("strong",P.name,undefined,entry);var prog=el("small","","tp-entry-progress",entry);el("span","→",undefined,entry).setAttribute("aria-hidden","true");
+function showProg(){var d=LESSONS.filter(function(x){return store.done[x.lesson.id];}).length;prog.textContent=d+"/"+LESSONS.length+" lessons"+(d===LESSONS.length?" ✓":"");}
 var box=el("section",undefined,"cw tp");box.hidden=true;box.setAttribute("aria-label",P.name+" game");
 app.insertBefore(box,chooser.nextSibling);
 
 function open(){chooser.hidden=true;box.hidden=false;path();}
-function close(){box.hidden=true;chooser.hidden=false;}
+function close(){box.hidden=true;chooser.hidden=false;showProg();}
 entry.addEventListener("click",open);
 doc.addEventListener("click",function(e){
  if(!e.target.closest("#back-home")||location.hash!=="#words"||box.hidden)return;
@@ -80,7 +81,8 @@ function path(focusId){
  el("p",P.lead,"cw-lead",box);
  stats(box);
  var cur=current(),doneCount=LESSONS.filter(function(x){return store.done[x.lesson.id];}).length;
- if(doneCount)btn("Practise old lessons (+"+XP_PRACTICE+" XP)","cw-secondary tp-practise",box,practise);
+ var weakN=weakCount();
+ if(doneCount||weakN)btn((weakN?"Practise mistakes ("+weakN+")":"Practise old lessons")+" (+"+XP_PRACTICE+" XP)","cw-secondary tp-practise",box,practise);
  var focusEl=null;
  DATA.units.forEach(function(u,ui){
   var sec=el("section",undefined,"tp-unit",box);sec.setAttribute("aria-label","Unit "+(ui+1)+": "+u.title);
@@ -125,9 +127,13 @@ function startLesson(i){
  view={kind:"lesson",index:i,lesson:L.lesson,queue:L.lesson.qs.slice(),total:L.lesson.qs.length,right:0,hearts:HEARTS,mistakes:0,answered:0,firstTry:0,missed:[]};
  notes();
 }
+/* v83: missed questions are remembered per path and come first in practice until answered right. */
+var QKEY=new Map();LESSONS.forEach(function(x){x.lesson.qs.forEach(function(q,k){QKEY.set(q,x.lesson.id+"#"+k);});});
+function weakCount(){var n=0;QKEY.forEach(function(k){if(store.weak[k])n++;});return n;}
+function markWeak(q,wrong){var k=QKEY.get(q);if(!k)return;if(wrong)store.weak[k]=Math.min(3,(store.weak[k]||0)+1);else if(store.weak[k]){store.weak[k]--;if(!store.weak[k])delete store.weak[k];}save();}
 function practise(){
- var pool=[];LESSONS.forEach(function(x){if(store.done[x.lesson.id])x.lesson.qs.forEach(function(q){pool.push(q);});});
- var qs=shuffle(pool).slice(0,PRACTICE_SIZE);
+ var weak=[],pool=[];LESSONS.forEach(function(x){x.lesson.qs.forEach(function(q){if(store.weak[QKEY.get(q)])weak.push(q);else if(store.done[x.lesson.id])pool.push(q);});});
+ var qs=shuffle(weak).concat(shuffle(pool)).slice(0,PRACTICE_SIZE);
  view={kind:"practice",lesson:{id:"practice",title:"Practice"},queue:qs,total:qs.length,right:0,hearts:HEARTS,mistakes:0,answered:0,firstTry:0,missed:[]};
  ask();
 }
@@ -259,11 +265,11 @@ function match(c,q){
 function result(card,q,ok,answer,matched){
  view.answered++;
  if(matched){ /* A match is finished once all pairs are found; a slip only costs the perfect bonus. */
-  view.queue.shift();view.right++;if(ok)view.firstTry++;else view.mistakes++;
+  view.queue.shift();view.right++;if(ok)view.firstTry++;else view.mistakes++;markWeak(q,!ok);
  }else if(ok){
-  view.queue.shift();view.right++;if(view.missed.indexOf(q)<0)view.firstTry++;
+  view.queue.shift();view.right++;if(view.missed.indexOf(q)<0){view.firstTry++;markWeak(q,false);}
  }else{
-  view.mistakes++;view.hearts--;if(view.missed.indexOf(q)<0)view.missed.push(q);
+  view.mistakes++;view.hearts--;if(view.missed.indexOf(q)<0){view.missed.push(q);markWeak(q,true);}
   view.queue.push(view.queue.shift()); /* it comes back at the end */
  }
  var heartEl=box.querySelector(".tp-hearts");if(heartEl){heartEl.textContent="❤ "+view.hearts;heartEl.setAttribute("aria-label",view.hearts+" hearts left");if(!ok&&!matched)heartEl.classList.add("is-hit");}
@@ -335,9 +341,20 @@ function fromLink(){
 }
 if(root.LawAppCore&&root.LawAppCore.router)root.LawAppCore.router.subscribe(function(){if(location.hash==="#"+P.hash)fromLink();});
 fromLink();
+showProg();
 return {open:open,lessons:function(){return LESSONS.map(function(x){return x.lesson.id;});},store:function(){return store;}};
 }
 var made={};
 (root.LAW_PATHS||[]).forEach(function(P){if(P&&P.id&&P.data){var m=make(P);if(m)made[P.id]=m;}});
 root.LawPaths=made;
+/* Show progress on the Torts Path button too, so every lesson path looks the same in Games. */
+(function(){var btn=doc.querySelector('#w-chooser [data-torts]'),T=root.TORTS_PATH;if(!btn||!T||!Array.isArray(T.units))return;
+ var p=doc.createElement("small");p.className="tp-entry-progress";var arrow=btn.querySelector("span");btn.insertBefore(p,arrow);
+ function upd(){var done={};try{done=(JSON.parse(root.localStorage.getItem("law-learning-torts-path-v1")||"{}")||{}).done||{};}catch(e){}
+  var ids=[];T.units.forEach(function(u){(u.lessons||[]).forEach(function(l){ids.push(l.id);});});
+  var d=ids.filter(function(id){return done[id];}).length;p.textContent=d+"/"+ids.length+" lessons"+(d===ids.length?" ✓":"");}
+ upd();btn.addEventListener("click",function(){setTimeout(upd,0);});
+ if(root.LawAppCore&&root.LawAppCore.router)root.LawAppCore.router.subscribe(function(r){if(r==="words")upd();});
+ new MutationObserver(function(){if(!doc.getElementById("w-chooser").hidden)upd();}).observe(doc.getElementById("w-chooser"),{attributes:true,attributeFilter:["hidden"]});
+})();
 })(window);

@@ -1,5 +1,5 @@
 /* Network-first application worker: keep user data in localStorage, never cache stale navigations. */
-const CACHE = "law-learning-v82";
+const CACHE = "law-learning-v83";
 const ASSETS = [
   "./",
   "./index.html",
@@ -74,10 +74,12 @@ const ASSETS = [
   "./marriage-law-game.js?v=70",
   "./torts-path-data.js?v=78",
   "./torts-path-game.js?v=79",
-  "./torts-path.css?v=79",
+  "./torts-path.css?v=83",
   "./bns-path-data.js?v=82",
   "./constitution-path-data.js?v=82",
-  "./law-path-game.js?v=82",
+  "./contract-path-data.js?v=83",
+  "./family-path-data.js?v=83",
+  "./law-path-game.js?v=83",
   "./law-notes-view.js?v=77",
   "./law-notes.css?v=77",
   "./timelines-data.js?v=80",

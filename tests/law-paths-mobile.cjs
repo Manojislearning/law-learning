@@ -10,8 +10,8 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
  fs.readFile(f,(e,b)=>{if(e){res.writeHead(404);res.end();return;}res.writeHead(200,{"content-type":mime[path.extname(f)]||"application/octet-stream","cache-control":"no-store"});res.end(b);});});
 
 /* Answer the question on screen correctly. */
-async function answer(page,id){
- return page.evaluate((id)=>{
+async function answer(page,id,right=true){
+ return page.evaluate(([id,right])=>{
   const D=window.LAW_PATHS.find(p=>p.id===id).data,card=document.querySelector(".tp:not([hidden]) .tp-card");
   const qText=card.querySelector(".tp-q").textContent,label=card.querySelector(".cw-subject").textContent;
   const all=D.units.flatMap(u=>u.lessons.flatMap(l=>l.qs));
@@ -25,10 +25,11 @@ async function answer(page,id){
   const isFill=label==="Fill in the blank";
   const q=all.find(x=>isFill?x.t==="fill"&&qText.startsWith(x.q.split("___")[0])&&qText.endsWith(x.q.split("___")[1]):x.t!=="match"&&x.q===qText);
   const want=q.t==="tf"?(q.a?"True":"False"):q.o[q.a];
-  [...card.querySelectorAll(".tp-options .tp-option")].find(b=>b.textContent===want).click();
+  [...card.querySelectorAll(".tp-options .tp-option")].find(b=>right?b.textContent===want:b.textContent!==want).click();
   card.querySelector(".tp-check").click();
+  window.__lastQ=qText;
   return q.t;
- },id);
+ },[id,right]);
 }
 
 async function run(){
@@ -41,7 +42,7 @@ async function run(){
    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
    const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(base+"#home",{waitUntil:"load"});
-   for(const [id,name,units,key] of [["bns-path","BNS Path",2,"law-learning-bns-path-v1"],["constitution-path","Constitution Path",2,"law-learning-constitution-path-v1"]]){
+   for(const [id,name,units,key] of [["bns-path","BNS Path",2,"law-learning-bns-path-v1"],["constitution-path","Constitution Path",2,"law-learning-constitution-path-v1"],["contract-path","Contract Path",3,"law-learning-contract-path-v1"],["family-path","Family Law Path",3,"law-learning-family-path-v1"]]){
     await page.locator('#home-view [data-open="words"]').tap();
     await page.locator('#w-chooser [data-path="'+id+'"]').tap();
     const box=page.locator('.tp[aria-label="'+name+' game"]');
@@ -69,7 +70,30 @@ async function run(){
    assert.deepEqual(errors,[]);
    await ctx.close();
   }
-  for(const [hash,name] of [["bnspath","BNS Path"],["conpath","Constitution Path"]]){
+  /* v83: a missed question is remembered and comes first in practice. */
+  { const ctx=await browser.newContext({viewport:{width:390,height:780},isMobile:true,hasTouch:true,reducedMotion:"reduce"});await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
+    const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
+    await page.goto(base+"#contractpath",{waitUntil:"load"});
+    const box=page.locator('.tp[aria-label="Contract Path game"]');
+    await box.locator(".tp-node.is-current").tap();await box.getByRole("button",{name:"Start lesson →"}).tap();
+    let missed=null;
+    while(await box.locator(".tp-card").count()){
+     const label=await box.locator(".tp-card .cw-subject").textContent();
+     const wrong=!missed&&label!=="Tap the matching pairs";
+     await answer(page,"contract-path",!wrong);
+     if(wrong)missed=await page.evaluate(()=>window.__lastQ);
+     await box.locator(".tp-continue").tap();
+    }
+    await box.getByRole("button",{name:"Back to path"}).tap();
+    assert.match(await box.locator(".tp-practise").innerText(),/Practise mistakes \(1\)/);
+    await box.locator(".tp-practise").tap();
+    assert.equal(await box.locator(".tp-card .tp-q").textContent(),missed,"missed question comes first");
+    while(await box.locator(".tp-card").count()){await answer(page,"contract-path",true);await box.locator(".tp-continue").tap();}
+    await box.getByRole("button",{name:"Back to path"}).tap();
+    assert.match(await box.locator(".tp-practise").innerText(),/Practise old lessons/);
+    assert.deepEqual(errors,[]);
+    await ctx.close(); }
+  for(const [hash,name] of [["bnspath","BNS Path"],["conpath","Constitution Path"],["contractpath","Contract Path"],["familypath","Family Law Path"]]){
    const ctx=await browser.newContext({viewport:{width:390,height:780},isMobile:true,hasTouch:true});await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
    const page=await ctx.newPage();await page.goto(base+"#"+hash,{waitUntil:"load"});
    const box=page.locator('.tp[aria-label="'+name+' game"]');

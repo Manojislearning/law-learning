@@ -7,13 +7,14 @@ const read=f=>fs.readFileSync(new URL("../"+f,import.meta.url),"utf8");
 const ctx={window:{}};
 vm.runInNewContext(read("bns-path-data.js"),ctx);
 vm.runInNewContext(read("constitution-path-data.js"),ctx);
+vm.runInNewContext(read("contract-path-data.js"),ctx);
+vm.runInNewContext(read("family-path-data.js"),ctx);
 const PATHS=ctx.window.LAW_PATHS;
 
-test("BNS and Constitution paths are registered with their own keys, hashes and point ids",()=>{
- assert.equal(PATHS.length,2);
- assert.equal(PATHS.map(p=>p.id).join(","),"bns-path,constitution-path");
+test("all subject paths are registered with their own keys, hashes and point ids",()=>{
+ assert.equal(PATHS.map(p=>p.id).join(","),"bns-path,constitution-path,contract-path,family-path");
  const keys=new Set(PATHS.map(p=>p.key)),hashes=new Set(PATHS.map(p=>p.hash));
- assert.equal(keys.size,2);assert.equal(hashes.size,2);
+ assert.equal(keys.size,4);assert.equal(hashes.size,4);
  for(const p of PATHS){assert.ok(p.name&&p.short&&p.lead,p.id);assert.notEqual(p.key,"law-learning-torts-path-v1");assert.notEqual(p.hash,"torts");}
 });
 
@@ -48,7 +49,7 @@ test("every lesson has short notes and valid questions",()=>{
 });
 
 test("questions that name a case have a brief",()=>{
- const named=/ v [A-Z]|Mayer Hans George|Chirangi|Khora Ghasi|Sita Ram|Dudley|M'Naghten|Kanbi Kurji|Ulla Mahapatra|Yogendra|James Martin|Bhimdeo|Anwar Ali|Dalmia|Royappa|Maneka|Nargesh|Navtej|Joseph Shine|Shayara|Indra Sawhney|Young Lawyers/;
+ const named=/ v [A-Z]|Mayer Hans George|Chirangi|Khora Ghasi|Sita Ram|Dudley|M'Naghten|Kanbi Kurji|Ulla Mahapatra|Yogendra|James Martin|Bhimdeo|Anwar Ali|Dalmia|Royappa|Maneka|Nargesh|Navtej|Joseph Shine|Shayara|Indra Sawhney|Young Lawyers|Carlill|Lalman|Harvey|Boots|Felthouse|Bhagwandas|Durga Prasad|Chinnaya|Tweddle|Mohori|Chikham|Derry|Satyabrata|Hadley|Hochster|Yagnapurushdasji|Sarla Mudgal|Seema|Amardeep|Shilpa Sailesh|Gita Hariharan|Tulasamma|Vineeta/;
  for(const P of PATHS){
   const D=P.data;
   for(const u of D.units)for(const l of u.lessons)for(const q of l.qs){
@@ -66,14 +67,24 @@ test("key legal facts stay correct",()=>{
  assert.match(b,/never more than 3 months in total/);
  assert.match(c,/Nargesh Meerza \(1981\)/);
  assert.match(c,/bar on marriage in the first four years was upheld/);
+ const k=read("contract-path-data.js"),f=read("family-path-data.js");
+ assert.match(k,/Ahmedabad — where acceptance was heard/);
+ assert.match(f,/Groom 21, bride 18/);
 });
 
 test("paths are wired into the app, offline cache, backups and points",()=>{
  const sw=read("sw.js"),html=read("index.html"),view=read("law-path-game.js"),backup=read("backup-core.js");
- for(const f of ["./bns-path-data.js?v=82","./constitution-path-data.js?v=82","./law-path-game.js?v=82"])assert.ok(sw.includes(f)&&html.includes(f.slice(2)),f);
+ for(const f of ["./bns-path-data.js?v=82","./constitution-path-data.js?v=82","./contract-path-data.js?v=83","./family-path-data.js?v=83","./law-path-game.js?v=83"])assert.ok(sw.includes(f)&&html.includes(f.slice(2)),f);
  assert.ok(html.indexOf("bns-path-data.js")<html.indexOf("law-path-game.js"));
- assert.ok(html.indexOf("constitution-path-data.js")<html.indexOf("law-path-game.js"));
+ for(const d of ["constitution-path-data.js","contract-path-data.js","family-path-data.js"])assert.ok(html.indexOf(d)<html.indexOf("law-path-game.js"),d);
  for(const p of PATHS)assert.ok(backup.includes('"'+p.key+'"'),p.key);
  assert.match(view,/LawPoints\.award\(P\.id\+":"/);
  assert.doesNotMatch(view,/innerHTML|addEventListener\("hashchange"/);
+});
+
+test("missed questions are remembered and practised first",()=>{
+ const view=read("law-path-game.js");
+ assert.match(view,/weak:v\.weak&&typeof v\.weak==="object"\?v\.weak:\{\}/);
+ assert.match(view,/shuffle\(weak\)\.concat\(shuffle\(pool\)\)/);
+ assert.match(view,/Practise mistakes \("/);
 });

@@ -1,3 +1,10 @@
+## Version 83 — Contract Path, Family Law Path and mistakes practice
+
+- **Contract Path** (`#contractpath`) — Indian Contract Act, 1872: offer and acceptance, communication, consideration and privity, capacity, free consent, void agreements, discharge and frustration, damages and quasi-contracts. 8 lessons, 3 units, 15 case briefs.
+- **Family Law Path** (`#familypath`) — Hindu law: sources, schools, who is a Hindu, valid marriage, divorce and remedies, maintenance and dowry, joint family and succession, guardianship and adoption. 7 lessons, 3 units, 8 case briefs.
+- **Practise mistakes** — every lesson path now remembers the questions you got wrong. The practice button shows "Practise mistakes (N)" and asks those first until you get each right.
+- Path buttons in **Games** show your progress (for example "3/7 lessons").
+
 ## Version 82 — BNS Path and Constitution Path
 
 **Games** now has two more Duolingo-style paths, built on the same engine as Torts Path (now reusable as `law-path-game.js`):

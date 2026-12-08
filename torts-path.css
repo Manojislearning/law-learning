@@ -95,3 +95,6 @@ html.paper .tp-case-name{font-weight:700!important}
 html.paper .tp-case-link{font-weight:600!important}
 .tp-note-cases{margin:6px 0 4px;padding:10px 14px;border-radius:14px;background:#eef4fb}
 .tp-note-cases .tp-case-link{display:flex;min-height:44px}
+
+/* v83: lesson progress on path buttons in Games */
+.w-level .tp-entry-progress{font-size:.9rem;font-weight:600;color:var(--muted,#5b6472);opacity:1}
