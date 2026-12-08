@@ -1,443 +1,306 @@
-/* Lesson Scroll v85 — Law of Torts, lessons 2 to 20 (lesson 1 is in lesson-scroll-data.js).
-   Beginner stories in simple English, built only from the checked notes in torts-path-data.js.
-   Same card kinds as lesson-scroll-data.js. Study help, not legal advice. */
+/* Lesson Scroll v86 — Law of Torts, Units 1 and 2 (8 lessons), long beginner versions.
+   Method: meet each hard word slowly (say it, split it, remember it), see it in a local story,
+   compare look-alike words side by side, sort small stories, then the cases and the exam line.
+   Built from the checked notes in torts-path-data.js and the Case Book. Study help, not legal advice. */
 (function(root){
 "use strict";
 var S=root.LESSON_SCROLLS=root.LESSON_SCROLLS||{};
 Object.assign(S,{
 
-/* ───── Unit 1 ───── */
-u1l2:{title:"Injuria and Damnum",minutes:2,cards:[
- {k:"big",e:"🧩",h:"Injuria and Damnum",p:["Two Latin words. Once you get them, half of Unit 1 is easy.","Swipe up."]},
- {k:"reveal",h:"The two words",hint:"Tap each word",items:[
-  ["Injuria","Your legal right is broken. Example: someone stops you from voting."],
-  ["Damnum","You suffer a loss: money, comfort or health."]]},
- {k:"big",e:"🔑",h:"The big rule",p:["The court asks one question first: was a legal right broken?","Loss alone is not enough to sue."]},
- {k:"story",e:"🗳️",h:"Right broken, no loss",lines:[
-  "An officer wrongly stops Ashby from voting.",
-  "Ashby's candidate wins anyway. So Ashby lost nothing.",
-  "Still, Ashby can sue. His right to vote was broken.",
-  "This is injuria sine damno: injury to a right, without loss. Case: Ashby v White."]},
- {k:"story",e:"🏫",h:"Loss, but no right broken",lines:[
-  "A teacher opens a new school next to an old school.",
-  "Students move. The old school has to cut its fees.",
-  "The old school lost money, but no right was broken. Competition is allowed.",
-  "This is damnum sine injuria: loss without injury to a right. No case. (Gloucester Grammar School case.)"]},
- {k:"check",q:"Ramesh opens a tuition centre in Dharwad. Shankar's students join Ramesh. Can Shankar sue?",o:["No","Yes"],a:0,
-  yes:"Right. Shankar lost money, but no legal right was broken.",no:"Not quite. Loss alone is not enough. No legal right of Shankar was broken."},
- {k:"big",e:"🇮🇳",h:"An Indian example",p:["Bhim Singh, an MLA, was wrongly held by the police and missed the Assembly.","The Supreme Court gave him money as compensation. His liberty was broken."]},
- {k:"sort",h:"Side by side",hint:"Tap each card",items:[
-  ["✅","Injuria sine damno","Right broken, no loss. You CAN sue. (Ashby v White)"],
-  ["❌","Damnum sine injuria","Loss, no right broken. You CANNOT sue. (Gloucester case)"]]},
- {k:"exam",h:"Write this in your exam",line:"In tort, the plaintiff must show that a legal right was violated. Injuria sine damno is actionable (Ashby v White); damnum sine injuria is not (Gloucester Grammar School case).",tip:"Then add one example from daily life in your own words."},
+/* ═════════════ UNIT 1 — BASICS OF TORT ═════════════ */
+u1l1:{title:"What is a tort?",cards:[
+ {k:"big",e:"⚖️",h:"What is a tort?",p:["No law background needed. We go slowly, one idea per screen.","Three parts: the story, the words, the exam answer.","Swipe up to start."]},
+ {k:"chapter",n:"Part 1",h:"A story first",p:"Law is easier when you see it happen."},
+ {k:"story",e:"🛵",tag:"Jayanagar, Bengaluru",h:"Ravi and Suresh",lines:[
+  "Ravi rides his bike fast and carelessly through a narrow road.",
+  "He crashes into Suresh's parked car. 💥",
+  "The bumper is broken. Suresh pays ₹20,000 at the garage.",
+  "Suresh is angry: “Ravi damaged my car. Why should I pay?”"]},
+ {k:"think",q:"Ravi has not committed a big crime like theft. He also broke no agreement with Suresh. So can Suresh do anything?",a:"Yes. Ravi did a wrong to Suresh, one person to another. Suresh can file a case in a civil court and ask Ravi to pay. That kind of wrong is called a tort."},
+ {k:"big",e:"👉",h:"So, what is a tort?",p:["A tort is a civil wrong done by one person to another.","The person hurt can go to court and ask for money."]},
+ {k:"chapter",n:"Part 2",h:"The words, slowly",p:"Each new word gets its own screen."},
+ {k:"word",w:"Tort",say:"TORT (rhymes with 'short')",parts:[["tortum","Latin: twisted"]],means:"A civil wrong between people.",ex:"Same root as 'torture' and 'torque' — both are about twisting.",hook:"Tort = TWISTED behaviour. Straight behaviour hurts nobody; twisted behaviour does."},
+ {k:"word",w:"Civil wrong",say:"SI-vil wrong",parts:[["civil","between citizens"],["wrong","harm to someone"]],means:"A wrong where the person hurt sues for money, not the State for punishment.",hook:"Civil = Citizen vs Citizen."},
+ {k:"reveal",h:"Two people in every case",hint:"Tap each word",items:[
+  ["Plaintiff (PLAIN-tiff)","The person who files the case. Here: Suresh. Think: he 'complains' — plaintiff sounds like 'complaint'."],
+  ["Defendant (de-FEN-dant)","The person who is sued. Here: Ravi. He has to 'defend' himself."]]},
+ {k:"word",w:"Damages",say:"DAM-ij-iz",parts:[["damage","harm, loss"],["-s","plural"]],means:"Money the court orders the wrongdoer to pay.",ex:"Suresh asks for ₹20,000 damages.",hook:"Damage (no s) = the harm. Damages (with s) = the money for the harm."},
+ {k:"trap",wrong:"Damage and damages mean the same thing.",right:"Damage = the harm (a broken bumper). Damages = the money the court gives for it (₹20,000)."},
+ {k:"word",w:"Unliquidated",say:"un-LIK-wi-day-tid",parts:[["un","not"],["liquidated","fixed, settled"]],means:"Not fixed in advance. The judge decides the amount.",hook:"Liquid money is ready in hand. UN-liquidated = not ready, the judge has to work it out."},
+ {k:"compare",h:"Fixed or not fixed?",cols:["Liquidated","Unliquidated"],rows:[
+  ["Amount decided","Before, by the parties","Later, by the judge"],
+  ["Example","Contract says: delay = ₹500 a day","Tort: the judge decides Suresh's ₹20,000"],
+  ["Usually found in","Contracts","Torts"]],tip:"Tort damages are unliquidated."},
+ {k:"chapter",n:"Part 3",h:"Tort, crime or contract?",p:"The three are cousins. Learn the difference once and you have it for life."},
+ {k:"compare",h:"Three kinds of wrongs",cols:["Tort","Crime","Contract"],rows:[
+  ["Wrong against","A person","Society, the State","A party to a promise"],
+  ["Who files the case","The person hurt","The State (police)","The other party"],
+  ["What the court gives","Money (damages)","Punishment: jail, fine","Damages for the broken promise"],
+  ["Example","Careless bike crash","Theft of a phone","Builder misses the agreed date"]],tip:"Ask two questions: who files, and what do they get?"},
+ {k:"story",e:"👋",h:"One act, two cases",lines:[
+  "In an argument, Ravi slaps Suresh.",
+  "Crime: the State can prosecute Ravi for causing hurt.",
+  "Tort: Suresh can also sue Ravi for money. This tort is called battery.",
+  "So one act can be both a crime and a tort. Two different courts, two different results."]},
+ {k:"bucket",h:"Sort them",hint:"Tap Tort or Crime for each",bins:["Tort (sue for money)","Crime (State punishes)"],items:[
+  ["A neighbour's loud factory spoils your sleep. You want money and an order to stop.",0,"A private wrong to you: a tort (nuisance)."],
+  ["The police file a case against a man for stealing a phone.",1,"The State prosecutes: a crime."],
+  ["A careless driver hits your car. You sue for repair costs.",0,"You sue for money: a tort (negligence)."],
+  ["The State prosecutes a man for murder.",1,"The State prosecutes and punishes: a crime."]]},
+ {k:"check",q:"In a tort case, who files the case?",o:["The person who was hurt","The police"],a:0,
+  yes:"Right. In a tort, the person who suffered files the case.",no:"Not this time. The police and the State file crime cases. In a tort, the person who suffered files it."},
+ {k:"check",q:"In tort, who decides how much money is paid?",o:["The court","It is fixed before"],a:0,
+  yes:"Correct. That is why tort damages are called unliquidated.",no:"Not quite. In tort, the court decides the amount, so the damages are unliquidated."},
+ {k:"chapter",n:"Part 4",h:"Write it in the exam"},
+ {k:"exam",h:"The definition to learn",line:"Section 2(m) of the Limitation Act, 1963: “tort” means a civil wrong which is not exclusively a breach of contract or breach of trust.",tip:"Write this first. Then explain it in your own words."},
+ {k:"reveal",h:"A full answer in 4 steps",hint:"Tap each step",items:[
+  ["1. Define","Give the s.2(m) definition."],
+  ["2. Explain","A civil wrong; the injured person sues; the court gives unliquidated damages."],
+  ["3. Compare","A short table: tort vs crime vs contract."],
+  ["4. Example","Ravi's careless bike crash, in your own words."]]},
+ {k:"end",h:"In one line",line:"Tort = a civil wrong → the person hurt sues → the court decides the damages."}
+]},
+
+u1l2:{title:"Injuria and Damnum",cards:[
+ {k:"big",e:"🧩",h:"Injuria and Damnum",p:["These two Latin words confuse almost every first-year student.","We will take them very slowly. By the end, you will never mix them up."]},
+ {k:"chapter",n:"Part 1",h:"Word one: Injuria",p:"First one word, then the other, then both together."},
+ {k:"word",w:"Injuria",say:"in-JOO-ree-uh",parts:[["in","not"],["jus / juris","right, law"]],means:"A wrong to your LEGAL RIGHT. Something the law says should not be done to you.",ex:"Stopping a voter from voting is injuria — his right to vote is broken.",hook:"Injuria sounds like INJURY. Think: an injury to your RIGHT, not to your body."},
+ {k:"trap",wrong:"Injuria means a physical injury, like a cut or a broken leg.",right:"Injuria means a legal injury — your right was broken. You may not be hurt at all."},
+ {k:"word",w:"Damnum",say:"DAM-num",parts:[["damnum","Latin: loss"]],means:"LOSS or harm you actually suffer — money, comfort, health.",ex:"A shop losing customers suffers damnum.",hook:"Damnum sounds like DAMAGE. Damnum = damage = loss."},
+ {k:"compare",h:"The two words side by side",cols:["Injuria","Damnum"],rows:[
+  ["Simple meaning","Your right is broken","You suffer a loss"],
+  ["Sounds like","Injury (to a right)","Damage (to your pocket)"],
+  ["Question it answers","Did the law protect this?","Did I lose something?"]],tip:"Injuria = Is it Illegal? Damnum = Did I lose?"},
+ {k:"word",w:"Sine",say:"SY-nee (some say SEE-nay)",parts:[["sine","Latin: without"]],means:"Without.",hook:"Sine = without. The French 'sans' and the English 'sans-serif' come from the same idea."},
+ {k:"chapter",n:"Part 2",h:"The reading trick",p:"Read each phrase left to right, like a sentence."},
+ {k:"story",e:"🔑",h:"How to read the phrases",lines:[
+  "The FIRST word is what you HAVE.",
+  "'Sine' means WITHOUT.",
+  "The LAST word is what is MISSING.",
+  "So: Injuria sine damno = injury to a right WITHOUT loss. Damnum sine injuria = loss WITHOUT injury to a right."]},
+ {k:"word",w:"Injuria sine damno",say:"in-JOO-ree-uh SY-nee DAM-no",parts:[["injuria","right broken"],["sine","without"],["damno","loss"]],means:"Your right was broken, but you lost nothing. You CAN sue.",hook:"Right broken = enough. The court protects rights, even without loss."},
+ {k:"word",w:"Damnum sine injuria",say:"DAM-num SY-nee in-JOO-ree-uh",parts:[["damnum","loss"],["sine","without"],["injuria","right broken"]],means:"You lost something, but no right was broken. You CANNOT sue.",hook:"Only loss = not enough. Life has many losses the law does not pay for."},
+ {k:"compare",h:"The final comparison",cols:["Injuria sine damno","Damnum sine injuria"],rows:[
+  ["Right broken?","Yes ✅","No ❌"],
+  ["Loss suffered?","No","Yes"],
+  ["Can you sue?","YES","NO"],
+  ["Famous case","Ashby v White","Gloucester School case"]],tip:"Whichever phrase STARTS with injuria wins. Starts with damnum? Loses."},
+ {k:"chapter",n:"Part 3",h:"The cases",p:"One case for each phrase."},
+ {k:"casecard",id:"ashby",line:"A voter was wrongly stopped from voting. His candidate won anyway, so he lost nothing. Could he still sue?"},
+ {k:"casecard",id:"gloucester",line:"A new school opened next door, and the old school lost its students and fees. Could it sue the new teacher?"},
+ {k:"casecard",id:"bhimsingh",line:"An MLA was wrongly kept by the police and missed the Assembly. What did the Supreme Court do?"},
+ {k:"chapter",n:"Part 4",h:"Practise"},
+ {k:"bucket",h:"Can they sue?",bins:["Can sue (injuria)","Cannot sue (only damnum)"],items:[
+  ["Ramesh opens a tuition centre in Dharwad. Shankar's students move to Ramesh.",1,"Loss, but competition breaks no right."],
+  ["A clerk wrongly refuses Kavya's valid vote. Her candidate still wins.",0,"Her right to vote was broken. Loss is not needed."],
+  ["Lakshmi walks through your empty field without permission. Nothing is damaged.",0,"Your right over your land was broken (trespass)."],
+  ["A new mall opens and your small shop's sales drop.",1,"Loss from lawful competition: no right broken."]]},
+ {k:"check",q:"Loss without violation of a legal right is called…",o:["Damnum sine injuria","Injuria sine damno"],a:0,
+  yes:"Correct. Loss first, then 'without' injury to a right.",no:"Not quite. Read left to right: damnum (loss) sine (without) injuria (right broken)."},
+ {k:"check",q:"In injuria sine damno, must the plaintiff prove money loss?",o:["No","Yes"],a:0,
+  yes:"Right. Breaking the right is enough.",no:"Not quite. 'Sine damno' means without loss. No loss is needed."},
+ {k:"exam",h:"Write this in your exam",line:"In tort, the plaintiff must show that a legal right was violated. Injuria sine damno (violation of a legal right without loss) is actionable — Ashby v White. Damnum sine injuria (loss without violation of a legal right) is not actionable — Gloucester Grammar School case.",tip:"Draw the comparison table. Examiners love it."},
  {k:"end",h:"In one line",line:"Right broken = you can sue. Only loss = you cannot."}
 ]},
 
-u1l3:{title:"Malice, motive and intention",minutes:2,cards:[
- {k:"big",e:"🤔",h:"Does a bad motive matter?",p:["Motive = the reason why you do something.","In tort, the answer is usually: no."]},
- {k:"big",e:"⚖️",h:"The rule",p:["A lawful act does not become a tort just because the motive is bad.","And a wrong act is not excused just because the motive is good."]},
- {k:"story",e:"💧",h:"The Pickles story",lines:[
-  "Water flowed under Pickles' land into the town's reservoir.",
-  "Pickles dug on his own land and cut off the water.",
-  "His aim: force the town to buy his land at a high price.",
-  "Bad motive. But digging on his own land was lawful. Not liable. (Bradford Corporation v Pickles)"]},
- {k:"check",q:"A man does a lawful act only to trouble his neighbour. Is it a tort just because of the bad motive?",o:["No","Yes"],a:0,
-  yes:"Correct. Generally motive does not matter in tort.",no:"Not quite. A lawful act stays lawful even with a bad motive."},
- {k:"reveal",h:"Words to know",hint:"Tap each word",items:[
-  ["Malice","A bad or wrongful motive, like spite."],
-  ["Intention","What you mean to do by your act."]]},
- {k:"big",e:"⚠️",h:"Where malice DOES matter",p:["A few torts need malice, like malicious prosecution.","In defamation, malice can defeat some defences."]},
- {k:"exam",h:"Write this in your exam",line:"Generally, motive is irrelevant in tort: a lawful act does not become unlawful because of a bad motive (Bradford Corporation v Pickles). Malice is relevant in a few torts, such as malicious prosecution.",tip:"Add: a good motive does not excuse a wrongful act."},
- {k:"end",h:"In one line",line:"In tort, judge the act, not the motive — except in a few torts like malicious prosecution."}
+u1l3:{title:"Malice, motive and intention",cards:[
+ {k:"big",e:"🤔",h:"Does a bad heart make a bad act?",p:["If you do a lawful act for a bad reason, is it a tort?","In tort, the usual answer is: no. Let us see why."]},
+ {k:"chapter",n:"Part 1",h:"Three words that sound alike"},
+ {k:"word",w:"Motive",say:"MOH-tiv",parts:[["movere","Latin: to move"]],means:"The REASON why you act — what moves you.",ex:"Pickles dug on his land. His motive: to get a high price.",hook:"Motive = what MOVES you. The 'why'."},
+ {k:"word",w:"Intention",say:"in-TEN-shun",parts:[["intendere","Latin: to aim at"]],means:"What you MEAN to do by your act — your aim.",ex:"Pickles intended to cut off the water.",hook:"Intention = what you AIM at. The 'what'."},
+ {k:"word",w:"Malice",say:"MAL-iss",parts:[["malus","Latin: bad"]],means:"A bad or spiteful motive.",ex:"Same root as 'malpractice' and 'malfunction'.",hook:"Mal = bad (as in malfunction). Malice = a bad motive."},
+ {k:"compare",h:"Motive vs intention",cols:["Intention","Motive"],rows:[
+  ["Question","What did you aim to do?","Why did you do it?"],
+  ["Pickles","To cut off the water","To force a high price"],
+  ["Matters in tort?","Sometimes","Usually not"]],tip:"Intention = WHAT. Motive = WHY."},
+ {k:"chapter",n:"Part 2",h:"The rule"},
+ {k:"big",e:"⚖️",h:"The general rule",p:["A lawful act does not become a tort because of a bad motive.","And a wrongful act is not excused by a good motive."]},
+ {k:"casecard",id:"bradford",line:"Pickles cut off the town's water by digging on his own land — only to force them to buy his land. Was it a tort?"},
+ {k:"think",q:"Rahul plants tall trees on his own land only to block his neighbour's view. No law forbids such trees. Is it a tort?",a:"Generally no. Planting trees on your own land is lawful. A spiteful motive does not change a lawful act into a tort — the same idea as Pickles."},
+ {k:"trap",wrong:"A good motive makes a wrong act okay.",right:"No. Taking your neighbour's bike without asking is still a wrong, even if you meant to take a sick friend to hospital."},
+ {k:"chapter",n:"Part 3",h:"Where malice DOES matter"},
+ {k:"reveal",h:"The exceptions",hint:"Tap each one",items:[
+  ["Malicious prosecution","You must prove the defendant acted with malice when he started a false criminal case."],
+  ["Defamation","Proof of malice can defeat defences like fair comment and qualified privilege."]]},
+ {k:"bucket",h:"Does the motive change the result?",bins:["No, motive ignored","Yes, malice matters"],items:[
+  ["A man lawfully digs a well on his land to annoy his neighbour.",0,"Lawful act; motive ignored (like Pickles)."],
+  ["A man files a false police case against his rival, out of spite.",1,"Malicious prosecution needs malice."],
+  ["A shop cuts prices to win customers from a rival.",0,"Lawful competition; motive does not matter."]]},
+ {k:"check",q:"In Bradford Corporation v Pickles, why was Pickles not liable?",o:["He did a lawful act on his own land","He had a good motive"],a:0,
+  yes:"Correct. His act was lawful; his bad motive did not change that.",no:"Not quite. His motive was bad. He won because the act itself was lawful."},
+ {k:"exam",h:"Write this in your exam",line:"Generally, motive is irrelevant in tort: a lawful act does not become unlawful because of a bad motive (Bradford Corporation v Pickles), and a wrongful act is not excused by a good motive. Malice is relevant in a few torts, such as malicious prosecution and defamation.",tip:"Define motive and intention first, then the rule, then the exceptions."},
+ {k:"end",h:"In one line",line:"Judge the act, not the motive — except in a few torts like malicious prosecution."}
 ]},
 
-u1l4:{title:"Remedies in tort",minutes:2,cards:[
- {k:"big",e:"🩹",h:"What can the court give?",p:["A remedy = what the law gives you when you are wronged.","Three remedies: damages, injunction, self-help."]},
- {k:"big",e:"💰",h:"1. Damages",p:["Money for the harm. This is the main remedy in tort."]},
- {k:"reveal",h:"Four kinds of damages",hint:"Tap each one",items:[
-  ["Compensatory","To cover the real loss. Car repair cost, hospital bill."],
-  ["Nominal","A very small amount, just to say: your right was broken."],
-  ["Contemptuous","A very small amount because the court does not like the plaintiff's own conduct."],
-  ["Exemplary","Extra money to punish a very bad defendant."]]},
- {k:"check",q:"The court gives ₹1 to show the plaintiff's right was broken, though he lost nothing. Which damages?",o:["Nominal","Exemplary"],a:0,
-  yes:"Right. Nominal damages recognise the right.",no:"Not this one. Exemplary damages punish. Here the tiny amount only recognises the right: nominal."},
- {k:"big",e:"🛑",h:"2. Injunction",p:["A court order to do, or not to do, something.","Example: stop playing loud music at night."]},
- {k:"sort",h:"Two kinds of injunction",hint:"Tap each card",items:[
-  ["⏳","Temporary","Given during the case, till it is decided."],
-  ["📌","Permanent","Given at the end of the case."]]},
- {k:"big",e:"✋",h:"3. Self-help",p:["Sometimes you can act yourself: remove a nuisance, re-enter your land, take back your goods.","But never use more force than needed."]},
- {k:"exam",h:"Write this in your exam",line:"Remedies in tort are judicial (damages and injunction) and extra-judicial (self-help, such as abatement of nuisance, re-entry on land and recaption of goods).",tip:"List the four kinds of damages with one line each."},
- {k:"end",h:"In one line",line:"Remedies = damages (money) + injunction (court order) + self-help (careful)."}
+u1l4:{title:"Remedies in tort",cards:[
+ {k:"big",e:"🩹",h:"What does the court give?",p:["A wrong has happened. Now what?","A remedy is what the law gives you to set things right."]},
+ {k:"word",w:"Remedy",say:"REM-uh-dee",parts:[["re","again"],["mederi","to heal"]],means:"What the law gives to set right a wrong.",hook:"A medicine REMEDY heals the body. A legal remedy heals the wrong."},
+ {k:"sort",h:"Three remedies",hint:"Tap each card",items:[
+  ["💰","Damages","Money for the harm. The main remedy."],
+  ["🛑","Injunction","A court order to do or stop doing something."],
+  ["✋","Self-help","You act yourself, carefully, without going to court."]]},
+ {k:"chapter",n:"Part 1",h:"Four kinds of damages",p:"Each has a different purpose. Learn the purpose, not just the name."},
+ {k:"word",w:"Compensatory damages",say:"com-PEN-sa-tor-ee",parts:[["compensate","make up for"]],means:"Money to cover the real loss.",ex:"Hospital bills and lost wages after an accident.",hook:"Compensatory = Covers the loss."},
+ {k:"word",w:"Nominal damages",say:"NOM-in-ul",parts:[["nomen","Latin: name"]],means:"A tiny amount, just to say: your right was broken.",ex:"₹1 to a voter who was stopped but lost nothing.",hook:"Nominal = in NAME only. The money is small; the message is big."},
+ {k:"word",w:"Contemptuous damages",say:"con-TEMP-choo-us",parts:[["contempt","looking down on"]],means:"A tiny amount because the court dislikes the plaintiff's own conduct.",ex:"He won on paper, but behaved badly himself.",hook:"Contemptuous = the court shows CONTEMPT for the plaintiff."},
+ {k:"word",w:"Exemplary damages",say:"ig-ZEM-pla-ree",parts:[["example","a lesson for others"]],means:"Extra money to punish a very bad defendant and warn others.",ex:"Also called punitive damages.",hook:"Exemplary = make an EXAMPLE of him."},
+ {k:"compare",h:"Nominal vs contemptuous",cols:["Nominal","Contemptuous"],rows:[
+  ["Amount","Very small","Very small"],
+  ["Why small?","No real loss","Plaintiff behaved badly"],
+  ["Court's feeling","Your right matters","We don't like you"]],tip:"Both tiny. The REASON is different."},
+ {k:"bucket",h:"Which damages?",bins:["Nominal","Exemplary"],items:[
+  ["A right was broken but there was no loss. Court gives ₹1.",0,"Only recognising the right."],
+  ["A company knowingly sold poison food. Court adds a big extra sum to punish.",1,"Extra money to punish and warn."],
+  ["A trespasser walked across an empty field. Court gives a token sum.",0,"No loss, right recognised."]]},
+ {k:"chapter",n:"Part 2",h:"Injunction"},
+ {k:"word",w:"Injunction",say:"in-JUNK-shun",parts:[["injungere","Latin: to order"]],means:"A court order to do, or not to do, something.",ex:"'Stop the loud music after 10 pm.'",hook:"Injunction = the court INSTRUCTS."},
+ {k:"compare",h:"Two kinds of injunction",cols:["Temporary","Permanent"],rows:[
+  ["When","During the case","At the end of the case"],
+  ["Lasts","Till the case is decided","For good"],
+  ["Purpose","Stop harm while we wait","Final relief"]]},
+ {k:"chapter",n:"Part 3",h:"Self-help"},
+ {k:"reveal",h:"Three kinds of self-help",hint:"Tap each one",items:[
+  ["Abatement of nuisance","Removing the nuisance yourself — e.g. cutting a branch that hangs over your wall."],
+  ["Re-entry on land","Peacefully going back onto your own land."],
+  ["Recaption of goods","Taking back your own goods from someone who took them."]]},
+ {k:"trap",wrong:"Self-help means I can use any force to get my things back.",right:"Only reasonable force — never more than needed."},
+ {k:"check",q:"The court orders a factory to stop making noise at night. Which remedy?",o:["Injunction","Damages"],a:0,
+  yes:"Right. An order to stop is an injunction.",no:"Not quite. Damages are money. An order to stop is an injunction."},
+ {k:"exam",h:"Write this in your exam",line:"Remedies in tort are judicial — damages (compensatory, nominal, contemptuous, exemplary) and injunction (temporary or permanent) — and extra-judicial, i.e. self-help: abatement of nuisance, re-entry on land and recaption of goods, using only reasonable force.",tip:"Give one line on each kind of damages."},
+ {k:"end",h:"In one line",line:"Money (damages), an order (injunction), or careful self-help."}
 ]},
 
-/* ───── Unit 2 ───── */
-u2l1:{title:"Volenti non fit injuria",minutes:2,cards:[
- {k:"big",e:"🙋",h:"Volenti non fit injuria",p:["Meaning: to a willing person, no injury is done.","If you freely agree to a risk, you cannot sue later."]},
- {k:"story",e:"🏏",h:"Think of a cricket match",lines:[
-  "You go to watch a match from the stands.",
-  "A ball hits you in the normal course of the game.",
-  "You knew this could happen and chose to sit there.",
-  "So you cannot sue. You accepted the risk."]},
- {k:"story",e:"🏎️",h:"The real case",lines:[
-  "Hall paid to watch a car race.",
-  "Two cars touched. One flew into the crowd and hurt him.",
-  "The court said: spectators accept this risk. Not liable.",
-  "Case: Hall v Brooklands Auto Racing Club."]},
- {k:"big",e:"⚠️",h:"Knowing is not agreeing",p:["Only knowing about a risk is not enough.","The person must freely agree to it."]},
- {k:"story",e:"🪨",h:"The quarry worker",lines:[
-  "Smith drilled rocks. A crane swung stones over his head.",
-  "He knew about it, but he never agreed to the danger.",
-  "A stone fell and hurt him. Employer liable.",
-  "Case: Smith v Baker."]},
- {k:"check",q:"A worker knows about a danger at work but never agreed to it. Can the employer use volenti?",o:["No","Yes"],a:0,
-  yes:"Correct. Knowledge is not consent (Smith v Baker).",no:"Not quite. Only knowing is not agreeing. Volenti fails (Smith v Baker)."},
- {k:"story",e:"🐎",h:"Rescuers are protected",lines:[
-  "Horses ran wild on a busy street.",
-  "A policeman ran to stop them and got hurt.",
-  "Volenti did not apply. A rescuer is not treated as a willing person.",
-  "Case: Haynes v Harwood."]},
- {k:"exam",h:"Write this in your exam",line:"Volenti non fit injuria: a person who freely consents to a risk cannot claim damages for harm from it. Consent must be free; mere knowledge is not enough (Smith v Baker). The defence does not apply to rescuers (Haynes v Harwood).",tip:"Use Hall v Brooklands as the main example."},
- {k:"end",h:"In one line",line:"Freely agreed to the risk = no case. Only knew about it = still a case."}
+/* ═════════════ UNIT 2 — DEFENCES, VICARIOUS AND STATE LIABILITY ═════════════ */
+u2l1:{title:"Volenti non fit injuria",cards:[
+ {k:"big",e:"🙋",h:"You agreed to it",p:["If you freely agree to a risk, can you complain later?","This defence has a long Latin name. We will break it into pieces."]},
+ {k:"word",w:"Defence",say:"de-FENCE",parts:[["defend","protect"]],means:"A reason the defendant gives so that he is not liable.",hook:"Like a fence around the defendant."},
+ {k:"chapter",n:"Part 1",h:"Break the Latin"},
+ {k:"word",w:"Volenti non fit injuria",say:"vo-LEN-tee non fit in-JOO-ree-uh",parts:[["volenti","to a willing person"],["non fit","is not done"],["injuria","legal injury"]],means:"To a willing person, no legal injury is done.",ex:"You agreed to the risk, so you cannot sue for it.",hook:"VOLENTI sounds like VOLUNTEER. A volunteer chose it — so no complaint."},
+ {k:"story",e:"🏏",tag:"Chinnaswamy Stadium",h:"A cricket picture",lines:[
+  "Kavya buys a ticket and sits near the boundary.",
+  "A big six comes flying and hits her shoulder.",
+  "She knew balls fly into the stands and still chose to sit there.",
+  "She accepted that risk. She cannot sue the players."]},
+ {k:"reveal",h:"Two ways to agree",hint:"Tap each",items:[
+  ["Express consent","You say or sign it: 'I agree to the risk.'"],
+  ["Implied consent","Your conduct shows it, like buying a ticket to watch a risky sport."]]},
+ {k:"casecard",id:"hall",line:"A spectator at a car race was hurt when a car flew into the crowd. Could he sue the club?"},
+ {k:"chapter",n:"Part 2",h:"Knowing is NOT agreeing",p:"The most important point in this lesson."},
+ {k:"trap",wrong:"If you knew about the danger, you agreed to it.",right:"Knowing a risk is not the same as freely agreeing to it."},
+ {k:"word",w:"Scienti non fit injuria",say:"SY-en-tee non fit in-JOO-ree-uh",parts:[["scienti","to one who knows"],["non fit injuria","no injury is done"]],means:"'To one who KNOWS, no injury is done' — this is NOT the law.",hook:"SCIENTI = SCIENCE = knowledge. Knowledge alone is not consent."},
+ {k:"casecard",id:"smithbaker",line:"A quarry worker knew stones swung over his head. One fell on him. Had he agreed to the risk?"},
+ {k:"compare",h:"Hall vs Smith",cols:["Hall v Brooklands","Smith v Baker"],rows:[
+  ["Knew the risk?","Yes","Yes"],
+  ["Freely agreed?","Yes, by buying a ticket","No, he needed the job"],
+  ["Result","Not liable","Employer liable"]],tip:"Same knowledge, different freedom."},
+ {k:"chapter",n:"Part 3",h:"Rescuers"},
+ {k:"casecard",id:"haynes",line:"A policeman ran into the path of bolting horses to save people, and got hurt. Did he 'agree' to the risk?"},
+ {k:"big",e:"🦸",h:"The rescue rule",p:["A rescuer acts from duty or kindness, not free choice of risk.","So volenti does not apply to rescuers."]},
+ {k:"bucket",h:"Does volenti work?",bins:["Yes, defence works","No, still liable"],items:[
+  ["A boxer is hurt by a fair punch in a match.",0,"He agreed to normal blows in the sport."],
+  ["A worker knew a machine was unsafe but had to keep working.",1,"Knowledge is not free consent (Smith v Baker)."],
+  ["A passer-by is hurt while pulling a child away from a runaway lorry.",1,"Rescuers are not treated as volunteers."],
+  ["A spectator is hit by a normal ball in the stands.",0,"Normal risk of the game, accepted."]]},
+ {k:"check",q:"Volenti non fit injuria means…",o:["To a willing person, no injury is done","No injury without loss"],a:0,
+  yes:"Correct.",no:"Not quite. That is the idea of damnum. Volenti = to a willing person."},
+ {k:"exam",h:"Write this in your exam",line:"Volenti non fit injuria: a person who freely consents, expressly or impliedly, to a risk cannot claim damages for harm from it (Hall v Brooklands). Consent must be free; mere knowledge is not enough (Smith v Baker). The defence does not apply to rescuers (Haynes v Harwood).",tip:"Mention 'scienti non fit injuria is not the law'."},
+ {k:"end",h:"In one line",line:"Freely agreed = no case. Only knew = still a case. Rescuer = always protected."}
 ]},
 
-u2l2:{title:"Other general defences",minutes:2,cards:[
- {k:"big",e:"🛡️",h:"More defences",p:["A defence = a reason the defendant gives to escape liability.","Let us see four more."]},
- {k:"story",e:"🎯",h:"1. Inevitable accident",lines:[
-  "Powell fired at a bird during a shoot.",
-  "The pellet bounced off a tree and hit Stanley.",
-  "No amount of care could have stopped it. Not liable.",
-  "Case: Stanley v Powell."]},
- {k:"story",e:"🌧️",h:"2. Act of God",lines:[
-  "Marsland had lakes on his land.",
-  "Rain came, heavier than anyone could remember.",
-  "The banks broke. Nobody could expect such rain. Not liable.",
-  "Case: Nichols v Marsland. Also called vis major."]},
- {k:"check",q:"An extraordinary flood, beyond anyone's imagination, causes damage. Which defence?",o:["Act of God","Volenti"],a:0,
-  yes:"Right. A natural force so unusual nobody could expect it.",no:"Not this one. Nobody agreed to a risk here. It is an Act of God."},
- {k:"story",e:"🚂",h:"3. Statutory authority",lines:[
-  "A law allowed a railway to run trains.",
-  "Sparks from an engine burnt Vaughan's woods.",
-  "The company took all care. Harm that cannot be avoided is not actionable.",
-  "Case: Vaughan v Taff Vale Railway."]},
- {k:"sort",h:"4. Two more",hint:"Tap each card",items:[
-  ["🤺","Private defence","Reasonable force to protect yourself or your property."],
-  ["🔥","Necessity","Some harm done to stop a bigger harm."]]},
- {k:"reveal",h:"Do not mix these up",hint:"Tap each word",items:[
-  ["Inevitable accident","A human act; harm could not be avoided even with care."],
-  ["Act of God","A natural force, so unusual no one could expect it."]]},
- {k:"exam",h:"Write this in your exam",line:"General defences include inevitable accident (Stanley v Powell), Act of God (Nichols v Marsland), statutory authority (Vaughan v Taff Vale Railway), private defence and necessity.",tip:"Give one line of facts for each case."},
- {k:"end",h:"In one line",line:"Accident nobody could avoid, God's force, a law's permission, self-protection, necessity."}
+u2l2:{title:"Other general defences",cards:[
+ {k:"big",e:"🛡️",h:"More ways to escape liability",p:["Five more defences.","Each with a story and a trick to remember."]},
+ {k:"chapter",n:"Part 1",h:"Inevitable accident"},
+ {k:"word",w:"Inevitable accident",say:"in-EV-i-ta-bul",parts:[["in","not"],["evitable","avoidable"]],means:"An accident that could not be avoided even with reasonable care.",hook:"In-EVITABLE = cannot be EVADED."},
+ {k:"casecard",id:"stanley",line:"A shooting pellet bounced off a tree and hit a man. Was the shooter liable?"},
+ {k:"chapter",n:"Part 2",h:"Act of God"},
+ {k:"word",w:"Act of God (vis major)",say:"vis MAY-jor",parts:[["vis","force"],["major","greater"]],means:"A natural force so unusual nobody could expect it or guard against it.",ex:"An extraordinary flood or storm.",hook:"Vis MAJOR = a MAJOR force of nature, bigger than any human care."},
+ {k:"casecard",id:"nichols",line:"Rain heavier than anyone could remember broke a man's artificial lakes and washed away bridges. Was he liable?"},
+ {k:"compare",h:"Do not mix these up",cols:["Inevitable accident","Act of God"],rows:[
+  ["Cause","Human act","Natural force"],
+  ["Key idea","Care could not prevent it","Nobody could expect it"],
+  ["Case","Stanley v Powell","Nichols v Marsland"]],tip:"Human hand = inevitable accident. Nature's hand = Act of God."},
+ {k:"trap",wrong:"Every heavy rain is an Act of God.",right:"Only extraordinary rain that nobody could expect. Normal monsoon rain is expected — no defence."},
+ {k:"chapter",n:"Part 3",h:"Statutory authority"},
+ {k:"word",w:"Statutory authority",say:"STAT-choo-tor-ee",parts:[["statute","an Act of Parliament"],["authority","permission"]],means:"A law itself allows the work, so unavoidable harm from it is not actionable.",hook:"The STATUTE says yes, so the court can't say no — unless you were careless."},
+ {k:"casecard",id:"vaughan",line:"Sparks from a train set fire to woods near the line. The railway ran under an Act. Was it liable?"},
+ {k:"chapter",n:"Part 4",h:"Private defence and necessity"},
+ {k:"compare",h:"Two more",cols:["Private defence","Necessity"],rows:[
+  ["Meaning","Reasonable force to protect yourself or property","Some harm to stop a bigger harm"],
+  ["Example","Pushing away an attacker","Pulling down a hut to stop a fire spreading"],
+  ["Limit","No more force than needed","Must be a real, bigger danger"]]},
+ {k:"bucket",h:"Which defence?",bins:["Act of God","Inevitable accident"],items:[
+  ["A once-in-100-years cyclone breaks a strong wall.",0,"Extraordinary natural force."],
+  ["A careful driver's tyre bursts suddenly, though it was new and checked.",1,"A human activity; care could not prevent it."],
+  ["A sudden earthquake brings down a well-built water tank.",0,"Natural, unexpected force."]]},
+ {k:"check",q:"An Act of Parliament allows trains. Sparks cause a fire though all care was taken. Defence?",o:["Statutory authority","Volenti"],a:0,
+  yes:"Correct (Vaughan v Taff Vale Railway).",no:"Not quite. Nobody agreed to a risk. The law itself allowed the work: statutory authority."},
+ {k:"exam",h:"Write this in your exam",line:"General defences include inevitable accident (Stanley v Powell), Act of God or vis major (Nichols v Marsland), statutory authority (Vaughan v Taff Vale Railway), private defence and necessity.",tip:"For each: meaning in one line + case in one line."},
+ {k:"end",h:"In one line",line:"Unavoidable accident, God's force, a law's permission, self-protection, necessity."}
 ]},
 
-u2l3:{title:"Vicarious liability",minutes:2,cards:[
- {k:"big",e:"👔",h:"Vicarious liability",p:["One person pays for another person's tort.","Most common: the employer pays for the employee's wrong."]},
- {k:"story",e:"🚌",h:"A simple picture",lines:[
-  "Raju drives a bus for a company in Hubballi.",
-  "While on duty, he drives rashly and hits a car.",
-  "The car owner can sue the bus company too.",
-  "Why? Raju did it in the course of his job."]},
- {k:"big",e:"🔍",h:"The test",p:["Was the wrong done in the course of employment?","Even a wrong way of doing the job counts."]},
- {k:"story",e:"🚬",h:"Petrol and a match",lines:[
-  "A tanker driver was unloading petrol at a garage.",
-  "He lit a cigarette and threw the match. Fire!",
-  "Unloading was his job; he just did it carelessly.",
-  "Employer liable. (Century Insurance case)"]},
- {k:"story",e:"🏁",h:"Racing against orders",lines:[
-  "A bus company told drivers not to race other buses.",
-  "A driver raced anyway and caused a crash.",
-  "He was still driving the bus for the company.",
-  "Employer liable. (Limpus v London General Omnibus)"]},
- {k:"check",q:"An employee breaks the employer's rule while doing his job and causes harm. Is the employer liable?",o:["Yes","No"],a:0,
-  yes:"Correct. A wrong way of doing the job is still in the course of employment.",no:"Not quite. A forbidden way of doing the job still counts (Limpus case)."},
- {k:"big",e:"📄",h:"Even fraud for himself",p:["A clerk cheated a client to take her property for himself.","The firm was still liable. (Lloyd v Grace, Smith & Co)"]},
- {k:"big",e:"🧰",h:"The usual exception",p:["Generally, you are not liable for an independent contractor.","Example: a plumber you call for one job is not your servant."]},
- {k:"exam",h:"Write this in your exam",line:"Vicarious liability makes the master liable for the tort of his servant done in the course of employment, even if done in a wrongful or forbidden way (Century Insurance; Limpus).",tip:"Mention that there is generally no liability for an independent contractor."},
- {k:"end",h:"In one line",line:"Employee's wrong on the job = employer also pays."}
+u2l3:{title:"Vicarious liability",cards:[
+ {k:"big",e:"👔",h:"Paying for someone else's wrong",p:["Usually you pay only for your own wrong.","Sometimes the law makes you pay for another person's wrong."]},
+ {k:"word",w:"Vicarious",say:"vy-KAIR-ee-us",parts:[["vicarius","Latin: a substitute"]],means:"In place of another.",ex:"A vicar acts in place of a bishop.",hook:"VICARious = through someone else — like watching a movie and feeling the hero's joy 'vicariously'."},
+ {k:"word",w:"Vicarious liability",say:"vy-KAIR-ee-us ly-a-BIL-i-tee",parts:[["vicarious","for another"],["liability","duty to pay"]],means:"One person is liable for the tort of another.",ex:"Most common: the employer pays for the employee's wrong.",hook:"The employee does it; the employer pays."},
+ {k:"reveal",h:"Old words, still used",hint:"Tap each",items:[
+  ["Master","The employer."],
+  ["Servant","The employee. (Old words; no insult meant.)"]]},
+ {k:"think",q:"Why should an employer pay for what an employee did?",a:"He gets the benefit of the work, he controls how it is done, and he usually has more money or insurance. So the victim is not left empty-handed."},
+ {k:"chapter",n:"Part 1",h:"The test"},
+ {k:"word",w:"Course of employment",say:"",parts:[["course","path, during"],["employment","the job"]],means:"While doing the job — even if done in a careless or forbidden way.",hook:"Ask: was he doing the boss's work, even badly? Then yes."},
+ {k:"casecard",id:"century",line:"A tanker driver lit a cigarette while unloading petrol. Fire! Was his employer liable?"},
+ {k:"casecard",id:"limpus",line:"A bus driver raced a rival bus against clear orders and crashed. Did the company pay?"},
+ {k:"casecard",id:"lloyd",line:"A solicitor's clerk cheated a client for his own benefit. Was the firm liable?"},
+ {k:"compare",h:"Careless way vs forbidden way",cols:["Century Insurance","Limpus"],rows:[
+  ["What he was doing","Unloading petrol","Driving the bus"],
+  ["The wrong","Careless: smoking","Forbidden: racing"],
+  ["Still the job?","Yes","Yes"],
+  ["Employer liable?","Yes","Yes"]],tip:"Careless OR forbidden — if it's still the job, the employer pays."},
+ {k:"chapter",n:"Part 2",h:"When the employer does NOT pay"},
+ {k:"compare",h:"Servant vs independent contractor",cols:["Servant (employee)","Independent contractor"],rows:[
+  ["Who controls the work?","The employer","The contractor himself"],
+  ["Example","Your company driver","A plumber called for one job"],
+  ["Employer liable?","Yes, generally","No, generally"]]},
+ {k:"trap",wrong:"If the employee breaks the boss's rules, the boss is never liable.",right:"Breaking rules while doing the job still counts (Limpus). Only a 'frolic of his own' — totally his own business — takes it outside."},
+ {k:"bucket",h:"Is the employer liable?",bins:["Yes","No"],items:[
+  ["A company driver, on duty, drives rashly and hits a pedestrian.",0,"Doing his job, carelessly."],
+  ["A delivery boy, on his day off, uses his own bike and hits someone.",1,"Not doing the employer's work."],
+  ["A plumber you called once floods your neighbour's flat.",1,"Independent contractor: generally no."],
+  ["A bank clerk cheats a customer while handling her account.",0,"Within the job (Lloyd v Grace)."]]},
+ {k:"check",q:"The test for vicarious liability of an employer is…",o:["Was it done in the course of employment?","Did the employer order the wrong?"],a:0,
+  yes:"Correct.",no:"Not quite. The employer need not order it. The question is whether it was in the course of employment."},
+ {k:"exam",h:"Write this in your exam",line:"Vicarious liability makes the master liable for the tort of his servant committed in the course of employment, even if done negligently (Century Insurance), in a prohibited manner (Limpus) or by fraud for the servant's own benefit (Lloyd v Grace, Smith & Co). Generally there is no liability for an independent contractor.",tip:"Draw the servant vs contractor table."},
+ {k:"end",h:"In one line",line:"Employee's wrong on the job — careless or forbidden — the employer also pays."}
 ]},
 
-u2l4:{title:"Liability of the State",minutes:2,cards:[
- {k:"big",e:"🏛️",h:"Can you sue the Government?",p:["Yes. Article 300 of the Constitution says the Government can sue and be sued.","But when is it liable? Let us see."]},
- {k:"story",e:"🚙",h:"State liable",lines:[
-  "A Government jeep was coming back from repair.",
-  "The driver drove rashly and hit a man on the footpath. He died.",
-  "The Supreme Court said: the State must pay.",
-  "Case: State of Rajasthan v Vidyawati (1962)."]},
- {k:"story",e:"🪙",h:"State not liable",lines:[
-  "Police took a jeweller's gold into custody.",
-  "A constable ran away with it.",
-  "The Court said: keeping seized goods is a sovereign function. State not liable.",
-  "Case: Kasturi Lal v State of UP (1965)."]},
- {k:"reveal",h:"Key word",hint:"Tap it",items:[
-  ["Sovereign function","A power only a State has, like police, army or courts. Old view: no liability for these."]]},
- {k:"big",e:"🔄",h:"Then the law moved on",p:["When the State breaks a fundamental right, it must pay compensation.","Sovereign immunity is no defence there."]},
- {k:"sort",h:"Two big cases",hint:"Tap each card",items:[
-  ["⛓️","Rudul Sah (1983)","Kept in jail for years after acquittal. Compensation ordered."],
-  ["⚖️","Nilabati Behera (1993)","Son died in police custody. State must pay."]]},
- {k:"check",q:"A person dies in police custody. Can the State say 'sovereign function' and escape?",o:["No","Yes"],a:0,
-  yes:"Correct. For violation of fundamental rights, the State must pay (Nilabati Behera).",no:"Not today. After Nilabati Behera, sovereign immunity is no defence for violation of fundamental rights."},
- {k:"exam",h:"Write this in your exam",line:"Under Article 300, the State can be sued. Vidyawati held the State liable; Kasturi Lal applied sovereign immunity; later, Rudul Sah and Nilabati Behera held that the State must compensate for violation of fundamental rights.",tip:"Show the change over time: old view → new view."},
- {k:"end",h:"In one line",line:"State can be sued; for broken fundamental rights, it must pay."}
-]},
-
-/* ───── Unit 3 ───── */
-u3l1:{title:"Negligence",minutes:2,cards:[
- {k:"big",e:"🍺",h:"Negligence",p:["The most common tort in real life.","Simple meaning: not taking the care you should have taken."]},
- {k:"big",e:"📋",h:"Three things to prove",p:["1. The defendant had a duty of care.","2. He broke that duty.","3. Damage was caused by that breach."]},
- {k:"story",e:"🐌",h:"The snail in the bottle",lines:[
-  "A friend bought Mrs Donoghue a bottle of ginger beer.",
-  "The bottle was dark. She drank some, then found a dead snail.",
-  "She fell ill. She had no contract with the maker.",
-  "Still, the maker owed her a duty of care. Case: Donoghue v Stevenson (1932)."]},
- {k:"reveal",h:"The neighbour principle",hint:"Tap it",items:[
-  ["Who is my 'neighbour'?","Anyone so closely affected by my act that I should keep them in mind. The maker must think of the person who drinks."]]},
- {k:"big",e:"🧑",h:"The standard",p:["What would a reasonable, careful person do in the same situation?","If you fall below that, you broke the duty."]},
- {k:"check",q:"Duty and breach are proved, but no damage was caused. Is negligence complete?",o:["No","Yes"],a:0,
-  yes:"Right. All three are needed: duty, breach and damage.",no:"Not quite. Negligence needs damage caused by the breach."},
- {k:"story",e:"🛵",h:"Try it yourself",lines:[
-  "Kavya rides fast in rain near a school in Mysuru.",
-  "Duty: riders must take care of people on the road.",
-  "Breach: a careful rider would slow down.",
-  "Damage: a child is hurt. Negligence is complete."]},
- {k:"exam",h:"Write this in your exam",line:"Negligence is the breach of a legal duty to take care which results in damage to the plaintiff. The plaintiff must prove duty, breach and consequent damage (Donoghue v Stevenson).",tip:"Explain the neighbour principle in two lines."},
- {k:"end",h:"In one line",line:"Negligence = duty + breach + damage."}
-]},
-
-u3l2:{title:"Res ipsa loquitur and remoteness",minutes:2,cards:[
- {k:"big",e:"🗣️",h:"Res ipsa loquitur",p:["Meaning: the thing speaks for itself.","Sometimes the accident itself shows someone was careless."]},
- {k:"story",e:"🛢️",h:"The falling barrel",lines:[
-  "Byrne was walking past a warehouse.",
-  "A heavy barrel fell from a window and hit him.",
-  "He could not say how it fell.",
-  "Barrels do not fall without carelessness. Negligence presumed. (Byrne v Boadle)"]},
- {k:"big",e:"✅",h:"When it applies",p:["1. Such an accident normally does not happen without negligence.","2. The thing was under the defendant's control."]},
- {k:"story",e:"🕰️",h:"An Indian example",lines:[
-  "A clock tower in Chandni Chowk, Delhi, suddenly fell.",
-  "People died. The Municipal Corporation controlled it.",
-  "Strong towers do not fall without poor care.",
-  "Corporation liable. (MCD v Subhagwanti, 1966)"]},
- {k:"big",e:"📏",h:"Now: remoteness",p:["Even if you are negligent, you do not pay for every far-away result.","You pay only for damage that is not too remote."]},
- {k:"sort",h:"Two tests",hint:"Tap each card",items:[
-  ["🔥","Re Polemis","Old test: liable for all direct results. A dropped plank caused a spark and the ship burnt."],
-  ["🛳️","Wagon Mound","Main test now: liable only for damage that was reasonably foreseeable."]]},
- {k:"check",q:"Which test is mainly used now for remoteness?",o:["Reasonable foreseeability","All direct consequences"],a:0,
-  yes:"Correct. Wagon Mound's foreseeability test.",no:"Not quite. The direct-consequence test (Re Polemis) is the older one."},
- {k:"exam",h:"Write this in your exam",line:"Res ipsa loquitur applies where the accident would not ordinarily happen without negligence and the thing was under the defendant's control (Byrne v Boadle; MCD v Subhagwanti). For remoteness, the test is reasonable foreseeability (Wagon Mound).",tip:"Contrast Re Polemis with Wagon Mound."},
- {k:"end",h:"In one line",line:"The accident can show carelessness; you pay only for what you could foresee."}
-]},
-
-u3l3:{title:"Nuisance",minutes:2,cards:[
- {k:"big",e:"🔊",h:"Nuisance",p:["Unlawful interference with a person's use or enjoyment of land.","Think: smoke, smell, noise, dust, shaking."]},
- {k:"story",e:"🏭",h:"A simple story",lines:[
-  "A small factory opens next to Lakshmi's house in Mangaluru.",
-  "Every night: loud machines and thick smoke.",
-  "She cannot sleep or open her windows.",
-  "This unreasonable interference is a private nuisance."]},
- {k:"sort",h:"Two kinds",hint:"Tap each card",items:[
-  ["🏠","Private nuisance","Affects a person's use of his land. Must be unreasonable."],
-  ["🛣️","Public nuisance","Affects the public at large, like blocking a road. Also a crime (BNS, 2023, s.270)."]]},
- {k:"big",e:"☝️",h:"Public nuisance: who can sue?",p:["A private person can sue only if he suffers special damage, more than others."]},
- {k:"check",q:"A road is blocked. Everyone is delayed equally. Can one person sue for public nuisance?",o:["No","Yes"],a:0,
-  yes:"Right. He needs special damage, more than the public.",no:"Not quite. Without special damage beyond others, a private person cannot sue."},
- {k:"big",e:"🚫",h:"A defence that does NOT work",p:["'You came to the nuisance': you moved in after the factory started.","This is not a defence."]},
- {k:"reveal",h:"Remedies",hint:"Tap each one",items:[
-  ["Damages","Money for the harm."],
-  ["Injunction","Court order to stop the nuisance."],
-  ["Abatement","Removing the nuisance yourself, without extra force."]]},
- {k:"exam",h:"Write this in your exam",line:"Nuisance is an unlawful interference with a person's use or enjoyment of land or of a right over it. Public nuisance is also an offence under the BNS, 2023 (s.270); a private person may sue for it only on proof of special damage.",tip:"Mention that coming to the nuisance is no defence."},
- {k:"end",h:"In one line",line:"Nuisance = unreasonable disturbance of your land; public one needs special damage to sue."}
-]},
-
-u3l4:{title:"Strict and absolute liability",minutes:2,cards:[
- {k:"big",e:"☣️",h:"Liable even without fault",p:["Usually you must prove carelessness.","For dangerous things, the law is stricter."]},
- {k:"story",e:"🌊",h:"Rylands v Fletcher (1868)",lines:[
-  "Rylands built a reservoir on his land.",
-  "Water went through hidden old mine shafts.",
-  "It flooded Fletcher's coal mine nearby.",
-  "Rylands was not careless, but still liable. This is strict liability."]},
- {k:"reveal",h:"Three essentials",hint:"Tap each one",items:[
-  ["Dangerous thing","Something likely to do harm if it escapes: water, gas, chemicals."],
-  ["Escape","It must get out of the defendant's land."],
-  ["Non-natural use","Special use of land, not ordinary use."]]},
- {k:"big",e:"🚪",h:"Strict liability has exceptions",p:["Plaintiff's own fault, Act of God, act of a stranger, consent, statutory authority."]},
- {k:"story",e:"🏭",h:"India goes further",lines:[
-  "1985: oleum gas leaked from a factory in Delhi.",
-  "The Supreme Court made a new rule: absolute liability.",
-  "Hazardous industries are liable with NO exceptions.",
-  "Case: M.C. Mehta v Union of India (1987)."]},
- {k:"sort",h:"Side by side",hint:"Tap each card",items:[
-  ["🇬🇧","Strict liability","Rylands v Fletcher. Liable without fault, but exceptions allowed."],
-  ["🇮🇳","Absolute liability","M.C. Mehta. Hazardous industry: no exceptions; bigger enterprise, bigger compensation."]]},
- {k:"check",q:"A hazardous chemical factory pleads 'Act of God'. Under M.C. Mehta, does it escape?",o:["No","Yes"],a:0,
-  yes:"Correct. Absolute liability allows no exceptions.",no:"Not quite. Under absolute liability, no exception is allowed."},
- {k:"exam",h:"Write this in your exam",line:"Under Rylands v Fletcher, one who brings a dangerous thing on land for non-natural use is liable if it escapes, subject to exceptions. M.C. Mehta v Union of India laid down absolute liability for hazardous industries, with no exceptions.",tip:"Draw a two-column table: strict vs absolute."},
- {k:"end",h:"In one line",line:"Strict = no fault needed, exceptions allowed. Absolute = no exceptions at all."}
-]},
-
-/* ───── Unit 4 ───── */
-u4l1:{title:"Assault and battery",minutes:2,cards:[
- {k:"big",e:"✊",h:"Assault and battery",p:["Two torts that often come together.","One is fear. The other is touch."]},
- {k:"sort",h:"The difference",hint:"Tap each card",items:[
-  ["😨","Assault","An act that makes you reasonably fear immediate force. No touching needed."],
-  ["👊","Battery","Actually using force on you without lawful reason. Even a small touch in anger."]]},
- {k:"story",e:"🪑",h:"The raised fist",lines:[
-  "At a meeting, Myers got angry.",
-  "He rushed at the chairman with his fist raised.",
-  "Others stopped him just before he reached.",
-  "No touch, but real fear: assault. (Stephens v Myers)"]},
- {k:"check",q:"Ravi swings a stick at Suresh and misses. Suresh was afraid. What is it?",o:["Assault","Battery"],a:0,
-  yes:"Right. Fear of immediate force, no touch: assault.",no:"Not quite. Battery needs actual force. Here there was only fear."},
- {k:"check",q:"Ravi angrily pushes Suresh's shoulder. What is it?",o:["Battery","Only assault"],a:0,
-  yes:"Correct. Actual force, even small, in anger: battery.",no:"Not quite. He actually touched him with force. That is battery."},
- {k:"big",e:"💬",h:"Words alone?",p:["Mere words are usually not assault.","Words can even remove the fear: 'If you were not my friend, I would beat you.'"]},
- {k:"exam",h:"Write this in your exam",line:"Assault is an act causing reasonable apprehension of immediate force (Stephens v Myers). Battery is the intentional application of force to another without lawful justification.",tip:"Add: every battery usually includes an assault, but not every assault is a battery."},
- {k:"end",h:"In one line",line:"Assault = fear of force. Battery = actual force."}
-]},
-
-u4l2:{title:"False imprisonment and malicious prosecution",minutes:2,cards:[
- {k:"big",e:"🔒",h:"False imprisonment",p:["Total restraint of a person's movement without lawful reason.","Even for a short time. No jail is needed."]},
- {k:"story",e:"🌉",h:"One way blocked",lines:[
-  "Part of a bridge was fenced off for a boat race.",
-  "Bird was stopped from going forward.",
-  "But he was free to go back the way he came.",
-  "Not complete restraint, so not false imprisonment. (Bird v Jones)"]},
- {k:"story",e:"🚪",h:"He did not even know",lines:[
-  "Meering was asked to wait in a room.",
-  "Two guards stood outside to stop him leaving.",
-  "He did not know they were there.",
-  "Still false imprisonment. (Meering v Grahame-White)"]},
- {k:"check",q:"A shop locks Ramesh in a room for 10 minutes without reason. Is it false imprisonment?",o:["Yes","No"],a:0,
-  yes:"Correct. Total restraint, even for a short time.",no:"Not quite. A short time is enough if the restraint is total and unlawful."},
- {k:"big",e:"⚖️",h:"Malicious prosecution",p:["Someone drags you to a criminal case without reason, out of malice.","You can sue them after the case ends."]},
- {k:"reveal",h:"Five things to prove",hint:"Tap each one",items:[
-  ["1. Prosecution","The defendant started it."],
-  ["2. No reasonable cause","No reasonable and probable cause."],
-  ["3. Malice","A wrong motive."],
-  ["4. Ended for you","The case ended in the plaintiff's favour."],
-  ["5. Damage","Loss to name, body or money."]]},
- {k:"exam",h:"Write this in your exam",line:"False imprisonment is the total restraint of a person's liberty without lawful justification (Bird v Jones; Meering v Grahame-White). Malicious prosecution requires prosecution by the defendant, absence of reasonable and probable cause, malice, termination in the plaintiff's favour, and damage.",tip:"Number the five essentials."},
- {k:"end",h:"In one line",line:"Complete restraint = false imprisonment. Case filed with malice, no cause, lost = malicious prosecution."}
-]},
-
-u4l3:{title:"Defamation",minutes:2,cards:[
- {k:"big",e:"🗞️",h:"Defamation",p:["Publishing a false statement that lowers a person's name in the eyes of right-thinking people."]},
- {k:"sort",h:"Two forms",hint:"Tap each card",items:[
-  ["✍️","Libel","Permanent form: writing, print, picture, online post."],
-  ["🗣️","Slander","Spoken words or gestures."]]},
- {k:"check",q:"A false post on Instagram says a doctor sells fake medicine. Libel or slander?",o:["Libel","Slander"],a:0,
-  yes:"Right. An online post is permanent: libel.",no:"Not quite. A post stays; it is a permanent form: libel."},
- {k:"reveal",h:"Three essentials",hint:"Tap each one",items:[
-  ["Defamatory","The statement lowers his reputation."],
-  ["Refers to him","People understand it is about the plaintiff."],
-  ["Published","Told to at least one third person."]]},
- {k:"story",e:"✉️",h:"Is a private letter enough?",lines:[
-  "Ravi writes a false, insulting letter only to Suresh.",
-  "No one else reads it.",
-  "No third person, so no publication.",
-  "So no defamation."]},
- {k:"sort",h:"Defences",hint:"Tap each card",items:[
-  ["✅","Truth","Also called justification."],
-  ["🗳️","Fair comment","Honest opinion on a public matter."],
-  ["🏛️","Privilege","Absolute (Parliament, courts) or qualified (a duty to tell)."]]},
- {k:"big",e:"🚔",h:"Also a crime",p:["Defamation is also an offence under the BNS, 2023 (s.356)."]},
- {k:"exam",h:"Write this in your exam",line:"Defamation is the publication of a false statement which lowers a person's reputation in the estimation of right-thinking members of society. Essentials: defamatory statement, reference to the plaintiff, publication. Defences: truth, fair comment and privilege.",tip:"Add libel vs slander with one example each."},
- {k:"end",h:"In one line",line:"False + lowers name + about him + told to others = defamation."}
-]},
-
-u4l4:{title:"Trespass",minutes:2,cards:[
- {k:"big",e:"🚧",h:"Trespass to land",p:["Entering or staying on someone's land without permission, or putting something on it."]},
- {k:"big",e:"⚡",h:"No loss needed",p:["Trespass is actionable per se.","You can sue even if nothing was damaged."]},
- {k:"check",q:"Suresh walks across Ravi's field without permission. Nothing is damaged. Can Ravi sue?",o:["Yes","No"],a:0,
-  yes:"Correct. Trespass is actionable per se.",no:"Not quite. For trespass, no loss is needed."},
- {k:"story",e:"🎫",h:"Trespass ab initio",lines:[
-  "An officer enters a shop with legal authority.",
-  "Then he misuses that authority inside.",
-  "The law treats him as a trespasser from the beginning.",
-  "Ab initio = from the start."]},
- {k:"big",e:"📦",h:"Trespass to goods",p:["Wrongful interference with goods in another's possession.","Example: taking someone's bike without asking."]},
- {k:"sort",h:"Two more wrongs to goods",hint:"Tap each card",items:[
-  ["💸","Conversion","Dealing with someone's goods as your own: selling, destroying, keeping."],
-  ["🙅","Detinue","Wrongly keeping goods after the owner asks for them."]]},
- {k:"exam",h:"Write this in your exam",line:"Trespass to land is an unjustified entry on, or interference with, land in another's possession. It is actionable per se. Abuse of authority given by law makes a person a trespasser ab initio.",tip:"Add conversion and detinue in one line each."},
- {k:"end",h:"In one line",line:"Entering without permission = trespass, even without loss."}
-]},
-
-/* ───── Unit 5 ───── */
-u5l1:{title:"Who is a consumer?",minutes:2,cards:[
- {k:"big",e:"🛒",h:"Who is a consumer?",p:["Use the Consumer Protection Act, 2019.","The old 1986 Act is repealed."]},
- {k:"big",e:"🧾",h:"The meaning (s.2(7))",p:["A person who buys goods or hires services, for payment.","Online purchases are included."]},
- {k:"story",e:"📱",h:"A simple story",lines:[
-  "Kavya buys a phone online for her own use.",
-  "It stops working in a week. The seller ignores her.",
-  "She paid, and bought for herself.",
-  "She is a consumer. She can complain."]},
- {k:"big",e:"🏪",h:"Who is NOT a consumer",p:["One who buys for resale or for a commercial purpose.","But buying to earn a living by self-employment is allowed."]},
- {k:"check",q:"A shopkeeper buys 100 phones to sell in his shop. Is he a consumer for those phones?",o:["No","Yes"],a:0,
-  yes:"Right. Buying for resale is excluded.",no:"Not quite. Goods bought for resale are excluded."},
- {k:"check",q:"Raju buys one auto-rickshaw to drive himself and earn a living. Consumer?",o:["Yes","No"],a:0,
-  yes:"Correct. Self-employment for livelihood is allowed.",no:"Not quite. Buying to earn a livelihood by self-employment is allowed."},
- {k:"reveal",h:"What can you complain about?",hint:"Tap each one",items:[
-  ["Defect","A fault in goods."],
-  ["Deficiency","A fault in service."],
-  ["Unfair trade practice","Cheating ways of selling, false claims."],
-  ["Overcharging","Taking more than the price allowed."]]},
- {k:"big",e:"🩺",h:"Doctors too",p:["Paid medical services are covered.","Case: IMA v V.P. Shantha."]},
- {k:"exam",h:"Write this in your exam",line:"Under s.2(7) of the Consumer Protection Act, 2019, a consumer is one who buys goods or hires services for consideration, including online, but not for resale or commercial purpose (self-employment for livelihood is allowed).",tip:"Cite IMA v V.P. Shantha for medical services."},
- {k:"end",h:"In one line",line:"Paid for own use = consumer. Bought to resell = not."}
-]},
-
-u5l2:{title:"Consumer Commissions",minutes:2,cards:[
- {k:"big",e:"🏢",h:"Where to complain",p:["Consumer cases go to Consumer Commissions.","There are three levels."]},
- {k:"sort",h:"Three levels",hint:"Tap each card",items:[
-  ["1️⃣","District Commission","Value up to ₹50 lakh."],
-  ["2️⃣","State Commission","Above ₹50 lakh, up to ₹2 crore."],
-  ["3️⃣","National Commission","Above ₹2 crore. Also called NCDRC."]]},
- {k:"check",q:"Kavya paid ₹80,000 for a phone. Which Commission?",o:["District","National"],a:0,
-  yes:"Right. Up to ₹50 lakh goes to the District Commission.",no:"Not quite. ₹80,000 is well within the District limit of ₹50 lakh."},
- {k:"big",e:"⏰",h:"Time limit",p:["File within 2 years from the cause of action (s.69).","Late filing can be allowed for sufficient cause."]},
- {k:"big",e:"📍",h:"Where to file",p:["You can file where you live or work (s.34).","No need to go to the seller's city."]},
- {k:"reveal",h:"Do not confuse",hint:"Tap it",items:[
-  ["CCPA","Central Consumer Protection Authority. A different body. It acts on unfair trade practices and misleading ads."]]},
- {k:"exam",h:"Write this in your exam",line:"The 2019 Act sets up District, State and National Commissions. Under the 2021 Rules, the District Commission hears complaints up to ₹50 lakh, the State above ₹50 lakh up to ₹2 crore, and the National above ₹2 crore. Limitation: 2 years (s.69).",tip:"Check the latest notification for limits before the exam."},
- {k:"end",h:"In one line",line:"District → State → National; 2 years; file where you live."}
-]},
-
-u5l3:{title:"Motor accident compensation",minutes:2,cards:[
- {k:"big",e:"🚗",h:"Motor accident compensation",p:["The law: Motor Vehicles Act, 1988.","It helps road accident victims get money."]},
- {k:"big",e:"🛡️",h:"Insurance is a must",p:["Third-party insurance is compulsory (s.146).","It pays for harm to other people on the road."]},
- {k:"story",e:"🚦",h:"No-fault liability (s.164)",lines:[
-  "A truck hits Ramesh. He dies.",
-  "His family does not need to prove the driver's fault.",
-  "They can get ₹5 lakh for death.",
-  "For grievous hurt: ₹2.5 lakh."]},
- {k:"check",q:"Under no-fault liability, must the family prove the driver was careless?",o:["No","Yes"],a:0,
-  yes:"Correct. That is why it is called no-fault.",no:"Not quite. Under s.164, fault need not be proved."},
- {k:"story",e:"❓",h:"Hit-and-run (s.161)",lines:[
-  "A vehicle hits Suresh and drives away.",
-  "Nobody can trace the vehicle.",
-  "Under the 2022 Scheme: ₹2 lakh for death, ₹50,000 for grievous hurt."]},
- {k:"reveal",h:"Where to claim",hint:"Tap it",items:[
-  ["MACT","Motor Accidents Claims Tribunal. Claims go here under s.165 and s.166."]]},
- {k:"exam",h:"Write this in your exam",line:"Under the Motor Vehicles Act, 1988, third-party insurance is compulsory (s.146). Section 164 gives no-fault compensation (₹5 lakh death, ₹2.5 lakh grievous hurt); s.161 covers hit-and-run. Claims lie before the MACT (ss.165–166).",tip:"Check the latest notifications for amounts."},
- {k:"end",h:"In one line",line:"Insurance compulsory; no-fault ₹5 lakh death; hit-and-run fund; claim at MACT."}
-]},
-
-u5l4:{title:"Road accident: help and time limits",minutes:2,cards:[
- {k:"big",e:"🤝",h:"Helping at an accident",p:["Many people fear trouble if they help.","The law protects them."]},
- {k:"story",e:"🚑",h:"Good Samaritan (s.134A)",lines:[
-  "Kavya sees a bike accident on the highway.",
-  "She takes the injured man to hospital.",
-  "She helped in good faith.",
-  "She is protected from civil and criminal action."]},
- {k:"check",q:"A person helps an accident victim in good faith. Can he be held liable for helping?",o:["No","Yes"],a:0,
-  yes:"Correct. Section 134A protects a Good Samaritan.",no:"Not quite. A Good Samaritan who helps in good faith is protected."},
- {k:"big",e:"🏥",h:"Cashless treatment (s.162)",p:["Under the 2025 Scheme: up to ₹1.5 lakh per victim, for up to 7 days from the accident.","This is treatment, not a Tribunal award."]},
- {k:"big",e:"⏰",h:"Time to claim",p:["Apply within 6 months (s.166(3)).","A 2026 amendment (from 15 August 2026) lets the Tribunal accept a late claim within a further 12 months, for sufficient cause."]},
- {k:"sort",h:"Do not mix up",hint:"Tap each card",items:[
-  ["🚦","s.164","No-fault compensation."],
-  ["❓","s.161","Hit-and-run compensation."],
-  ["🏥","s.162","Cashless treatment."]]},
- {k:"exam",h:"Write this in your exam",line:"Section 134A protects a Good Samaritan who helps an accident victim in good faith. Section 162 provides cashless treatment. A claim under s.166 must be filed within 6 months (s.166(3)).",tip:"Check the latest notifications before writing exact amounts."},
- {k:"end",h:"In one line",line:"Help freely (s.134A), free treatment (s.162), claim within 6 months."}
+u2l4:{title:"Liability of the State",cards:[
+ {k:"big",e:"🏛️",h:"Can you sue the Government?",p:["Yes. Article 300 of the Constitution says the Government can sue and be sued.","The hard question: when must it pay?"]},
+ {k:"word",w:"Sovereign",say:"SOV-rin",parts:[["sovereign","supreme ruler"]],means:"The supreme power of a State.",hook:"The SOVEREIGN is the one on top — no one above."},
+ {k:"word",w:"Sovereign function",say:"SOV-rin FUNK-shun",parts:[["sovereign","only a State can"],["function","work"]],means:"Work only a State can do: police, army, courts, making laws.",ex:"A private company cannot arrest people. Only the State can.",hook:"Could a private company do it? If NO, it is probably sovereign."},
+ {k:"word",w:"Sovereign immunity",say:"SOV-rin i-MEW-ni-tee",parts:[["sovereign","the State"],["immunity","protection, freedom from"]],means:"The old idea that the State is not liable for wrongs in sovereign functions.",hook:"Immunity = like immunity from a disease — the State 'can't catch' liability."},
+ {k:"chapter",n:"Part 1",h:"Two cases that seem to disagree"},
+ {k:"casecard",id:"vidyawati",line:"A Government jeep driver hit and killed a man on the footpath. Did the State have to pay?"},
+ {k:"casecard",id:"kasturilal",line:"Police seized a jeweller's gold. A constable ran away with it. Did the State have to pay?"},
+ {k:"compare",h:"Vidyawati vs Kasturi Lal",cols:["Vidyawati (1962)","Kasturi Lal (1965)"],rows:[
+  ["What happened","Jeep driver killed a man","Police lost seized gold"],
+  ["Type of work","Ordinary (non-sovereign)","Police power (sovereign)"],
+  ["State liable?","Yes","No"]],tip:"Ask: could a private company do this work? Driving — yes. Seizing property — no."},
+ {k:"chapter",n:"Part 2",h:"Then the law changed"},
+ {k:"word",w:"Constitutional tort",say:"",parts:[["constitutional","under the Constitution"],["tort","wrong"]],means:"Compensation the courts order when the State breaks a fundamental right.",hook:"Fundamental right broken by the State → the State pays. No 'sovereign' excuse."},
+ {k:"casecard",id:"rudulsah",line:"A man was acquitted, but the State kept him in jail for about 14 more years. Was release enough?"},
+ {k:"casecard",id:"nilabati",line:"A young man died in police custody. Could the State say 'sovereign function' and escape?"},
+ {k:"compare",h:"Old view vs new view",cols:["Old view","New view"],rows:[
+  ["Key case","Kasturi Lal","Rudul Sah, Nilabati Behera"],
+  ["Sovereign function","Full protection","No protection when fundamental rights are broken"],
+  ["Victim gets","Often nothing","Compensation"]]},
+ {k:"bucket",h:"Will the State pay?",bins:["Yes","Old view: no"],items:[
+  ["A Government bus driver, on duty, hits a cyclist.",0,"Ordinary work, like Vidyawati."],
+  ["A prisoner dies from police beating in custody.",0,"Fundamental right broken: Nilabati Behera."],
+  ["Seized goods are lost from a police station (1960s view).",1,"Kasturi Lal's old sovereign immunity view."]]},
+ {k:"check",q:"After Nilabati Behera, is sovereign immunity a defence when the State breaks a fundamental right?",o:["No","Yes"],a:0,
+  yes:"Correct.",no:"Not quite. For violation of fundamental rights, sovereign immunity is no defence."},
+ {k:"exam",h:"Write this in your exam",line:"Under Article 300 the State can be sued. Vidyawati held the State liable for its driver's tort in non-sovereign work; Kasturi Lal applied sovereign immunity. Later, Rudul Sah and Nilabati Behera held that the State must pay compensation for violation of fundamental rights, and sovereign immunity is no defence there.",tip:"Write it as a timeline: 1962 → 1965 → 1983 → 1993."},
+ {k:"end",h:"In one line",line:"The State can be sued; for broken fundamental rights, it must pay."}
 ]}
 });
 })(window);

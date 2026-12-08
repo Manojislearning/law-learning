@@ -1,3 +1,18 @@
+## Version 86 — Long Torts scrolls and 28 Case Stories (Stage 1)
+
+- **All 20 Torts lessons rewritten as long, beginner scrolls** (14–23 screens each), in parts: the story first, then the words one by one, then comparisons, practice, cases and the exam answer.
+- **New teaching screens:**
+  - **New word** — the word, how to say it (with 🔊), its parts (e.g. *in* = not + *juris* = right), the meaning, an example and a 💡 memory trick.
+  - **Compare** — side-by-side tables for look-alike ideas (injuria vs damnum, nominal vs contemptuous, strict vs absolute…).
+  - **Think first** — guess before you see the answer.
+  - **Don't get confused** — the common wrong idea, crossed out, next to the right one.
+  - **Sort them** — small local stories, one at a time: tap the right box, read why, then Next.
+  - **Case card** — opens the case story and brings you back to the same screen.
+- **📖 Case Stories (28):** every case in Torts Path told as a short story — scenes, "what would you decide?", the decision, why, the key word, a comparison and how to use it in the exam. Each ends with a link to its Case Book exam summary. **Scrolls** in Games now has two tabs: **Lessons** and **Case stories** (`#casestories`).
+- **🔊 Read aloud** (top bar) reads each screen in Indian English; **resume** picks up where you stopped in a long scroll, with "↺ Start over".
+- BNS, Constitution, Contract and Family Law keep their short scrolls for now; they get the long version and case stories in the next stages.
+- Files: `lesson-scroll-torts.js` (Units 1–2), `lesson-scroll-torts-2.js` (Units 3–5), `case-scroll-torts.js`, `case-scroll-torts-2.js`.
+
 ## Version 85 — Scrolls for every lesson (46)
 
 - **Every lesson in all five paths now has a beginner scroll**: Torts (20), BNS (7), Constitution (4), Contract (8) and Family Law (7). Each one is a short swipe-up story in simple English: one idea per screen, everyday Karnataka examples, tap-to-open words, two quick checks, an exam line and a one-line summary. All are built only from each lesson's checked notes.

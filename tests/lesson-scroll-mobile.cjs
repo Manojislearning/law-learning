@@ -28,6 +28,12 @@ async function run(){
    assert.equal(await page.locator(".ls-hub-item").count(),46,"46 scrolls listed");
    assert.equal(await page.locator(".ls-hub-group").count(),5,"five subjects");
    assert.match(await page.locator(".ls-hub-count").innerText(),/0 of 46/);
+   /* Case stories tab: 28 Torts cases. */
+   await page.locator('.ls-tab[data-tab="cases"]').tap();
+   assert.equal(await page.locator(".ls-hub-item").count(),28,"28 case stories listed");
+   assert.match(await page.locator(".ls-hub-count").innerText(),/0 of 28 case stories/);
+   await page.locator('.ls-tab[data-tab="lessons"]').tap();
+   assert.equal(await page.locator(".ls-hub-item").count(),46);
    /* Every scroll: each screen fits the width, and its content fits inside the screen height. */
    const bad=await page.evaluate(async()=>{
     const out=[];
@@ -50,11 +56,11 @@ async function run(){
    const bns=page.locator(".ls-hub-group",{hasText:"BNS"}).locator(".ls-hub-item").first();
    await bns.tap();await page.locator(".ls").waitFor();
    assert.match(await page.locator(".ls").getAttribute("aria-label"),/What is a crime/);
-   await page.locator(".ls-check .ls-opt").first().tap();
-   assert.match(await page.locator(".ls-check .ls-fb").innerText(),/Right/);
+   await page.locator(".ls-k-check .ls-opt").first().tap();
+   assert.match(await page.locator(".ls-k-check .ls-fb").innerText(),/Right/);
    await page.evaluate(()=>{const t=document.querySelector(".ls-track");t.scrollTop=t.scrollHeight;});
    await page.waitForFunction(()=>{const n=document.querySelectorAll(".ls-card").length;return document.querySelector(".ls-count").textContent===n+"/"+n;});
-   assert.match(await page.locator(".ls-go").innerText(),/Next scroll: BNS and jurisdiction/);
+   assert.match(await page.locator(".ls-go").innerText(),/Next: BNS and jurisdiction/);
    await page.locator(".ls-go").tap();
    await page.waitForFunction(()=>/BNS and jurisdiction/.test(document.querySelector(".ls")?.getAttribute("aria-label")||""));
    await page.getByRole("button",{name:"Close scroll"}).tap();
@@ -62,6 +68,32 @@ async function run(){
    assert.match(await page.locator(".ls-hub-count").innerText(),/1 of 46/,"finished scroll is counted");
    assert.equal(await page.locator(".ls-hub-item.is-seen").count(),1);
    assert.match(await page.locator(".ls-hub-next").innerText(),/Continue: What is a tort/);
+   /* A case card inside a Torts lesson opens the story and comes back to the same screen. */
+   await page.evaluate(()=>window.LessonScroll.open("u1l2",{}));
+   const at=await page.evaluate(()=>{const cards=[...document.querySelectorAll(".ls-card")];const i=cards.findIndex(c=>c.classList.contains("ls-k-casecard"));const t=document.querySelector(".ls-track");t.scrollTop=cards[i].offsetTop;return i;});
+   await page.waitForFunction(i=>document.querySelector(".ls-count").textContent.startsWith((i+1)+"/"),at);
+   await page.locator(".ls-card").nth(at).locator(".ls-casebtn").tap();
+   await page.waitForFunction(()=>/Case story: Ashby v White/.test(document.querySelector(".ls")?.getAttribute("aria-label")||""));
+   assert.equal(await page.locator(".ls-k-casehead .ls-case-name").innerText(),"Ashby v White");
+   await page.locator(".ls-k-think .ls-reveal-btn").tap();
+   assert.match(await page.locator(".ls-k-think .ls-answer").innerText(),/right to vote/);
+   await page.getByRole("button",{name:"Back to the lesson",exact:true}).tap();
+   await page.waitForFunction(()=>/Lesson scroll: Injuria and Damnum/.test(document.querySelector(".ls")?.getAttribute("aria-label")||""));
+   assert.match(await page.locator(".ls-count").innerText(),new RegExp("^"+(at+1)+"/"),"back on the same screen");
+   /* Word screen, compare table and sorting game work. */
+   const wordAt=await page.evaluate(()=>[...document.querySelectorAll(".ls-card")].findIndex(c=>c.classList.contains("ls-k-word")));
+   assert.ok(wordAt>0);
+   assert.ok(await page.locator(".ls-k-word .ls-part").count()>=1);
+   const bk=page.locator(".ls-k-bucket").first();
+   const n=await bk.locator(".ls-bk").count();
+   for(let k=0;k<n;k++){
+    assert.equal(await bk.locator(".ls-bk-step").innerText(),(k+1)+" of "+n,"one story at a time");
+    await bk.locator(".ls-bk").nth(k).locator(".ls-chip").first().click();
+    assert.notEqual(await bk.locator(".ls-bk").nth(k).locator(".ls-bk-why").innerText(),"","explains why");
+    if(k<n-1)await bk.locator(".ls-bk-next").first().click();
+   }
+   assert.match(await bk.locator(":scope > .ls-in > .ls-fb").innerText(),/of 4 right/);
+   await page.evaluate(()=>window.LessonScroll.close());
    /* Back returns to Games. */
    await page.locator("#back-home").tap();
    assert.equal(await page.locator(".ls-hub").isHidden(),true);
@@ -83,7 +115,7 @@ async function run(){
    assert.deepEqual(errors,[],"no page errors");
    await ctx.close();
   }
-  console.log("Lesson Scroll mobile checks passed at 320 and 390px: hub, 46 scrolls fit, checks, chaining, progress, path button and deep link.");
+  console.log("Lesson Scroll mobile checks passed at 320 and 390px: hub with 46 lessons and 28 case stories, every screen fits, word, compare, think and sorting screens, case story round trip, chaining, progress, path button and deep link.");
  }finally{await browser.close();server.close();}
 }
 run().catch(e=>{console.error(e);server.close();process.exit(1);});

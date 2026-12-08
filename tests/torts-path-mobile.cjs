@@ -64,11 +64,11 @@ async function run(){
    await page.locator(".ls").waitFor();
    const screens=await page.locator(".ls-card").count();
    assert.ok(screens>=10,"Lesson 1 scroll has its screens");
-   assert.equal(await page.evaluate(()=>[...document.querySelectorAll(".ls *")].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.left<-1||r.right>innerWidth+1)&&!e.closest(".ls-swipe,.ls-pop");}).length),0,"Scroll fits the width at "+width);
-   await page.locator(".ls-check .ls-opt").first().tap();
-   assert.match(await page.locator(".ls-check .ls-fb").first().innerText(),/Right/);
-   await page.locator(".ls-reveal .ls-tap").first().tap();
-   assert.equal(await page.locator(".ls-reveal .ls-tap").first().getAttribute("aria-expanded"),"true");
+   assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll(".ls *")].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.left<-1||r.right>innerWidth+1)&&!e.closest(".ls-swipe,.ls-pop");}).map(e=>e.className+": "+e.textContent.slice(0,25)).slice(0,5)),[],"Scroll fits the width at "+width);
+   await page.locator(".ls-k-check .ls-opt").first().tap();
+   assert.match(await page.locator(".ls-k-check .ls-fb").first().innerText(),/Right/);
+   await page.locator(".ls-k-reveal .ls-tap").first().tap();
+   assert.equal(await page.locator(".ls-k-reveal .ls-tap").first().getAttribute("aria-expanded"),"true");
    await page.evaluate(()=>{const t=document.querySelector(".ls-track");t.scrollTop=t.scrollHeight;});
    await page.waitForFunction(()=>document.querySelector(".ls-count").textContent.startsWith(document.querySelectorAll(".ls-card").length+"/"));
    if(process.env.SCROLLSHOT&&width===390)await page.screenshot({path:process.env.SCROLLSHOT});

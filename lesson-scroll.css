@@ -103,3 +103,118 @@
  .ls-tap{padding:12px 14px;margin-bottom:9px}
  .ls-line,.ls-p{margin-bottom:9px}
 }
+
+/* ───── v86 teaching screens ───── */
+.ls-tag{margin:0 0 10px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a90a2}
+.ls-k-chapter .ls-in{text-align:left}
+.ls-chapter-n{margin:0 0 6px;font-size:.9rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#c99a1c}
+.ls-chapter-h{font-size:clamp(1.8rem,8vw,2.4rem)}
+.ls-k-chapter .ls-in::before{content:"";display:block;width:56px;height:5px;border-radius:9px;background:#16203a;margin-bottom:18px}
+
+/* Case story title */
+.ls-case-name{font-size:clamp(1.55rem,7vw,2rem)}
+.ls-case-meta{display:grid;gap:6px;margin:0 0 14px;padding:12px 14px;border:1.5px solid #e3e6ee;border-radius:14px;background:#fafbfd}
+.ls-case-meta p{margin:0;display:flex;gap:10px;font-size:.92em}
+.ls-case-meta span{flex:none;width:4.6em;color:#8a90a2;font-weight:700}
+.ls-is-case .ls-bar span{background:#c99a1c}
+
+/* New word */
+.ls-word-head{margin:0 0 6px}
+.ls-wordname{margin:0;font-size:clamp(2rem,9vw,2.6rem);line-height:1.15;letter-spacing:-.01em;color:#16203a;font-style:italic}
+.ls-say{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;color:#5b6276;font-size:.95em}
+.ls-say strong{color:#16203a;letter-spacing:.02em}
+.ls-say-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid #e3e6ee;background:#fff;font-size:1rem;cursor:pointer}
+.ls-parts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
+.ls-part{display:flex;flex-direction:column;padding:8px 12px;border-radius:12px;background:#f2f4f8;border:1px solid #e3e6ee;line-height:1.3}
+.ls-part b{font-size:1.02em;font-style:italic}
+.ls-part small{font-size:.8em;color:#5b6276;font-weight:650}
+.ls-plus{font-weight:900;color:#8a90a2}
+.ls-means{margin:0 0 12px;font-size:1.05em}
+.ls-means span{color:#5b6276}
+.ls-hook{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#fff8e6;border:1.5px solid #f0dfae}
+.ls-hook span{display:block;font-size:.76rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#9a7412;margin-bottom:2px}
+.ls-hook p{margin:0;font-weight:650}
+
+/* Compare table: label on top, cells side by side — fits small phones. */
+.ls-cmp{display:grid;gap:0;border:1.5px solid #16203a;border-radius:14px;overflow:hidden;font-size:.9em}
+.ls-cmp-head,.ls-cmp-cells{display:grid;grid-template-columns:repeat(var(--n,2),1fr)}
+.ls-cmp-2 .ls-cmp-head,.ls-cmp-2 .ls-cmp-cells{--n:2}
+.ls-cmp-3 .ls-cmp-head,.ls-cmp-3 .ls-cmp-cells{--n:3}
+.ls-cmp-3{font-size:.82em}
+.ls-cmp-head span{background:#16203a;color:#fff;font-weight:800;padding:8px 10px;line-height:1.3}
+.ls-cmp-head span+span{border-left:1px solid rgba(255,255,255,.25)}
+.ls-cmp-row{border-top:1px solid #e3e6ee}
+.ls-cmp-label{margin:0;padding:6px 10px 2px;font-size:.78em;font-weight:800;color:#8a90a2;text-transform:uppercase;letter-spacing:.04em}
+.ls-cmp-cells span{padding:2px 10px 8px;line-height:1.35;font-weight:650}
+.ls-cmp-cells span+span{border-left:1px solid #e3e6ee}
+
+/* Think first */
+.ls-reveal-btn{width:100%;margin-top:4px}
+.ls-answer{margin-top:12px;padding:14px 16px;border-radius:14px;background:#e9f5ee;border:1.5px solid #2c7a4b}
+.ls-answer p{margin:0;font-weight:650}
+.ls-answer.is-shown{animation:ls-pop-in .35s ease both}
+
+/* Don't get confused */
+.ls-trap-bad,.ls-trap-good{padding:12px 14px;border-radius:14px;margin:0 0 10px}
+.ls-trap-bad{background:#fbeceb;border:1.5px solid #e6b8b4}
+.ls-trap-good{background:#e9f5ee;border:1.5px solid #a9d3b9}
+.ls-trap-bad span,.ls-trap-good span{display:block;font-size:.76rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.ls-trap-bad span{color:#b23a32}.ls-trap-good span{color:#2c7a4b}
+.ls-trap-bad p{margin:0;text-decoration:line-through;text-decoration-color:rgba(178,58,50,.5);text-decoration-thickness:1.5px}
+.ls-trap-good p{margin:0;font-weight:700}
+
+/* Sorting game */
+.ls-bk{padding:10px 12px;border:1.5px solid #e3e6ee;border-radius:14px;margin:0 0 8px}
+.ls-bk-q{margin:0 0 8px;font-weight:650;line-height:1.4;font-size:.95em}
+.ls-bk-bins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ls-chip{min-height:42px;padding:6px 8px;border:1.5px solid #e3e6ee;border-bottom-width:3px;border-radius:12px;background:#fff;color:#16203a;font:inherit;font-size:.88em;font-weight:800;cursor:pointer;line-height:1.25}
+.ls-chip.is-right{border-color:#2c7a4b;background:#e9f5ee}
+.ls-chip.is-wrong{border-color:#b23a32;background:#fbeceb}
+.ls-chip:disabled{cursor:default;color:#16203a;opacity:1}
+.ls-bk-why{margin:6px 0 0;font-size:.85em;line-height:1.4}
+.ls-bk-why:empty{display:none}
+.ls-bk-why.is-good{color:#2c7a4b}.ls-bk-why.is-bad{color:#b23a32}
+.ls-k-bucket .ls-fb{min-height:1.6em;margin-top:6px}
+.ls-opts-col{grid-template-columns:1fr}
+
+/* Open a case story from a lesson */
+.ls-casebtn{display:flex;align-items:center;gap:10px;width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid #16203a;border-radius:14px;background:#fff;color:#16203a;font:inherit;font-weight:800;text-align:left;cursor:pointer;min-height:56px}
+.ls-casebtn small{display:block;font-weight:600;color:#5b6276;font-size:.8rem}
+.ls-casebtn .tp-scroll-play{flex:none;width:34px;height:34px;border-radius:50%;background:#c99a1c;color:#fff;display:grid;place-items:center;font-size:.85rem}
+
+/* Read aloud + resume toast */
+.ls-aloud.is-on{background:#16203a;color:#fff;border-color:#16203a}
+.ls-toast{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:12px;
+ background:#16203a;color:#fff;border-radius:12px;padding:8px 8px 8px 14px;font-size:.85rem;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.ls-toast button{border:none;border-radius:9px;background:#fff;color:#16203a;font:inherit;font-weight:800;padding:6px 10px;cursor:pointer}
+
+/* Hub tabs */
+.ls-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 14px;padding:4px;border-radius:14px;background:var(--surface-2,#eef0f5)}
+.ls-tab{min-height:44px;border:none;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-weight:800;cursor:pointer}
+.ls-tab.is-on{background:var(--surface,#fff);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ls-hub-title small{display:block;font-size:.78rem;font-weight:600;color:var(--muted)}
+
+@media (max-height:740px){
+ .ls-wordname{font-size:clamp(1.7rem,8vw,2.2rem)}
+ .ls-hook,.ls-answer{padding:10px 12px}
+ .ls-bk{padding:8px 10px;margin-bottom:6px}
+ .ls-chip{min-height:38px}
+}
+@media (prefers-reduced-motion:reduce){.ls-answer.is-shown{animation:none}}
+.ls-cmp-plain span{padding:8px 10px}
+.ls-cmp-plain span:first-child{font-weight:800;color:#16203a;background:#fafbfd}
+.ls-bk-step{margin:0 0 8px;font-size:.8rem;font-weight:900;color:#c99a1c;letter-spacing:.06em}
+.ls-bk[hidden]{display:none}
+.ls-bk-next{width:100%;margin-top:6px}
+.ls-bk-next[hidden]{display:none}
+@media (max-height:740px){
+ .ls-exam{font-size:.9em;padding:12px 14px;margin-bottom:10px}
+ .ls-cmp{font-size:.82em}.ls-cmp-3{font-size:.76em}
+ .ls-cmp-cells span{padding:2px 8px 6px}.ls-cmp-label{padding:5px 8px 1px}
+ .ls-hook{margin-top:8px}.ls-hook p{font-size:.95em}
+ .ls-parts{margin-bottom:10px}.ls-part{padding:6px 10px}
+ .ls-say{margin-bottom:10px}
+}
+.ls-opts,.ls-bk-bins{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ls-opts.ls-opts-col{grid-template-columns:minmax(0,1fr)}
+.ls-opt,.ls-chip,.ls-tap,.ls-cmp span,.ls-part{min-width:0;overflow-wrap:anywhere}
