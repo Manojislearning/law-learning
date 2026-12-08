@@ -59,6 +59,21 @@ async function run(){
    const before=await page.evaluate(()=>window.LawPoints.total());
    /* Lesson 1: notes, then play with one deliberate mistake. */
    await page.locator(".tp-node.is-current").tap();
+   /* v84: the beginner scroll opens by itself the first time, one idea per screen. */
+   await page.locator(".ls").waitFor();
+   const screens=await page.locator(".ls-card").count();
+   assert.ok(screens>=10,"Lesson 1 scroll has its screens");
+   assert.equal(await page.evaluate(()=>[...document.querySelectorAll(".ls *")].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.left<-1||r.right>innerWidth+1)&&!e.closest(".ls-swipe,.ls-pop");}).length),0,"Scroll fits the width at "+width);
+   await page.locator(".ls-check .ls-opt").first().tap();
+   assert.match(await page.locator(".ls-check .ls-fb").first().innerText(),/Right/);
+   await page.locator(".ls-reveal .ls-tap").first().tap();
+   assert.equal(await page.locator(".ls-reveal .ls-tap").first().getAttribute("aria-expanded"),"true");
+   await page.evaluate(()=>{const t=document.querySelector(".ls-track");t.scrollTop=t.scrollHeight;});
+   await page.waitForFunction(()=>document.querySelector(".ls-count").textContent.startsWith(document.querySelectorAll(".ls-card").length+"/"));
+   if(process.env.SCROLLSHOT&&width===390)await page.screenshot({path:process.env.SCROLLSHOT});
+   await page.getByRole("button",{name:"Close scroll"}).tap();
+   assert.equal(await page.locator(".ls").count(),0,"Scroll closes");
+   assert.match(await page.locator(".tp-scroll-btn").innerText(),/again/,"Scroll remembered as seen");
    assert.match(await page.locator(".tp-card .cw-subject").textContent(),/Quick notes/);
    await page.getByRole("button",{name:"Start lesson →"}).tap();
    const seen=new Set();let first=true,steps=0;

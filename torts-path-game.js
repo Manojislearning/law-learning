@@ -140,6 +140,18 @@ function header(){
 function notes(){
  header();
  var c=el("article",undefined,"cw-card tp-card",box);
+ var LS=root.LessonScroll,lid=view.lesson.id;
+ if(LS&&LS.has(lid)){
+  /* Beginner scroll: one idea per screen before the quiz. Opens by itself the first time. */
+  var startQuiz=function(){if(view&&view.lesson.id===lid)ask();};
+  var label,relabel=function(){label.textContent=LS.seen(lid)?"Watch the scroll again":"New to law? Start with the scroll";};
+  var openScroll=function(){LS.open(lid,{onDone:startQuiz,onClose:relabel});};
+  var sb=btn(undefined,"tp-scroll-btn",c,openScroll);
+  el("span","▶","tp-scroll-play",sb).setAttribute("aria-hidden","true");
+  var st=el("span",undefined,"",sb);label=el("span","","",st);relabel();
+  el("small",LS.info(lid).minutes+" min · swipe up, one idea at a time","",st);
+  if(!LS.seen(lid))setTimeout(function(){if(view&&view.lesson.id===lid)openScroll();},0);
+ }
  el("p","Quick notes","cw-subject",c);
  el("h2",view.lesson.title,"tp-q",c);
  var ul=el("ul",undefined,"tp-notelist",c);view.lesson.notes.forEach(function(n){el("li",n,"",ul);});
@@ -323,14 +335,18 @@ function finish(){
  }
 }
 
-/* Direct link: …/law-learning/#torts opens the path. */
+/* Direct links: …/law-learning/#torts opens the path; #scroll opens Lesson 1 with its beginner scroll. */
 function fromLink(){
- if(location.hash!=="#torts")return;
+ var h=location.hash;
+ if(h!=="#torts"&&h!=="#scroll")return;
  if(root.LawAppCore&&root.LawAppCore.router)root.LawAppCore.router.navigate("words");
  if(history.replaceState)history.replaceState(null,"","#words");
- setTimeout(open,0);
+ setTimeout(function(){
+  open();
+  if(h==="#scroll"){var LS=root.LessonScroll;startLesson(0);if(LS&&LS.has(LESSONS[0].lesson.id)&&LS.seen(LESSONS[0].lesson.id))LS.open(LESSONS[0].lesson.id,{onDone:function(){if(view&&view.index===0)ask();}});}
+ },0);
 }
-if(root.LawAppCore&&root.LawAppCore.router)root.LawAppCore.router.subscribe(function(){if(location.hash==="#torts")fromLink();});
+if(root.LawAppCore&&root.LawAppCore.router)root.LawAppCore.router.subscribe(function(){if(location.hash==="#torts"||location.hash==="#scroll")fromLink();});
 fromLink();
 root.LawTortsPath={open:open,lessons:function(){return LESSONS.map(function(x){return x.lesson.id;});},store:function(){return store;}};
 })(window);

@@ -1,0 +1,80 @@
+/* Lesson Scroll v84 — minimal white screen, big clear text, one idea per screen. */
+.ls{position:fixed;inset:0;z-index:200;background:#fff;color:#16203a;display:flex;flex-direction:column;
+ font-size:clamp(1.12rem,4.6vw,1.3rem);line-height:1.6;-webkit-tap-highlight-color:transparent}
+.ls-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;gap:12px;
+ padding:max(10px,env(safe-area-inset-top)) 14px 10px;background:linear-gradient(#fff 70%,rgba(255,255,255,0))}
+.ls-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #e3e6ee;background:#fff;color:#5b6276;font:inherit;font-size:1rem;font-weight:800;cursor:pointer}
+.ls-bar{flex:1;height:6px;border-radius:99px;background:#eef0f5;overflow:hidden}
+.ls-bar span{display:block;height:100%;width:0;background:#16203a;border-radius:99px;transition:width .35s ease}
+.ls-count{flex:none;font-size:.8rem;font-weight:800;color:#8a90a2;font-variant-numeric:tabular-nums;min-width:3.6ch;text-align:right}
+
+.ls-track{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ls-track::-webkit-scrollbar{display:none}
+.ls-card{position:relative;height:100%;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;
+ padding:76px 26px calc(36px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:hidden}
+.ls-in{width:100%;max-width:520px;max-height:100%;overflow-y:auto}
+
+/* Parts slide in as the screen arrives. */
+.ls-a{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease}
+.ls-card.is-on .ls-a{opacity:1;transform:none}
+
+.ls-emoji{font-size:3.2rem;line-height:1;margin:0 0 14px}
+.ls-card.is-now .ls-emoji{animation:ls-pop-in .6s ease both}
+.ls-h{font-size:clamp(1.6rem,7vw,2.1rem);line-height:1.25;margin:0 0 16px;color:#16203a;letter-spacing:-.01em}
+.ls-p{margin:0 0 12px;color:#2b3550}
+.ls-p:first-of-type{color:#16203a}
+.ls-small{font-size:.92em;color:#5b6276}
+.ls-line{margin:0 0 12px;padding-left:14px;border-left:3px solid #e3e6ee}
+.ls-card.is-on .ls-line:last-child{border-left-color:#c99a1c;font-weight:700}
+.ls-hint{margin:0 0 14px;font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a90a2}
+
+/* Tap to open a meaning. */
+.ls-tap{display:block;width:100%;text-align:left;margin:0 0 12px;padding:16px 18px;border:1.5px solid #e3e6ee;border-radius:16px;background:#fff;
+ color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,background .2s,opacity .45s ease,transform .45s ease}
+.ls-tap strong{display:block;font-size:1.1em}
+.ls-tap strong::after{content:"  +";color:#8a90a2;font-weight:700}
+.ls-tap.is-open strong::after{content:""}
+.ls-mean{display:block;max-height:0;overflow:hidden;opacity:0;color:#2b3550;transition:max-height .35s ease,opacity .3s ease,margin .3s}
+.ls-tap.is-open{border-color:#16203a;background:#fafbfd}
+.ls-tap.is-open .ls-mean{max-height:12em;opacity:1;margin-top:6px}
+.ls-sort{display:grid;gap:0}
+.ls-sort-e{float:right;font-size:1.5rem;line-height:1}
+
+/* Quick check */
+.ls-q{font-size:1.15em;font-weight:750;margin:0 0 18px}
+.ls-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ls-opt{min-height:56px;padding:12px;border:1.5px solid #e3e6ee;border-bottom-width:3px;border-radius:14px;background:#fff;color:#16203a;font:inherit;font-weight:750;cursor:pointer}
+.ls-opt.is-right{border-color:#2c7a4b;background:#e9f5ee}
+.ls-opt.is-wrong{border-color:#b23a32;background:#fbeceb;animation:ls-shake .4s}
+.ls-opt:disabled{cursor:default;color:#16203a;opacity:1}
+.ls-fb{min-height:3.2em;margin:14px 0 0;font-size:.95em}
+.ls-fb.is-good{color:#2c7a4b;font-weight:700}
+.ls-fb.is-bad{color:#b23a32}
+.ls-pop{position:absolute;left:50%;top:42%;transform:translateX(-50%);font-size:1.6rem;font-weight:900;color:#c99a1c;pointer-events:none;animation:ls-float 1.4s ease forwards}
+
+/* Exam line and end */
+.ls-exam{margin:0 0 16px;padding:16px 18px;border-left:4px solid #16203a;background:#fafbfd;border-radius:0 14px 14px 0;font-weight:650}
+.ls-sum{font-size:1.2em;font-weight:800;margin:0 0 24px}
+.ls-end-row{display:grid;gap:10px}
+.ls-go{min-height:56px;border:none;border-radius:16px;background:#16203a;color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #0a1124}
+.ls-go:active{transform:translateY(3px);box-shadow:0 2px 0 #0a1124}
+.ls-again{min-height:48px;border:1.5px solid #e3e6ee;border-radius:16px;background:#fff;color:#5b6276;font:inherit;font-weight:750;cursor:pointer}
+
+.ls-swipe{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);margin:0;font-size:1.6rem;font-weight:900;color:#8a90a2;animation:ls-bob 1.4s ease-in-out infinite}
+.ls button:focus-visible{outline:3px solid #1d4f9a;outline-offset:3px}
+
+/* Button on the lesson's notes screen. */
+.tp-scroll-btn{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 14px;padding:12px 14px;border:1.5px solid var(--text);border-radius:14px;background:var(--surface,#fff);
+ color:var(--text);font:inherit;font-weight:800;text-align:left;cursor:pointer;min-height:52px}
+.tp-scroll-btn small{display:block;font-weight:600;color:var(--muted);font-size:.82rem}
+.tp-scroll-btn .tp-scroll-play{flex:none;width:34px;height:34px;border-radius:50%;background:var(--text);color:#fff;display:grid;place-items:center;font-size:.85rem}
+
+@keyframes ls-bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-8px)}}
+@keyframes ls-pop-in{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes ls-shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes ls-float{0%{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-50px)}}
+@media (prefers-reduced-motion:reduce){
+ .ls-a,.ls-tap{transition:none!important}.ls-a{opacity:1;transform:none}
+ .ls-swipe,.ls-card.is-now .ls-emoji,.ls-opt.is-wrong,.ls-pop{animation:none!important}
+ .ls-track{scroll-behavior:auto}
+}

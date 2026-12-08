@@ -1,3 +1,10 @@
+## Version 84 — Lesson Scroll for beginners
+
+- **Torts Path, Lesson 1 ("What is a tort?")** now starts with a **scroll**: a full-screen, swipe-up story with one idea per screen, written for someone who knows no law yet. It covers the Ravi–Suresh bike story, plaintiff and defendant, damages, why they are "unliquidated", where the word "tort" comes from, crime vs tort vs breach of contract, one act being both a crime and a tort, two quick tap checks, and the Section 2(m) Limitation Act line to write in the exam.
+- It opens by itself the first time you open Lesson 1. After that, a **▶ Watch the scroll again** button sits on the lesson's notes screen. The last screen has **Start the quiz →**.
+- Direct link: `#scroll` (for example `https://manojislearning.github.io/law-learning/#scroll`).
+- Content: `lesson-scroll-data.js` (keyed by lesson id, so more lessons can get a scroll). Viewer: `lesson-scroll.js` + `lesson-scroll.css`. White screen, big text, motion turned off for "reduce motion" users.
+
 ## Version 83 — Contract Path, Family Law Path and mistakes practice
 
 - **Contract Path** (`#contractpath`) — Indian Contract Act, 1872: offer and acceptance, communication, consideration and privity, capacity, free consent, void agreements, discharge and frustration, damages and quasi-contracts. 8 lessons, 3 units, 15 case briefs.
