@@ -1,3 +1,12 @@
+## Version 85 — Scrolls for every lesson (46)
+
+- **Every lesson in all five paths now has a beginner scroll**: Torts (20), BNS (7), Constitution (4), Contract (8) and Family Law (7). Each one is a short swipe-up story in simple English: one idea per screen, everyday Karnataka examples, tap-to-open words, two quick checks, an exam line and a one-line summary. All are built only from each lesson's checked notes.
+- **📜 Scrolls — start here** is now the first entry in **Games**. It lists all 46 scrolls by subject. They are all open, with no unlocking. It shows how many you have finished and a **Continue** button, and the last screen of each scroll leads to the next one.
+- In any path, a lesson's scroll opens by itself the first time; after that the **▶ Watch the scroll again** button stays on the notes screen, and **Start the quiz →** goes straight to the questions.
+- Tap cards open one at a time, so every screen fits a small phone without inner scrolling (checked at 320px and 390px).
+- Direct links: `#scrolls` (the list) and `#scroll` (Torts Lesson 1).
+- Files: `lesson-scroll-torts.js`, `lesson-scroll-crime-constitution.js`, `lesson-scroll-contract-family.js`. Tests: `tests/lesson-scroll.test.mjs`, `tests/lesson-scroll-mobile.cjs`.
+
 ## Version 84 — Lesson Scroll for beginners
 
 - **Torts Path, Lesson 1 ("What is a tort?")** now starts with a **scroll**: a full-screen, swipe-up story with one idea per screen, written for someone who knows no law yet. It covers the Ravi–Suresh bike story, plaintiff and defendant, damages, why they are "unliquidated", where the word "tort" comes from, crime vs tort vs breach of contract, one act being both a crime and a tort, two quick tap checks, and the Section 2(m) Limitation Act line to write in the exam.

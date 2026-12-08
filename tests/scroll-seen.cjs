@@ -1,0 +1,15 @@
+/* Test helper: mark beginner scrolls as already seen, so game tests are not covered by the scroll
+   that opens by itself the first time. Pass ids to leave unseen. */
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
+function seenStore(except=[]){
+ const ctx={window:{}};
+ for(const f of ["lesson-scroll-data.js","lesson-scroll-torts.js","lesson-scroll-crime-constitution.js","lesson-scroll-contract-family.js"])
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,"..",f),"utf8"),ctx);
+ const out={};for(const id of Object.keys(ctx.window.LESSON_SCROLLS))if(!except.includes(id))out[id]="2026-01-01";
+ return JSON.stringify(out);
+}
+async function markScrollsSeen(ctx,except){
+ await ctx.addInitScript(s=>{try{if(!localStorage.getItem("law-learning-scroll-seen-v1"))localStorage.setItem("law-learning-scroll-seen-v1",s);}catch(e){}},seenStore(except));
+}
+module.exports={seenStore,markScrollsSeen};

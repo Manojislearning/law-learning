@@ -86,3 +86,7 @@ jobs:
         run: |
           node --check tests/torts-path-mobile.cjs
           node tests/torts-path-mobile.cjs
+      - name: Verify Lesson Scrolls
+        run: |
+          node --check tests/lesson-scroll-mobile.cjs
+          node tests/lesson-scroll-mobile.cjs

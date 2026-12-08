@@ -3,6 +3,7 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),http=require("node:http"),path=require("node:path");
 const {chromium}=require("playwright");
+const {markScrollsSeen}=require("./scroll-seen.cjs");
 const root=path.resolve(__dirname,"..");
 const mime={".html":"text/html;charset=utf-8",".js":"text/javascript;charset=utf-8",".mjs":"text/javascript;charset=utf-8",".css":"text/css;charset=utf-8",".json":"application/json",".png":"image/png",".woff":"font/woff",".svg":"image/svg+xml"};
 const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new URL(req.url,"http://x").pathname);}catch{res.writeHead(400);res.end();return;}
@@ -14,7 +15,7 @@ async function run(){
  const browser=await chromium.launch({headless:true});
  try{
   for(const width of [320,390,768]){
-   const ctx=await browser.newContext({viewport:{width,height:800},isMobile:true,hasTouch:true,reducedMotion:"reduce",serviceWorkers:"block"});
+   const ctx=await browser.newContext({viewport:{width,height:800},isMobile:true,hasTouch:true,reducedMotion:"reduce",serviceWorkers:"block"});await markScrollsSeen(ctx,[]);
    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
    const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
    let n=0;const go=async h=>{await page.goto(base+"?r="+(++n)+h,{waitUntil:"load"});};

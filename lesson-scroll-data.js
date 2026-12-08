@@ -10,7 +10,8 @@
      end    — summary and the button to start the quiz */
 (function(root){
 "use strict";
-root.LESSON_SCROLLS={
+var S=root.LESSON_SCROLLS=root.LESSON_SCROLLS||{};
+Object.assign(S,{
 u1l1:{
  title:"What is a tort?",
  minutes:2,
@@ -56,5 +57,5 @@ u1l1:{
 
   {k:"end",h:"In one line",line:"Tort = a civil wrong → the person hurt sues → the court gives damages.",btn:"Start the quiz →"}
  ]}
-};
+});
 })(window);

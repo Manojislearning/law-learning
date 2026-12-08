@@ -20,7 +20,7 @@ async function run(){
    await page.goto(base+"#home",{waitUntil:"load"});
    await page.locator('#home-view [data-open="words"]').tap();
    await page.waitForFunction(()=>document.getElementById("section-title").textContent==="Games");
-   assert.deepEqual(await page.locator("#w-chooser .w-level strong").allInnerTexts(),["Legal Words","Difficult Words","Confusing Words","Marriage Law Cases","Torts Path","BNS Path","Constitution Path","Contract Path","Family Law Path"]);
+   assert.deepEqual(await page.locator("#w-chooser .w-level strong").allInnerTexts(),["📜 Scrolls — start here","Legal Words","Difficult Words","Confusing Words","Marriage Law Cases","Torts Path","BNS Path","Constitution Path","Contract Path","Family Law Path"]);
    await page.locator('#w-chooser [data-confuse]').tap();
    assert.match(await page.locator(".cw-title").innerText(),/Confusing Words/);
    const before=await page.evaluate(()=>window.LawPoints.total());

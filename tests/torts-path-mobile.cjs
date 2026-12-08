@@ -3,6 +3,7 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),http=require("node:http"),path=require("node:path");
 const {chromium}=require("playwright");
+const {markScrollsSeen}=require("./scroll-seen.cjs");
 const root=path.resolve(__dirname,"..");
 const mime={".html":"text/html;charset=utf-8",".js":"text/javascript;charset=utf-8",".css":"text/css;charset=utf-8",".json":"application/json",".svg":"image/svg+xml",".webmanifest":"application/manifest+json",".png":"image/png",".woff":"font/woff"};
 const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new URL(req.url,"http://x").pathname);}catch{res.writeHead(400);res.end();return;}
@@ -37,7 +38,7 @@ async function run(){
  const browser=await chromium.launch({headless:true});
  try{
   for(const width of [320,390,768]){
-   const ctx=await browser.newContext({viewport:{width,height:780},isMobile:true,hasTouch:true,reducedMotion:"reduce"});
+   const ctx=await browser.newContext({viewport:{width,height:780},isMobile:true,hasTouch:true,reducedMotion:"reduce"});await markScrollsSeen(ctx,["u1l1"]);
    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
    const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(base+"#home",{waitUntil:"load"});
@@ -121,7 +122,7 @@ async function run(){
     await page.locator(".tp-node.is-current").tap();await page.getByRole("button",{name:"Start lesson →"}).tap();await answer(page,false);await page.screenshot({path:process.env.SHOT.replace(".png","-q.png"),fullPage:true});}
    await ctx.close();
   }
-  { const ctx=await browser.newContext({viewport:{width:390,height:780},isMobile:true,hasTouch:true});await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
+  { const ctx=await browser.newContext({viewport:{width:390,height:780},isMobile:true,hasTouch:true});await markScrollsSeen(ctx,["u1l1"]);await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
     const page=await ctx.newPage();await page.goto(base+"#torts",{waitUntil:"load"});
     await page.locator(".tp .cw-title").waitFor();assert.equal(await page.locator(".tp[aria-label=\"Torts Path game\"]").isVisible(),true,"#torts opens the path directly");
     await ctx.close(); }

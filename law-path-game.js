@@ -149,6 +149,9 @@ function header(){
 function notes(){
  header();
  var c=el("article",undefined,"cw-card tp-card",box);
+ /* Beginner scroll (lesson-scroll.js): one idea per screen before the quiz. */
+ var lid=view.lesson.id;
+ if(root.LessonScroll)root.LessonScroll.attach(c,lid,{isActive:function(){return !!view&&view.lesson.id===lid;},startQuiz:ask});
  el("p","Quick notes","cw-subject",c);
  el("h2",view.lesson.title,"tp-q",c);
  var ul=el("ul",undefined,"tp-notelist",c);view.lesson.notes.forEach(function(n){el("li",n,"",ul);});

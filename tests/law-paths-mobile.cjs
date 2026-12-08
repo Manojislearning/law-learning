@@ -3,6 +3,7 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),http=require("node:http"),path=require("node:path");
 const {chromium}=require("playwright");
+const {markScrollsSeen}=require("./scroll-seen.cjs");
 const root=path.resolve(__dirname,"..");
 const mime={".html":"text/html;charset=utf-8",".js":"text/javascript;charset=utf-8",".css":"text/css;charset=utf-8",".json":"application/json",".svg":"image/svg+xml",".webmanifest":"application/manifest+json",".png":"image/png",".woff":"font/woff"};
 const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new URL(req.url,"http://x").pathname);}catch{res.writeHead(400);res.end();return;}
@@ -38,7 +39,7 @@ async function run(){
  const browser=await chromium.launch({headless:true});
  try{
   for(const width of [320,390]){
-   const ctx=await browser.newContext({viewport:{width,height:780},isMobile:true,hasTouch:true,reducedMotion:"reduce"});
+   const ctx=await browser.newContext({viewport:{width,height:780},isMobile:true,hasTouch:true,reducedMotion:"reduce"});await markScrollsSeen(ctx,[]);
    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
    const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(base+"#home",{waitUntil:"load"});
@@ -71,7 +72,7 @@ async function run(){
    await ctx.close();
   }
   /* v83: a missed question is remembered and comes first in practice. */
-  { const ctx=await browser.newContext({viewport:{width:390,height:780},isMobile:true,hasTouch:true,reducedMotion:"reduce"});await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
+  { const ctx=await browser.newContext({viewport:{width:390,height:780},isMobile:true,hasTouch:true,reducedMotion:"reduce"});await markScrollsSeen(ctx,[]);await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
     const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
     await page.goto(base+"#contractpath",{waitUntil:"load"});
     const box=page.locator('.tp[aria-label="Contract Path game"]');
@@ -94,7 +95,7 @@ async function run(){
     assert.deepEqual(errors,[]);
     await ctx.close(); }
   for(const [hash,name] of [["bnspath","BNS Path"],["conpath","Constitution Path"],["contractpath","Contract Path"],["familypath","Family Law Path"]]){
-   const ctx=await browser.newContext({viewport:{width:390,height:780},isMobile:true,hasTouch:true});await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
+   const ctx=await browser.newContext({viewport:{width:390,height:780},isMobile:true,hasTouch:true});await markScrollsSeen(ctx,[]);await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
    const page=await ctx.newPage();await page.goto(base+"#"+hash,{waitUntil:"load"});
    const box=page.locator('.tp[aria-label="'+name+' game"]');
    await box.locator(".cw-title").waitFor();assert.equal(await box.isVisible(),true,"#"+hash+" opens the path directly");

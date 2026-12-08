@@ -78,3 +78,28 @@
  .ls-swipe,.ls-card.is-now .ls-emoji,.ls-opt.is-wrong,.ls-pop{animation:none!important}
  .ls-track{scroll-behavior:auto}
 }
+
+/* Scrolls hub in Games */
+#words-view .ls-hub[hidden]{display:none!important}
+.ls-hub-count{margin:6px 0 14px;font-size:.88rem;font-weight:750;color:var(--muted)}
+.ls-hub-next{margin-bottom:6px}
+.ls-hub-group{margin:20px 0 4px}
+.ls-hub-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--text);padding-bottom:6px;margin-bottom:8px}
+.ls-hub-head h3{margin:0;font-size:1.12rem}
+.ls-hub-head span{font-size:.85rem;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.ls-hub-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ls-hub-item{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface,#fff);
+ color:var(--text);font:inherit;font-weight:700;text-align:left;cursor:pointer;line-height:1.35}
+.ls-hub-mark{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:.85rem;font-weight:900;border:1.5px solid var(--text);color:var(--text)}
+.ls-hub-item.is-seen .ls-hub-mark{background:#c99a1c;border-color:#c99a1c;color:#fff}
+.ls-hub-title{flex:1;overflow-wrap:anywhere}
+
+/* Short phones: a little tighter so every screen fits without inner scrolling. */
+@media (max-height:740px){
+ .ls{font-size:clamp(1.02rem,4.3vw,1.18rem);line-height:1.5}
+ .ls-card{padding-top:66px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+ .ls-emoji{font-size:2.6rem;margin-bottom:10px}
+ .ls-h{font-size:clamp(1.4rem,6.4vw,1.8rem);margin-bottom:12px}
+ .ls-tap{padding:12px 14px;margin-bottom:9px}
+ .ls-line,.ls-p{margin-bottom:9px}
+}
