@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-07T08:36:37Z",
+  "generatedAt": "2026-12-08T02:19:23Z",
   "items": [
     {
       "id": "1a467746083e5217",
@@ -47,17 +47,6 @@
       "brief": "The demand comprises a tax liability of ₹64.68 crore and interest of ₹8.62 crore."
     },
     {
-      "id": "5d34b34a8547db56",
-      "title": "SKV Law Offices launches real estate practice, appoints Sushant Chavan as partner",
-      "url": "https://legal.economictimes.indiatimes.com/news/corporate-business/skv-law-offices-launches-real-estate-practice-appoints-sushant-chavan-as-partner/136367770",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-02T09:32:19Z",
-      "category": "Latest",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136367770,imgsize-537361,width-1200,height=627,overlay-etlegal,resizemode-75/corporate-business/skv-law-offices-launches-real-estate-practice-appoints-sushant-chavan-as-partner.jpg",
-      "brief": "The new practice adds a real estate vertical to SKV Law Offices' existing work across energy, infrastructure and regulatory matters."
-    },
-    {
       "id": "d3171adbbe102fd3",
       "title": "CERC relaxes land deadline for IndianOil NTPC Green Energy’s 600 MW Kutch solar project; SKV Law Offices secures relief",
       "url": "https://legal.economictimes.indiatimes.com/news/litigation/cerc-relaxes-land-deadline-for-indianoil-ntpc-green-energys-600-mw-kutch-solar-project-skv-law-offices-secures-relief/136367665",
@@ -89,17 +78,6 @@
       "priority": 0,
       "image": "https://etimg.etb2bimg.com/thumb/msid-136148701,imgsize-72088,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/why-indias-agentic-ai-boom-needs-both-strong-corporate-governance-and-a-light-legal-floor.jpg",
       "brief": "As AI agents make autonomous financial and legal decisions in India, corporate self-governance isn't enough. India needs a light, principle-based law setting clear liability…"
-    },
-    {
-      "id": "f2fc00e14495ec63",
-      "title": "CJI stresses constitutional morality, integrity in legal profession",
-      "url": "https://legal.economictimes.indiatimes.com/news/law-policy/cji-stresses-constitutional-morality-integrity-in-legal-profession/136112340",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-11-23T18:21:00Z",
-      "category": "Supreme Court",
-      "priority": 1,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136112340,imgsize-67404,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/cji-stresses-constitutional-morality-integrity-in-legal-profession.jpg",
-      "brief": "CJI Kant was delivering the inaugural lecture of the colloquium series on Law, Society and Governance -- 'Dharmakshetra: The Path of Righteousness' -- at…"
     }
   ]
 }
