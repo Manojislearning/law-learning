@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="./law-notes.css?v=77" />
   <link rel="stylesheet" href="./timelines.css?v=80" />
   <link rel="stylesheet" href="./calendar.css?v=88" />
+  <link rel="stylesheet" href="./updates.css?v=88" />
   <link rel="stylesheet" href="./case-book.css?v=81" />
   <link rel="stylesheet" href="./paper-theme.css?v=75" />
   <script>try{if(JSON.parse(localStorage.getItem("law-learning-theme-v1")||"{}").paper!==false)document.documentElement.classList.add("paper");}catch(e){document.documentElement.classList.add("paper");}</script>
@@ -96,6 +97,7 @@
           </nav>
           <h3 class="student-group">Exams</h3>
           <nav class="student-hub-grid" aria-label="Exams">
+            <button class="home-card student-hub-card" type="button" data-open="updates"><strong>Updates &amp; Rules</strong><span class="student-hub-arrow" aria-hidden="true">→</span></button>
             <button class="home-card student-hub-card" type="button" data-open="calendar"><strong>Law Calendar</strong><span class="student-hub-arrow" aria-hidden="true">→</span></button>
             <button class="home-card student-hub-card" type="button" data-open="papers"><strong>Exam Papers &amp; Answers</strong><span class="student-hub-arrow" aria-hidden="true">→</span></button>
             <button class="home-card student-hub-card" type="button" data-open="exam"><strong>Exam Pattern</strong><span class="student-hub-arrow" aria-hidden="true">→</span></button>
@@ -114,6 +116,8 @@
       <section id="timelines-view" class="main-view" aria-label="Timelines"></section>
 
       <section id="calendar-view" class="main-view" aria-label="Law calendar"></section>
+
+      <section id="updates-view" class="main-view" aria-label="Updates and rules"></section>
 
       <section id="cases-view" class="main-view" aria-label="Case Book"></section>
 
@@ -464,6 +468,7 @@
   <script src="./lesson-scroll-bns.js?v=87"></script>
   <script src="./lesson-scroll-crime-constitution.js?v=87"></script>
   <script src="./lesson-scroll-contract-family.js?v=85"></script>
+  <script src="./updates-data.js?v=88"></script>
   <script src="./case-scroll-torts.js?v=86"></script>
   <script src="./case-scroll-torts-2.js?v=86"></script>
   <script src="./case-scroll-bns.js?v=87"></script>
@@ -479,9 +484,10 @@
   <script src="./timelines-view.js?v=80"></script>
   <script src="./calendar-data.js?v=88"></script>
   <script src="./calendar-view.js?v=88"></script>
-  <script src="./cases-data.js?v=81"></script>
+  <script src="./updates-view.js?v=88"></script>
+  <script src="./cases-data.js?v=88"></script>
   <script src="./cases-data-2.js?v=81"></script>
-  <script src="./case-words-data.js?v=81"></script>
+  <script src="./case-words-data.js?v=88"></script>
   <script src="./past-paper-data.js?v=25"></script>
   <script src="./past-paper-models-1.js?v=59"></script>
   <script src="./past-paper-models-2.js?v=59"></script>

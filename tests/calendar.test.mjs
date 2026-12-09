@@ -32,6 +32,6 @@ test("Calendar is wired into the app",()=>{
  assert.ok(html.includes('data-open="calendar"')&&html.includes('id="calendar-view"'));
  const core=read("app-core.js");
  assert.ok(core.includes('calendar:["KSLU · Academic dates","Law Calendar"]'));
- assert.equal(core.split('"cases","calendar"]').length-1,2,"Calendar goes back to Student");
+ assert.equal(core.split('"cases","calendar","updates"]').length-1,2,"Calendar and Updates go back to Student");
  assert.doesNotMatch(read("calendar-view.js"),/innerHTML/);
 });

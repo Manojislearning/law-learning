@@ -1,3 +1,15 @@
+## Version 89 — Updates & Rules, 13 new contract cases
+
+- **Student → Exams → Updates & Rules** (`#updates`): short summaries of instructions and updates, each with its source, and a **▶ Read the scroll** button that explains it in simple English (swipe-up screens, read aloud, quick check). **Read all** plays the unread ones in order.
+  - College notices for Sem 1 (attendance, internals, exam medium, notes, moot court, admission papers)
+  - KSLU calendar 2026–27
+  - 13 new offer and acceptance cases
+  - Sem 1 syllabus check against the KSLU syllabus (all topics present; watch points: Consumer Protection Act 2019, Specific Relief 2018 changes, BNS not IPC)
+  - KSLU circular 2555(A), 12 March 2026: Labour and Industrial Law I and II under the new Labour Codes; legislative and plain-language drafting in the Sem 5 drafting paper
+  - KSLU rules for the 3-year LL.B. (2009 Regulations and 2015 amendment): semesters, internship, attendance, promotion, time limit, classes
+- **Case Book: 13 offer and acceptance cases added** — Harvey v Facey, Hyde v Wrench, Adams v Lindsell, Powell v Lee, Brogden v Metropolitan Railway, Ramsgate Hotel v Montefiore, Dickinson v Dodds, Byrne v Van Tienhoven, Errington v Errington, Rose and Frank v Crompton, Harris v Nickerson, Payne v Cave, Warlow v Harrison. New words: auction, counter-offer, lapse, postal rule, revocation.
+- Files: `updates-data.js`, `updates-view.js`, `updates.css`, `cases-data.js`, `case-words-data.js`. Test: `tests/updates.test.mjs`.
+
 ## Version 88 — Law Calendar
 
 - **Student → Exams → Law Calendar** (`#calendar`) shows the KSLU academic calendar for 2026–27: odd semester 1 Oct 2026 – 28 Jan 2027, midterm vacation with exams, valuation, internship and results 29 Jan – 14 Mar 2027, even semester 15 Mar – 12 Jul 2027, vacation with exams 13 Jul – 26 Aug 2027, and the 2027–28 reopening still to be announced.

@@ -119,6 +119,86 @@ add({id:"kailashnath",name:"Kailash Nath Associates v Delhi Development Authorit
  rule:"Forfeiture under Section 74 needs some legal injury or loss; no loss, no compensation.",
  exam:"In Kailash Nath Associates v DDA (2015), forfeiture of earnest money was set aside because DDA suffered no loss; Section 74 awards only reasonable compensation for actual loss."});
 
+/* Offer and acceptance — added in v88 from the class list of 20 cases. */
+add({id:"harvey",name:"Harvey v Facey",also:["Harvey v. Facey"],cite:"[1893] AC 552",court:"Privy Council (from Jamaica)",year:1893,subject:"contract",
+ facts:"Harvey telegraphed Facey: 'Will you sell us Bumper Hall Pen? Telegraph lowest cash price.' Facey replied: 'Lowest price for Bumper Hall Pen £900.' Harvey telegraphed that he agreed to buy at £900. Facey did not reply.",
+ issue:"Was Facey's reply about the lowest price an [[offer]] that Harvey could accept?",
+ held:"No. Facey only answered the question about price. He never said he was willing to sell. Harvey's last telegram was itself an offer, and Facey never accepted it.",
+ rule:"Giving information about a price is not an offer; an offer must show willingness to be bound (Section 2(a)).",
+ exam:"In Harvey v Facey (1893), the Privy Council held that a reply stating the lowest price was only information, not an offer. A proposal under Section 2(a) needs a clear willingness to be bound."});
+add({id:"hydewrench",name:"Hyde v Wrench",also:["Hyde v. Wrench"],cite:"(1840) 3 Beav 334",court:"Rolls Court, England",year:1840,subject:"contract",
+ facts:"Wrench offered to sell his farm to Hyde for £1,000. Hyde replied offering £950. Wrench refused. Hyde then wrote that he would pay £1,000 after all. Wrench refused to sell, and Hyde sued.",
+ issue:"After making a [[counter-offer]], could Hyde go back and accept the original offer?",
+ held:"No. Hyde's offer of £950 was a counter-offer. It rejected and ended Wrench's offer, so there was nothing left to accept.",
+ rule:"A counter-offer rejects the original offer; acceptance must be absolute and unqualified (Section 7).",
+ exam:"In Hyde v Wrench (1840), a counter-offer of £950 destroyed the original offer of £1,000, so a later 'acceptance' made no contract. Under Section 7, acceptance must be absolute and unqualified."});
+add({id:"adamslindsell",name:"Adams v Lindsell",also:["Adams v. Lindsell"],cite:"(1818) 1 B & Ald 681",court:"King's Bench, England",year:1818,subject:"contract",
+ facts:"Lindsell wrote offering wool to Adams and asked for a reply by post. Lindsell wrongly addressed the letter, so it arrived late. Adams posted acceptance the same evening. Before it reached Lindsell, Lindsell sold the wool to someone else.",
+ issue:"When is an acceptance sent by post complete?",
+ held:"When it is posted. The contract was made when Adams posted his letter, so Lindsell was liable for selling the wool to someone else.",
+ rule:"Under the [[postal rule]], acceptance by post is complete when the letter is posted (compare Section 4).",
+ exam:"In Adams v Lindsell (1818), acceptance was complete the moment the letter was posted. In India, Section 4 says acceptance is complete against the proposer when it is put in the course of transmission."});
+add({id:"powelllee",name:"Powell v Lee",also:["Powell v. Lee"],cite:"(1908) 99 LT 284",court:"King's Bench Division, England",year:1908,subject:"contract",
+ facts:"Powell applied to be headmaster of a school. The managers decided to appoint him but did not tell him. One manager, without permission, told Powell he was selected. The managers then changed their minds and appointed someone else.",
+ issue:"Was there an [[acceptance]] when the news came from a person who had no authority to give it?",
+ held:"No. Acceptance must be told to the offeror by the acceptor or someone he authorises. The manager had no authority, so no contract was made.",
+ rule:"Acceptance must be communicated by the acceptor or his authorised agent; information from an unauthorised person is not enough.",
+ exam:"In Powell v Lee (1908), news of selection given by an unauthorised manager was not a valid acceptance, so Powell had no contract. Acceptance must come from the acceptor or his authorised agent."});
+add({id:"brogden",name:"Brogden v Metropolitan Railway Co",also:["Brogden v. Metropolitan Railway Co","Brogden v Metropolitan Railway"],cite:"(1877) 2 App Cas 666",court:"House of Lords",year:1877,subject:"contract",
+ facts:"Brogden had supplied coal to the railway company for years. They prepared a written agreement. Brogden filled in a blank, wrote 'approved' and sent it back. The company's manager put it in a drawer and never signed it. Both sides then traded on its terms.",
+ issue:"Was there a contract when the written agreement was never formally accepted?",
+ held:"Yes. By ordering and supplying coal on the terms of the draft, both sides showed they accepted it. A contract was made by conduct.",
+ rule:"Acceptance can be shown by conduct (Sections 8 and 9).",
+ exam:"In Brogden v Metropolitan Railway Co (1877), the House of Lords held that acting on the terms of an unsigned draft amounted to acceptance by conduct. Under Section 9, a promise may be implied from conduct."});
+add({id:"ramsgate",name:"Ramsgate Victoria Hotel Co v Montefiore",also:["Ramsgate Victoria Hotel Co. v. Montefiore","Ramsgate Hotel v Montefiore","Ramsgate Victoria Hotel v Montefiore"],cite:"(1866) LR 1 Ex 109",court:"Court of Exchequer, England",year:1866,subject:"contract",
+ facts:"In June, Montefiore applied to buy shares in the hotel company. He heard nothing. In November, the company allotted the shares to him and asked him to pay. He refused.",
+ issue:"Was his offer to buy shares still open after five months?",
+ held:"No. The offer had [[lapse|lapsed]] because the company did not accept it within a reasonable time. Montefiore did not have to take the shares.",
+ rule:"An offer lapses if not accepted within the stated time or, if none is stated, within a reasonable time (Section 6(2)).",
+ exam:"In Ramsgate Victoria Hotel Co v Montefiore (1866), an offer for shares made in June had lapsed by November. Under Section 6(2), a proposal is revoked by lapse of a reasonable time."});
+add({id:"dickinsondodds",name:"Dickinson v Dodds",also:["Dickinson v. Dodds"],cite:"(1876) 2 Ch D 463",court:"Court of Appeal, England",year:1876,subject:"contract",
+ facts:"Dodds offered to sell a house to Dickinson and said the offer was open till Friday 9 am. On Thursday, Dodds sold it to Allan. Dickinson heard about the sale from another person, Berry. He still tried to accept before Friday.",
+ issue:"Was the offer still open, although Dodds himself never withdrew it?",
+ held:"No. Dodds could withdraw before acceptance, since Dickinson gave nothing to keep it open. Dickinson knew from a reliable person that the house was sold, so the offer had ended.",
+ rule:"An offer can be withdrawn any time before acceptance, even if promised open till a date; English law accepted reliable news of [[revocation]].",
+ exam:"In Dickinson v Dodds (1876), an offer was revoked when the offeree learnt from a reliable person that the house was sold. In India, Section 6(1) speaks of notice of revocation by the proposer, so use this rule carefully."});
+add({id:"byrnevantienhoven",name:"Byrne v Van Tienhoven",also:["Byrne & Co v Van Tienhoven","Byrne v. Van Tienhoven","Byrne & Co v Van Tienhoven & Co"],cite:"(1880) 5 CPD 344",court:"Common Pleas Division, England",year:1880,subject:"contract",
+ facts:"On 1 October, Van Tienhoven posted an offer from Cardiff to Byrne in New York. On 8 October, he posted a letter withdrawing it. Byrne got the offer on 11 October and accepted at once. The withdrawal letter reached him on 20 October.",
+ issue:"Was the [[revocation]] effective when it was posted, or only when it reached Byrne?",
+ held:"Only when it reached Byrne. By then he had already accepted, so a contract was made.",
+ rule:"A revocation works only when it is communicated to the offeree, not when it is posted (Sections 4 and 5).",
+ exam:"In Byrne v Van Tienhoven (1880), a revocation posted before acceptance but received after it had no effect. Revocation must be communicated; under Section 5 it must come before acceptance is complete against the proposer."});
+add({id:"errington",name:"Errington v Errington and Woods",also:["Errington v. Errington and Woods","Errington v Errington"],cite:"[1952] 1 KB 290",court:"Court of Appeal, England",year:1952,subject:"contract",
+ facts:"A father bought a house with a loan for his son and daughter-in-law. He told them that if they paid all the loan instalments, the house would be theirs. They started paying. After the father died, his widow tried to make them leave.",
+ issue:"Could the promise be taken back after the couple had started paying?",
+ held:"No. It was a [[unilateral contract]]. Once they began paying, the promise could not be withdrawn as long as they kept paying.",
+ rule:"In a unilateral offer, once the other side starts performing, the offeror cannot withdraw while performance continues.",
+ exam:"In Errington v Errington and Woods (1952), a father's promise that the house would belong to the couple if they paid the instalments could not be revoked once they had started paying."});
+add({id:"rosefrank",name:"Rose and Frank Co v J.R. Crompton & Bros",also:["Rose & Frank Co v J.R. Crompton & Bros","Rose & Frank Co. v. J.R. Crompton & Bros. Ltd.","Rose and Frank v Crompton"],cite:"[1925] AC 445",court:"House of Lords",year:1925,subject:"contract",
+ facts:"Two businesses signed an agreement for supplying paper. It said it was not a formal or legal agreement, only an honourable pledge, and would not go to the courts. Later one side ended the arrangement.",
+ issue:"Was the agreement legally binding, though the parties said it was not?",
+ held:"No. Business people can clearly say they do not want legal relations. The agreement itself was not binding, but orders already placed and accepted were binding contracts.",
+ rule:"Business agreements are presumed binding, unless the parties clearly say otherwise ([[intention to create legal relations]]).",
+ exam:"In Rose and Frank Co v J.R. Crompton & Bros (1925), an 'honourable pledge' clause showed there was no intention to create legal relations, so the agreement was not enforceable, though orders already accepted were."});
+add({id:"harrisnickerson",name:"Harris v Nickerson",also:["Harris v. Nickerson"],cite:"(1873) LR 8 QB 286",court:"Queen's Bench, England",year:1873,subject:"contract",
+ facts:"An auctioneer advertised that office furniture would be sold at an [[auction]] in Bury St Edmunds. Harris travelled there from London to buy it. The furniture was taken out of the sale. Harris claimed his travel costs.",
+ issue:"Was the advertisement of an auction an [[offer]] to everyone who came?",
+ held:"No. The advertisement only said what the auctioneer meant to do. It was not an offer, so Harris could not claim his costs.",
+ rule:"An advertisement of an auction is only an [[invitation to offer]], not an offer.",
+ exam:"In Harris v Nickerson (1873), an advertisement that goods would be auctioned was held to be only a statement of intention, so a buyer who travelled to the sale could not recover his expenses."});
+add({id:"paynecave",name:"Payne v Cave",also:["Payne v. Cave"],cite:"(1789) 3 TR 148",court:"King's Bench, England",year:1789,subject:"contract",
+ facts:"At an [[auction]], Cave made the highest bid for a worsted mill. Before the auctioneer brought down the hammer, he withdrew his bid.",
+ issue:"Can a bidder withdraw his bid before the hammer falls?",
+ held:"Yes. A bid is only an [[offer]]. The auctioneer accepts it when the hammer falls. Before that, the bidder may withdraw it.",
+ rule:"A bid is an offer and can be withdrawn before the fall of the hammer (Section 64(2), Sale of Goods Act, 1930).",
+ exam:"In Payne v Cave (1789), a bidder withdrew his bid before the hammer fell and was not bound. In India, Section 64(2) of the Sale of Goods Act, 1930 also lets a bidder retract before the sale is announced complete."});
+add({id:"warlowharrison",name:"Warlow v Harrison",also:["Warlow v. Harrison"],cite:"(1859) 1 E & E 309",court:"Exchequer Chamber, England",year:1859,subject:"contract",
+ facts:"A horse was advertised for sale by [[auction]] 'without reserve'. Warlow made the highest real bid. The owner's agent then bid more, and the horse was 'sold' back to the owner. Warlow sued the auctioneer.",
+ issue:"Does an auctioneer who advertises a sale 'without reserve' make a promise to the highest bidder?",
+ held:"Yes. By saying 'without reserve', the auctioneer promised to sell to the highest real bidder. He broke that side promise and was liable.",
+ rule:"In a sale 'without reserve', the auctioneer promises to sell to the highest genuine bidder; breaking it makes him liable.",
+ exam:"In Warlow v Harrison (1859), an auctioneer who advertised a sale 'without reserve' was liable to the highest genuine bidder when the owner bid through an agent."});
+
 /* ───────────── TORTS ───────────── */
 add({id:"ashby",name:"Ashby v White",also:["Ashby v. White"],cite:"(1703) 2 Ld Raym 938",court:"House of Lords / King's Bench, England",year:1703,subject:"torts",
  facts:"Ashby was a qualified voter. White, the returning officer, wrongly refused to let him vote. Ashby's candidate won anyway, so he lost nothing.",
