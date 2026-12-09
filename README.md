@@ -1,3 +1,9 @@
+## Version 88 — Law Calendar
+
+- **Student → Exams → Law Calendar** (`#calendar`) shows the KSLU academic calendar for 2026–27: odd semester 1 Oct 2026 – 28 Jan 2027, midterm vacation with exams, valuation, internship and results 29 Jan – 14 Mar 2027, even semester 15 Mar – 12 Jul 2027, vacation with exams 13 Jul – 26 Aug 2027, and the 2027–28 reopening still to be announced.
+- A **Where you are now** card shows the current period, days left and a progress bar. Past dates fade, the current one is marked **Now**, and dates within 60 days show "in N days".
+- Files: `calendar-data.js` (dates only, easy to update next year), `calendar-view.js`, `calendar.css`. Test: `tests/calendar.test.mjs`.
+
 ## Version 87 — Long BNS scrolls and 12 BNS case stories (Stage 2)
 
 - **All 7 BNS Path lessons rewritten as long beginner scrolls** (18–24 screens), in the same style as Torts: story first, hard words one by one (mens rea, actus reus, doli incapax, de minimis, ignorantia juris…), comparisons (fact vs law mistake, legal vs medical insanity, rigorous vs simple, Yogendra vs James Martin), one-at-a-time sorting games, case cards and the exam line. BNS sections are shown with old IPC numbers for older books.

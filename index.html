@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="./lesson-scroll.css?v=87" />
   <link rel="stylesheet" href="./law-notes.css?v=77" />
   <link rel="stylesheet" href="./timelines.css?v=80" />
+  <link rel="stylesheet" href="./calendar.css?v=88" />
   <link rel="stylesheet" href="./case-book.css?v=81" />
   <link rel="stylesheet" href="./paper-theme.css?v=75" />
   <script>try{if(JSON.parse(localStorage.getItem("law-learning-theme-v1")||"{}").paper!==false)document.documentElement.classList.add("paper");}catch(e){document.documentElement.classList.add("paper");}</script>
@@ -95,6 +96,7 @@
           </nav>
           <h3 class="student-group">Exams</h3>
           <nav class="student-hub-grid" aria-label="Exams">
+            <button class="home-card student-hub-card" type="button" data-open="calendar"><strong>Law Calendar</strong><span class="student-hub-arrow" aria-hidden="true">→</span></button>
             <button class="home-card student-hub-card" type="button" data-open="papers"><strong>Exam Papers &amp; Answers</strong><span class="student-hub-arrow" aria-hidden="true">→</span></button>
             <button class="home-card student-hub-card" type="button" data-open="exam"><strong>Exam Pattern</strong><span class="student-hub-arrow" aria-hidden="true">→</span></button>
           </nav>
@@ -110,6 +112,8 @@
       <section id="lawnotes-view" class="main-view" aria-label="Law Notes"></section>
 
       <section id="timelines-view" class="main-view" aria-label="Timelines"></section>
+
+      <section id="calendar-view" class="main-view" aria-label="Law calendar"></section>
 
       <section id="cases-view" class="main-view" aria-label="Case Book"></section>
 
@@ -431,7 +435,7 @@
   <script src="./exam-words-2.js"></script>
   <script src="./exam-words-3.js"></script>
   <script src="./exam-words-4.js"></script>
-  <script src="./app-core.js?v=63"></script>
+  <script src="./app-core.js?v=88"></script>
   <script src="./advanced-english-words.js?v=58"></script>
   <script src="./app.js?v=58"></script>
   <script src="./points-core.js?v=65"></script>
@@ -473,6 +477,8 @@
   <script src="./law-notes-view.js?v=77"></script>
   <script src="./timelines-data.js?v=80"></script>
   <script src="./timelines-view.js?v=80"></script>
+  <script src="./calendar-data.js?v=88"></script>
+  <script src="./calendar-view.js?v=88"></script>
   <script src="./cases-data.js?v=81"></script>
   <script src="./cases-data-2.js?v=81"></script>
   <script src="./case-words-data.js?v=81"></script>

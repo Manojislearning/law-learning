@@ -72,14 +72,14 @@ test('Student hub groups all ten study destinations', () => {
   const home = html.split('<section id="home-view"')[1]?.split('<section id="student-view"')[0] || '';
   const student = html.split('<section id="student-view"')[1]?.split('<section id="words-view"')[0] || '';
   assert.ok(home.includes('data-open="student"'),'Student card absent from Home');
-  for(const moved of ['syllabus','subjects','papers','exam','links','profile','settings']){
+  for(const moved of ['syllabus','subjects','papers','exam','links','profile','settings','calendar']){
     assert.ok(!home.includes('data-open="'+moved+'"'),moved+' must not be a separate Home card');
     assert.ok(student.includes('data-open="'+moved+'"'),moved+' missing inside Student');
   }
   assert.ok(!home.includes('data-open="lawnotes"'),'Law Notes must leave the home menu');
   assert.ok(student.includes('data-open="lawnotes"'),'Law Notes open inside the app from Student');
   assert.ok(!student.includes('href="./reader/'),'No separate reader links');
-  assert.equal((student.match(/class="home-card student-hub-card"/g)||[]).length,11,'Student should have eleven study resources');
+  assert.equal((student.match(/class="home-card student-hub-card"/g)||[]).length,12,'Student should have twelve study resources');
   assert.ok(student.includes('id="home-contract-lesson"'),'Continue Contract must be inside Student');
   assert.ok(!home.includes('id="home-contract-lesson"'),'Continue Contract must leave Home');
   assert.ok(!home.includes('data-open="notes"'),'Remove Notes from Home');
@@ -89,7 +89,7 @@ test('Student hub groups all ten study destinations', () => {
   assert.ok(home.includes('data-open="news"'),'Law News remains on Home');
   assert.ok(home.includes('data-open="practice"'),'Case Practice remains on Home');
   assert.ok(sw.includes('./student-menu.css?v=60'),'Student style must be available offline');
-  assert.ok(sw.includes('./app-core.js?v=63'),'Updated Student router must be available offline');
+  assert.ok(sw.includes('./app-core.js?v=88'),'Updated Student router must be available offline');
 });
 
 test('Static HTML has no duplicate element IDs', () => {
