@@ -55,7 +55,7 @@ test("new offer and acceptance cases are in the Case Book",()=>{
 
 test("Updates is wired into the app",()=>{
  const html=read("index.html"),sw=read("sw.js");
- for(const f of ["./updates-data.js?v=90","./updates-view.js?v=90","./updates.css?v=88"])assert.ok(sw.includes(f)&&html.includes(f.slice(2)),f);
+ for(const f of ["./updates-data.js?v=90","./updates-view.js?v=91","./updates.css?v=88"])assert.ok(sw.includes(f)&&html.includes(f.slice(2)),f);
  assert.ok(html.indexOf("updates-data.js")<html.indexOf("lesson-scroll.js?"),"update scrolls load before the scroll engine");
  assert.ok(html.includes('data-open="updates"')&&html.includes('id="updates-view"'));
  assert.ok(read("app-core.js").includes('updates:["KSLU · Rules and circulars","Updates & Rules"]'));

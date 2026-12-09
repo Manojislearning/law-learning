@@ -1,3 +1,12 @@
+## Version 91 — Law Guide: degrees, exam words, lawyers and judges
+
+- **Student → Study → Law Guide** (`#guide`): four long beginner scrolls in easy English (24–27 screens each), with new-word cards, comparisons, "don't get confused" traps, think-first questions and quick checks.
+  1. **Kinds of law degrees in India** — LL.B. (3-year and 5-year: BA, BBA, B.Com., B.Sc. LL.B., Hons.), BCI vs university, NLUs, CLAT and AILET, eligibility, distance degrees, LL.M., PhD, NET/KSET, diplomas, foreign degrees.
+  2. **Course and exam words** — semester, unit, bare act vs textbook, internal marks, 80-mark KSLU paper, hall ticket, condonation, backlog, revaluation, time limit, classes, moot court words, clinical papers, internship diary, viva voce.
+  3. **Kinds and levels of lawyers** — Advocates Act, BCI and State Bar Council, enrolment, AIBE (twice a year, final-semester students allowed, Jan 2026), advocate vs lawyer vs counsel, vakalatnama, junior to Senior Advocate (2025 judgment, 2026 guidelines), Advocate-on-Record, Attorney General, Solicitor General, Advocate General, Public Prosecutor, Government Pleader, other careers.
+  4. **Courts and judges** — Supreme Court (34 judges, 65), Karnataka High Court (Bengaluru, Dharwad, Kalaburagi; 62), benches, District and Sessions Judge, Senior and Junior Civil Judge, CJM, JMFC and JMSC under BNSS, special courts, and the Civil Judge practice rule (3 years in May 2025, reduced to 1 year from 1 April 2027 by the August 2026 review).
+- `scroll-list.js` is now the shared page for Updates & Rules and Law Guide. Files: `guide-data.js`, `guide-view.js`, `scroll-list.js`. Test: `tests/guide.test.mjs`.
+
 ## Version 90 — Updates & Rules: KSLU only
 
 - **Updates & Rules** now keeps only the KSLU calendar, the March 2026 KSLU circular and the KSLU rules for the 3-year LL.B. The college notices, syllabus check and new-cases updates were removed from this section (the 13 cases stay in the Case Book).
