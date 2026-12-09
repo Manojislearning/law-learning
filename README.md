@@ -11,6 +11,14 @@
 
 - **Updates & Rules** now keeps only the KSLU calendar, the March 2026 KSLU circular and the KSLU rules for the 3-year LL.B. The college notices, syllabus check and new-cases updates were removed from this section (the 13 cases stay in the Case Book).
 
+## Version 93 — Family Law scrolls and 10 case stories (Stage 5, last) + fixes from class notes
+
+- **All 7 Family Law lessons rewritten as beginner scrolls**, kept deliberately lean (15–18 screens). Checked against the Family Law–I class notes (Units I–V) in Drive, which added: the concept of Dharma, kinds of custom and the A-C-R-C test, Mitakshara vs Dayabhaga in four rows with the five sub-schools, Hindu by religion/birth/conversion, sapinda and saptapadi, void vs voidable, the four remedies, the wife-only divorce grounds (s.13(2)), cruelty and condonation, HMA vs HAMA maintenance, dowry under BNS ss.80 and 85, coparcener, karta's powers, partition, pious obligation, ss.8 and 15 succession, kinds of guardian and adoption rules.
+- **10 Family Law case stories**: Yagnapurushdasji, Sarla Mudgal, Seema v Ashwani Kumar, Saroj Rani, Dastane v Dastane, Amardeep Singh, Shilpa Sailesh, Tulasamma, Vineeta Sharma and Gita Hariharan.
+- **Every lesson in all five paths now has a beginner scroll, and every path case has a case story (81 in all).**
+- Fixes from the Torts class notes (Chapter 9): Rudul Sah compensation (₹30,000 more on top of ₹5,000 — ₹35,000 in all); one short screen each on defences to assault and battery and remedies for false imprisonment (incl. habeas corpus). Chinnaya v Ramayya: the annuity was for the old woman's sister, not brother.
+- Files: `lesson-scroll-family.js`, `case-scroll-family.js`.
+
 ## Version 92 — Long Contract scrolls and 20 Contract case stories (Stage 4)
 
 - **All 8 Contract Path lessons rewritten as long beginner scrolls** (19–23 screens): proposal, acceptance, promisor/promisee, agreement vs contract, invitation to offer, counter-offer, the s.4 timings worked through one dated letter story, revocation, consideration and quid pro quo, India vs England on consideration, privity, minors and void ab initio, necessaries, free consent (C-U-F-M-M), coercion vs undue influence, fraud vs misrepresentation, void vs voidable vs illegal, restraints, wagers, discharge, novation vs remission, frustration vs mere difficulty, anticipatory breach, s.73 remoteness, s.74 and quasi-contracts.

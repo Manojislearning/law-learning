@@ -352,7 +352,7 @@ C("rudulsah","Rudul Sah v State of Bihar",1983,"Supreme Court of India",[
   "He is released only in 1982 — about 14 years later.",
   "He files a petition in the Supreme Court under Article 32."]},
  {k:"think",q:"He is free now. Is release enough?",a:"No. The Supreme Court said release alone does not undo the wrong. It ordered the State to pay him compensation for the illegal detention."},
- {k:"big",e:"⚖️",h:"The decision",p:["The State had to pay compensation (₹30,000 at that stage).","Money can be ordered for violation of Article 21."]},
+ {k:"big",e:"⚖️",h:"The decision",p:["The State had to pay ₹30,000 more, on top of ₹5,000 already paid — ₹35,000 in all, as an interim measure.","Money can be ordered for violation of Article 21."]},
  {k:"word",w:"Article 32",say:"",parts:[["Article 32","right to go to the Supreme Court"]],means:"The right to move the Supreme Court directly when a fundamental right is violated.",hook:"Dr Ambedkar called Article 32 the 'heart and soul' of the Constitution."},
  {k:"check",q:"What did Rudul Sah establish?",o:["Compensation for violation of Article 21","Sovereign immunity for jails"],a:0,
   yes:"Correct.",no:"Not quite. It is the opposite — the State had to pay."},

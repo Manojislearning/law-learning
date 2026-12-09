@@ -158,6 +158,8 @@ u4l1:{title:"Assault and battery",cards:[
  {k:"reveal",h:"When touching is allowed",hint:"Tap each",items:[
   ["Consent","Ordinary touches you agree to — a handshake, a tap on the shoulder in a crowd."],
   ["Lawful authority","A police officer making a lawful arrest, using only needed force."]]},
+ {k:"reveal",h:"Defences to assault and battery",hint:"Tap",items:[
+  ["Reasonable force is allowed for…","Removing a trespasser who won't leave, reasonable correction, taking back your own goods, keeping public peace, and acting under statutory authority."]]},
  {k:"chapter",n:"Part 2",h:"Practise"},
  {k:"bucket",h:"Assault or battery?",bins:["Assault","Battery"],items:[
   ["Ravi swings a stick at Suresh and misses. Suresh was afraid.",0,"Fear of force, no touch."],
@@ -183,6 +185,8 @@ u4l2:{title:"False imprisonment and malicious prosecution",cards:[
   ["Way out?","Yes, he could go back","No, guards at the door"],
   ["Knew it?","Yes","No"],
   ["False imprisonment?","No","Yes"]],tip:"What matters: was every way out blocked? Knowledge doesn't matter."},
+ {k:"reveal",h:"Remedies for false imprisonment",hint:"Tap",items:[
+  ["Three remedies","Self-help (escape), damages, and habeas corpus under Article 32 or 226 — courts may also award compensation (Rudul Sah)."]]},
  {k:"chapter",n:"Part 2",h:"Malicious prosecution"},
  {k:"word",w:"Malicious prosecution",say:"ma-LISH-us pros-i-KYOO-shun",parts:[["malicious","with a bad motive"],["prosecution","a criminal case"]],means:"Starting a criminal case against someone without good reason, out of malice, which fails.",hook:"A FALSE case, filed with a BAD motive, that LOST."},
  {k:"reveal",h:"Five things to prove",hint:"Tap each",items:[
