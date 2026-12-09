@@ -11,6 +11,13 @@
 
 - **Updates & Rules** now keeps only the KSLU calendar, the March 2026 KSLU circular and the KSLU rules for the 3-year LL.B. The college notices, syllabus check and new-cases updates were removed from this section (the 13 cases stay in the Case Book).
 
+## Version 92 — Long Contract scrolls and 20 Contract case stories (Stage 4)
+
+- **All 8 Contract Path lessons rewritten as long beginner scrolls** (19–23 screens): proposal, acceptance, promisor/promisee, agreement vs contract, invitation to offer, counter-offer, the s.4 timings worked through one dated letter story, revocation, consideration and quid pro quo, India vs England on consideration, privity, minors and void ab initio, necessaries, free consent (C-U-F-M-M), coercion vs undue influence, fraud vs misrepresentation, void vs voidable vs illegal, restraints, wagers, discharge, novation vs remission, frustration vs mere difficulty, anticipatory breach, s.73 remoteness, s.74 and quasi-contracts.
+- **20 Contract case stories**: all 15 Contract Path cases plus 5 Case Book cases the lessons use — Hyde v Wrench, Adams v Lindsell, Byrne v Van Tienhoven, Taylor v Caldwell and Fateh Chand. 15 link to their Case Book summaries.
+- Long exam lines now use a slightly smaller size so every screen still fits.
+- Files: `lesson-scroll-contract.js`, `case-scroll-contract.js`; Family Law's short scrolls now live in `lesson-scroll-family.js` until its stage.
+
 ## Version 90 — Long Constitution scrolls and 11 Article 14 case stories (Stage 3)
 
 - **All 4 Constitution Path lessons rewritten as long beginner scrolls** (17–22 screens): Constitution words first (Article, fundamental rights, 'the State'), then the two phrases of Article 14 side by side, class legislation vs reasonable classification, the twin tests (intelligible differentia, rational nexus) worked through good and bad laws, the 1952→1978 timeline, strike down vs read down, manifest arbitrariness and the creamy layer.

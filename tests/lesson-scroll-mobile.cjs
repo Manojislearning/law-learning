@@ -30,8 +30,8 @@ async function run(){
    assert.match(await page.locator(".ls-hub-count").innerText(),/0 of 46/);
    /* Case stories tab: 28 Torts cases. */
    await page.locator('.ls-tab[data-tab="cases"]').tap();
-   assert.equal(await page.locator(".ls-hub-item").count(),51,"51 case stories listed");
-   assert.match(await page.locator(".ls-hub-count").innerText(),/0 of 51 case stories/);
+   assert.equal(await page.locator(".ls-hub-item").count(),71,"71 case stories listed");
+   assert.match(await page.locator(".ls-hub-count").innerText(),/0 of 71 case stories/);
    await page.locator('.ls-tab[data-tab="lessons"]').tap();
    assert.equal(await page.locator(".ls-hub-item").count(),46);
    /* Every scroll: each screen fits the width, and its content fits inside the screen height. */
@@ -115,7 +115,7 @@ async function run(){
    assert.deepEqual(errors,[],"no page errors");
    await ctx.close();
   }
-  console.log("Lesson Scroll mobile checks passed at 320 and 390px: hub with 46 lessons and 51 case stories, every screen fits, word, compare, think and sorting screens, case story round trip, chaining, progress, path button and deep link.");
+  console.log("Lesson Scroll mobile checks passed at 320 and 390px: hub with 46 lessons and 71 case stories, every screen fits, word, compare, think and sorting screens, case story round trip, chaining, progress, path button and deep link.");
  }finally{await browser.close();server.close();}
 }
 run().catch(e=>{console.error(e);server.close();process.exit(1);});

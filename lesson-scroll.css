@@ -218,3 +218,5 @@
 .ls-opts,.ls-bk-bins{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ls-opts.ls-opts-col{grid-template-columns:minmax(0,1fr)}
 .ls-opt,.ls-chip,.ls-tap,.ls-cmp span,.ls-part{min-width:0;overflow-wrap:anywhere}
+.ls-exam-long{font-size:.9em;line-height:1.45}
+@media (max-height:740px){.ls-exam-long{font-size:.84em}}

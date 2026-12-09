@@ -4,7 +4,7 @@
 const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 function seenStore(except=[]){
  const ctx={window:{}};
- for(const f of ["lesson-scroll-torts.js","lesson-scroll-torts-2.js","lesson-scroll-bns.js","lesson-scroll-constitution.js","lesson-scroll-contract-family.js","case-scroll-torts.js","case-scroll-torts-2.js","case-scroll-bns.js","case-scroll-constitution.js"])
+ for(const f of ["lesson-scroll-torts.js","lesson-scroll-torts-2.js","lesson-scroll-bns.js","lesson-scroll-constitution.js","lesson-scroll-contract.js","lesson-scroll-family.js","case-scroll-torts.js","case-scroll-torts-2.js","case-scroll-bns.js","case-scroll-constitution.js","case-scroll-contract.js"])
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,"..",f),"utf8"),ctx);
  const out={};for(const id of Object.keys(ctx.window.LESSON_SCROLLS))if(!except.includes(id))out[id]="2026-01-01";
  return JSON.stringify(out);

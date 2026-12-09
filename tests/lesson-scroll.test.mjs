@@ -6,7 +6,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 
 const read=f=>fs.readFileSync(new URL("../"+f,import.meta.url),"utf8");
-const DATA_FILES=["lesson-scroll-torts.js","lesson-scroll-torts-2.js","lesson-scroll-bns.js","lesson-scroll-constitution.js","lesson-scroll-contract-family.js","case-scroll-torts.js","case-scroll-torts-2.js","case-scroll-bns.js","case-scroll-constitution.js"];
+const DATA_FILES=["lesson-scroll-torts.js","lesson-scroll-torts-2.js","lesson-scroll-bns.js","lesson-scroll-constitution.js","lesson-scroll-contract.js","lesson-scroll-family.js","case-scroll-torts.js","case-scroll-torts-2.js","case-scroll-bns.js","case-scroll-constitution.js","case-scroll-contract.js"];
 const ctx={window:{}};
 for(const f of ["torts-path-data.js","bns-path-data.js","constitution-path-data.js","contract-path-data.js","family-path-data.js","cases-data.js","cases-data-2.js",...DATA_FILES])vm.runInNewContext(read(f),ctx);
 const W=ctx.window,S=W.LESSON_SCROLLS;
@@ -17,7 +17,8 @@ for(const d of [W.TORTS_PATH,...W.LAW_PATHS.map(p=>p.data)])for(const u of d.uni
 const tortsIds=new Set(W.TORTS_PATH.units.flatMap(u=>u.lessons.map(l=>l.id)));
 const bnsData=W.LAW_PATHS.find(p=>p.id==="bns-path").data;
 const conData=W.LAW_PATHS.find(p=>p.id==="constitution-path").data;
-const longIds=new Set([...tortsIds,...bnsData.units.flatMap(u=>u.lessons.map(l=>l.id)),...conData.units.flatMap(u=>u.lessons.map(l=>l.id))]);
+const ctrData=W.LAW_PATHS.find(p=>p.id==="contract-path").data;
+const longIds=new Set([...ctrData.units.flatMap(u=>u.lessons.map(l=>l.id)),...tortsIds,...bnsData.units.flatMap(u=>u.lessons.map(l=>l.id)),...conData.units.flatMap(u=>u.lessons.map(l=>l.id))]);
 const KINDS=new Set(["big","story","reveal","sort","check","exam","end","chapter","word","compare","think","trap","bucket","casecard","casehead"]);
 const words=t=>String(t).trim().split(/\s+/).length;
 const isCase=id=>id.startsWith("case-");
@@ -29,8 +30,8 @@ test("every lesson in all five paths has a scroll, and no lesson scroll is orpha
  for(const id of Object.keys(S))if(!isCase(id))assert.ok(ids.has(id),"orphan scroll "+id);
 });
 
-test("Torts, BNS and Constitution lessons are the long, word-by-word versions",()=>{
- assert.equal(longIds.size,31);
+test("Torts, BNS, Constitution and Contract lessons are the long, word-by-word versions",()=>{
+ assert.equal(longIds.size,39);
  for(const id of longIds){
   const L=S[id];
   assert.ok(L.cards.length>=14,id+" is long ("+L.cards.length+")");
@@ -40,15 +41,18 @@ test("Torts, BNS and Constitution lessons are the long, word-by-word versions",(
  }
 });
 
-test("every case named in Torts, BNS and Constitution Paths has a case story",()=>{
+test("every case named in Torts, BNS, Constitution and Contract Paths has a case story",()=>{
  const tortsCases=W.TORTS_PATH.cases.map(c=>c.name);
  const stories=Object.entries(S).filter(([id])=>isCase(id));
  assert.equal(stories.filter(([,L])=>L.subject==="Law of Torts").length,28,"28 Torts case stories");
  assert.equal(stories.filter(([,L])=>L.subject==="Criminal Law (BNS)").length,bnsData.cases.length,"a story for every BNS Path case");
  assert.equal(stories.filter(([,L])=>L.subject==="Constitution (Article 14)").length,conData.cases.length,"a story for every Constitution Path case");
+ assert.equal(stories.filter(([,L])=>L.subject==="Contract").length,20,"20 Contract case stories");
+ const ctrStoryNames=stories.filter(([,L])=>L.subject==="Contract").map(([,L])=>L.title);
+ for(const c of ctrData.cases)assert.ok(ctrStoryNames.some(n=>c.match.some(m=>n.includes(m))),"Contract Path case has a story: "+c.name);
  for(const [id,L] of stories){
   assert.equal(id,"case-"+L.caseId);
-  assert.ok(caseIds.has(L.caseId)||/^(bns|con)-/.test(L.caseId),id+" is in the Case Book or is a path story");
+  assert.ok(caseIds.has(L.caseId)||/^(bns|con|ctr)-/.test(L.caseId),id+" is in the Case Book or is a path story");
   assert.equal(L.cards[0].k,"casehead",id+" starts with its title screen");
   assert.ok(L.cards.some(c=>c.k==="think"),id+" asks what you would decide");
   assert.ok(L.cards.some(c=>c.k==="story"),id+" tells the story");
@@ -109,7 +113,7 @@ test("all screens are valid and short enough for a phone",()=>{
 test("scroll files load in order and are cached for offline use",()=>{
  const html=read("index.html"),sw=read("sw.js");
  const files=[...DATA_FILES,"lesson-scroll.js","lesson-scroll.css"];
- for(const f of files){assert.ok(new RegExp("\\./"+f.replace(".","\\.")+"\\?v=(8[5-9]|90)").test(html),f+" in index");assert.ok(new RegExp("\\./"+f.replace(".","\\.")+"\\?v=(8[5-9]|90)").test(sw),f+" in sw");}
+ for(const f of files){assert.ok(new RegExp("\\./"+f.replace(".","\\.")+"\\?v=(8[5-9]|9[0-2])").test(html),f+" in index");assert.ok(new RegExp("\\./"+f.replace(".","\\.")+"\\?v=(8[5-9]|9[0-2])").test(sw),f+" in sw");}
  for(const f of DATA_FILES)assert.ok(html.indexOf(f)<html.indexOf("lesson-scroll.js"),f+" before viewer");
  const view=read("lesson-scroll.js");
  assert.ok(!/innerHTML|insertAdjacentHTML/.test(view),"text only");

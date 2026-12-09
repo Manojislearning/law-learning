@@ -206,7 +206,7 @@ function card(c,i,total,id,ctx){
  else if(K==="exam"){
   el("p","✍","ls-emoji ls-a",w).setAttribute("aria-hidden","true");
   w.insertBefore(w.lastChild,w.firstChild);
-  say("blockquote",c.line,"ls-exam ls-a",w);
+  say("blockquote",c.line,"ls-exam ls-a"+(String(c.line).split(/\s+/).length>50?" ls-exam-long":""),w);
   if(c.tip)say("p",c.tip,"ls-p ls-small ls-a",w);
  }
  else if(K==="end"){
