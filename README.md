@@ -1,3 +1,7 @@
+## Version 90 — Updates & Rules: KSLU only
+
+- **Updates & Rules** now keeps only the KSLU calendar, the March 2026 KSLU circular and the KSLU rules for the 3-year LL.B. The college notices, syllabus check and new-cases updates were removed from this section (the 13 cases stay in the Case Book).
+
 ## Version 90 — Long Constitution scrolls and 11 Article 14 case stories (Stage 3)
 
 - **All 4 Constitution Path lessons rewritten as long beginner scrolls** (17–22 screens): Constitution words first (Article, fundamental rights, 'the State'), then the two phrases of Article 14 side by side, class legislation vs reasonable classification, the twin tests (intelligible differentia, rational nexus) worked through good and bad laws, the 1952→1978 timeline, strike down vs read down, manifest arbitrariness and the creamy layer.

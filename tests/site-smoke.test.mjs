@@ -89,7 +89,7 @@ test('Student hub groups all ten study destinations', () => {
   assert.ok(home.includes('data-open="news"'),'Law News remains on Home');
   assert.ok(home.includes('data-open="practice"'),'Case Practice remains on Home');
   assert.ok(sw.includes('./student-menu.css?v=60'),'Student style must be available offline');
-  assert.ok(sw.includes('./app-core.js?v=88'),'Updated Student router must be available offline');
+  assert.ok(sw.includes('./app-core.js?v=90'),'Updated Student router must be available offline');
 });
 
 test('Static HTML has no duplicate element IDs', () => {

@@ -19,7 +19,7 @@
     lawnotes:["Your notes · KSLU","Law Notes"],
     timelines:["First-year law in order","Timelines"],
     calendar:["KSLU · Academic dates","Law Calendar"],
-    updates:["College · KSLU · App","Updates & Rules"],
+    updates:["KSLU · Rules and circulars","Updates & Rules"],
     cases:["Exam-ready case summaries","Case Book"],
     syllabus:["KSLU · 3-Year LL.B","Syllabus"],
     subjects:["KSLU · Legal concepts","Subjects"],

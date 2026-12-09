@@ -1,5 +1,5 @@
 /* Updates & Rules v88 — Student → Updates & Rules (#updates).
-   Short summaries of college notices, KSLU circulars, rules and app changes (updates-data.js).
+   Short summaries of KSLU rules, circulars and the academic calendar (updates-data.js).
    Each summary opens a full-screen scroll in simple English (Lesson Scroll engine, "upd-" ids).
    "Read all" plays the unread scrolls one after another. All text is set with textContent. */
 (function(root){
@@ -12,7 +12,7 @@ function btn(text,cls,parent,fn){var b=el("button",text,cls,parent);b.type="butt
 function LS(){return root.LessonScroll&&typeof root.LessonScroll.open==="function"?root.LessonScroll:null;}
 function seen(id){var s=LS();return !!(s&&s.seen(id));}
 function go(route){var r=root.LawAppCore&&root.LawAppCore.router;if(r)r.navigate(route);else root.location.hash="#"+route;}
-var EXTRA={"upd-cases":["Open the Case Book →","cases"],"upd-calendar":["Open Law Calendar →","calendar"],"upd-syllabus":["Open Syllabus →","syllabus"]};
+var EXTRA={"upd-calendar":["Open Law Calendar →","calendar"]};
 
 function play(id,queue){
  var s=LS();if(!s)return;
@@ -24,7 +24,7 @@ function play(id,queue){
 function render(){
  host.textContent="";
  var wrap=el("div",null,"upd",host);
- el("p","College · KSLU · App","upd-kicker",wrap);
+ el("p","KSLU · Rules and circulars","upd-kicker",wrap);
  el("p","Short summaries of instructions and updates. Tap one to read it as a scroll in simple English.","upd-lead",wrap);
  var unread=DATA.list.filter(function(u){return !seen(u.id);}).map(function(u){return u.id;});
  var top=el("div",null,"upd-top",wrap);
