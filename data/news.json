@@ -1,7 +1,18 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T18:48:28Z",
+  "generatedAt": "2026-12-09T11:43:25Z",
   "items": [
+    {
+      "id": "7f8e6923440206c6",
+      "title": "Calcutta HC sets aside order in Future Market Networks arbitration dispute, remands case for fresh hearing",
+      "url": "https://legal.economictimes.indiatimes.com/news/litigation/calcutta-hc-sets-aside-order-in-future-market-networks-arbitration-dispute-remands-case-for-fresh-hearing/136582566",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-09T06:19:20Z",
+      "category": "Latest",
+      "priority": 1,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136582566,imgsize-109872,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/calcutta-hc-sets-aside-order-in-future-market-networks-arbitration-dispute-remands-case-for-fresh-hearing.jpg",
+      "brief": "In a disclosure to the stock exchanges dated December 8, 2026, the company said the Division Bench, presided over by Justice Debangshu Basak, allowed…"
+    },
     {
       "id": "1a467746083e5217",
       "title": "Amodei pledges Anthropic support for stronger AI safety laws, vows active role in US legislation",
@@ -12,17 +23,6 @@
       "priority": 0,
       "image": "https://etimg.etb2bimg.com/thumb/msid-136517914,imgsize-119765,width-1200,height=627,overlay-etlegal,resizemode-75/corporate-business/amodei-pledges-anthropic-support-for-stronger-ai-safety-laws-vows-active-role-in-us-legislation.jpg",
       "brief": "Anthropic CEO Dario Amodei has said the company will support stronger artificial intelligence (AI) safety legislation based on a five-point framework proposed by him…"
-    },
-    {
-      "id": "ed346e5c418a5b50",
-      "title": "Glenmark USA settles antitrust litigation for USD 6.6 mn",
-      "url": "https://legal.economictimes.indiatimes.com/news/corporate-business/glenmark-usa-settles-antitrust-litigation-for-usd-6-6-mn/136501256",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-06T13:24:19Z",
-      "category": "Latest",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136501256,imgsize-45226,width-1200,height=627,overlay-etlegal,resizemode-75/corporate-business/glenmark-usa-settles-antitrust-litigation-for-usd-6-6-mn.jpg",
-      "brief": "The settlement, payable in two instalments, is subject to court approval and aims to resolve the dispute and avoid uncertainty, Glenmark Pharmaceuticals said in…"
     },
     {
       "id": "dedd5bfc1c0196d3",
@@ -56,17 +56,6 @@
       "priority": 1,
       "image": "https://etimg.etb2bimg.com/thumb/msid-136282006,imgsize-243408,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/delimitation-commission-sc-judge-as-head-may-leave-no-scope-for-gerrymandering.jpg",
       "brief": "Amid the Opposition parties' concerns over the composition of the proposed Delimitation Commission, government sources indicated that with the panel being headed by a…"
-    },
-    {
-      "id": "02e30f70bb74ff1b",
-      "title": "Why India’s agentic AI boom needs both strong corporate governance and a light legal floor",
-      "url": "https://legal.economictimes.indiatimes.com/news/law-policy/why-indias-agentic-ai-boom-needs-both-strong-corporate-governance-and-a-light-legal-floor/136148701",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-11-25T04:59:05Z",
-      "category": "Latest",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136148701,imgsize-72088,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/why-indias-agentic-ai-boom-needs-both-strong-corporate-governance-and-a-light-legal-floor.jpg",
-      "brief": "As AI agents make autonomous financial and legal decisions in India, corporate self-governance isn't enough. India needs a light, principle-based law setting clear liability…"
     }
   ]
 }
