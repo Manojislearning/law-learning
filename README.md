@@ -1,3 +1,10 @@
+## Version 87 — Long BNS scrolls and 12 BNS case stories (Stage 2)
+
+- **All 7 BNS Path lessons rewritten as long beginner scrolls** (18–24 screens), in the same style as Torts: story first, hard words one by one (mens rea, actus reus, doli incapax, de minimis, ignorantia juris…), comparisons (fact vs law mistake, legal vs medical insanity, rigorous vs simple, Yogendra vs James Martin), one-at-a-time sorting games, case cards and the exam line. BNS sections are shown with old IPC numbers for older books.
+- **12 BNS case stories**: Mayer Hans George, Chirangi, Khora Ghasi, Sita Ram, Dudley and Stephens, M'Naghten, Kanbi Kurji, Ulla Mahapatra, Tunda, Yogendra Morarji, James Martin and Bhimdeo. They appear under **Scrolls → Case stories → Criminal Law (BNS)**, and open from inside the lessons.
+- The "Open the exam summary" button on a case story now shows only when that case has a Case Book entry.
+- Files: `lesson-scroll-bns.js`, `case-scroll-bns.js`. The short BNS scrolls were removed from `lesson-scroll-crime-constitution.js` (Constitution stays short until its stage).
+
 ## Version 86 — Long Torts scrolls and 28 Case Stories (Stage 1)
 
 - **All 20 Torts lessons rewritten as long, beginner scrolls** (14–23 screens each), in parts: the story first, then the words one by one, then comparisons, practice, cases and the exam answer.

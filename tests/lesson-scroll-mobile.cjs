@@ -30,8 +30,8 @@ async function run(){
    assert.match(await page.locator(".ls-hub-count").innerText(),/0 of 46/);
    /* Case stories tab: 28 Torts cases. */
    await page.locator('.ls-tab[data-tab="cases"]').tap();
-   assert.equal(await page.locator(".ls-hub-item").count(),28,"28 case stories listed");
-   assert.match(await page.locator(".ls-hub-count").innerText(),/0 of 28 case stories/);
+   assert.equal(await page.locator(".ls-hub-item").count(),40,"40 case stories listed");
+   assert.match(await page.locator(".ls-hub-count").innerText(),/0 of 40 case stories/);
    await page.locator('.ls-tab[data-tab="lessons"]').tap();
    assert.equal(await page.locator(".ls-hub-item").count(),46);
    /* Every scroll: each screen fits the width, and its content fits inside the screen height. */
@@ -57,7 +57,7 @@ async function run(){
    await bns.tap();await page.locator(".ls").waitFor();
    assert.match(await page.locator(".ls").getAttribute("aria-label"),/What is a crime/);
    await page.locator(".ls-k-check .ls-opt").first().tap();
-   assert.match(await page.locator(".ls-k-check .ls-fb").innerText(),/Right/);
+   assert.match(await page.locator(".ls-k-check .ls-fb").first().innerText(),/Right|Correct/);
    await page.evaluate(()=>{const t=document.querySelector(".ls-track");t.scrollTop=t.scrollHeight;});
    await page.waitForFunction(()=>{const n=document.querySelectorAll(".ls-card").length;return document.querySelector(".ls-count").textContent===n+"/"+n;});
    assert.match(await page.locator(".ls-go").innerText(),/Next: BNS and jurisdiction/);
@@ -115,7 +115,7 @@ async function run(){
    assert.deepEqual(errors,[],"no page errors");
    await ctx.close();
   }
-  console.log("Lesson Scroll mobile checks passed at 320 and 390px: hub with 46 lessons and 28 case stories, every screen fits, word, compare, think and sorting screens, case story round trip, chaining, progress, path button and deep link.");
+  console.log("Lesson Scroll mobile checks passed at 320 and 390px: hub with 46 lessons and 40 case stories, every screen fits, word, compare, think and sorting screens, case story round trip, chaining, progress, path button and deep link.");
  }finally{await browser.close();server.close();}
 }
 run().catch(e=>{console.error(e);server.close();process.exit(1);});

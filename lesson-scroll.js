@@ -20,6 +20,8 @@ function markSeen(id){var v=seenAll();v[id]=new Date().toISOString().slice(0,10)
 function savePos(id,i){var v=getJSON(POS);if(i>0)v[id]=i;else delete v[id];setJSON(POS,v);}
 function minutes(id){var L=DATA[id];return L?Math.max(2,Math.round(L.cards.length*12/60)):2;}
 function isCase(id){return /^case-/.test(id);}
+/* Only some case stories have a Case Book summary to link to. */
+function inBook(cid){return [].concat(root.LAW_CASES_A||[],root.LAW_CASES_B||[]).some(function(c){return c&&c.id===cid;});}
 
 /* ───── Read aloud ───── */
 var synth=root.speechSynthesis||null;
@@ -214,6 +216,7 @@ function card(c,i,total,id,ctx){
   var r=el("div",undefined,"ls-end-row ls-a",w);
   btn(ctx.opts.doneLabel||c.btn||(isCase(id)?"Done ✓":"Start the quiz →"),"ls-go",r,function(){markSeen(id);savePos(id,0);close();if(ctx.opts.onDone)ctx.opts.onDone();});
   var cid=isCase(id)&&DATA[id].caseId;
+  if(cid&&!inBook(cid))cid=null;
   if(cid&&root.LawCaseBook&&root.LawCaseBook.open)btn("Open the exam summary","ls-again",r,function(){markSeen(id);savePos(id,0);stack=[];close();root.LawCaseBook.open(cid);});
   btn("Read again ↑","ls-again",r,function(){var t=s.parentNode;if(t)t.scrollTo({top:0,behavior:"smooth"});});
  }
