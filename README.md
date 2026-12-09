@@ -1,3 +1,9 @@
+## Version 90 — Long Constitution scrolls and 11 Article 14 case stories (Stage 3)
+
+- **All 4 Constitution Path lessons rewritten as long beginner scrolls** (17–22 screens): Constitution words first (Article, fundamental rights, 'the State'), then the two phrases of Article 14 side by side, class legislation vs reasonable classification, the twin tests (intelligible differentia, rational nexus) worked through good and bad laws, the 1952→1978 timeline, strike down vs read down, manifest arbitrariness and the creamy layer.
+- **11 Article 14 case stories**: Anwar Ali Sarkar, Ram Krishna Dalmia, E.P. Royappa, Maneka Gandhi, Nargesh Meerza, Navtej Singh Johar, Joseph Shine, Shayara Bano, Indra Sawhney, R. Veeraswamy and Sabarimala. Five link to their Case Book summaries.
+- Fixed the Student Hub test to expect the 12th card added with the Law Calendar (v88).
+- Files: `lesson-scroll-constitution.js`, `case-scroll-constitution.js` (replaces `lesson-scroll-crime-constitution.js`).
 ## Version 89 — Updates & Rules, 13 new contract cases
 
 - **Student → Exams → Updates & Rules** (`#updates`): short summaries of instructions and updates, each with its source, and a **▶ Read the scroll** button that explains it in simple English (swipe-up screens, read aloud, quick check). **Read all** plays the unread ones in order.
