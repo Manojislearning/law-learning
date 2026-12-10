@@ -1,11 +1,12 @@
-/* Lesson Scroll v86 — full-screen, swipe-up stories for lessons and cases.
+/* Lesson Scroll v94 — full-screen, swipe-up stories for lessons and cases.
    Data: lesson-scroll-*.js (lessons keyed by lesson id; case stories keyed "case-<Case Book id>").
    One idea per screen with scroll snap. Text appears as each screen comes into view.
    Teaching screens: word (say it, split it, remember it), compare (side-by-side table), think (guess first),
    bucket (sort small stories), trap (common mix-up), casecard (open a case story and come back).
    Extras: read aloud (speechSynthesis), resume where you stopped, Scrolls hub in Games.
    Text only (textContent); no HTML injection. Motion is turned off for "reduce motion" users.
-   API: LessonScroll.has(id), seen(id), attach(parent,id,opts), open(id,{onDone,onClose,doneLabel}), hub(). */
+   API: LessonScroll.has(id), seen(id), attach(parent,id,opts), open(id,{onDone,onClose,doneLabel}), hub(), words(), review().
+   v94: Word Bank tab (all word screens, search, subjects, daily Leitner review) and a Story button in the Case Book. */
 (function(root){
 "use strict";
 var doc=root.document,DATA=root.LESSON_SCROLLS||{},KEY="law-learning-scroll-seen-v1",POS="law-learning-scroll-pos-v1";
@@ -58,6 +59,7 @@ function onKey(e){
  if(!shell)return;
  var track=shell.querySelector(".ls-track");
  if(e.key==="Escape"){e.preventDefault();close();}
+ else if(!track)return;
  else if(e.key==="ArrowDown"||e.key==="PageDown"){e.preventDefault();track.scrollBy({top:track.clientHeight,behavior:"smooth"});}
  else if(e.key==="ArrowUp"||e.key==="PageUp"){e.preventDefault();track.scrollBy({top:-track.clientHeight,behavior:"smooth"});}
 }
@@ -319,7 +321,7 @@ function caseGroups(){
  return order.map(function(g){return {name:g,items:by[g]};});
 }
 var tab="lessons";
-function groups(){return tab==="cases"?caseGroups():lessonGroups();}
+function groups(){return tab==="cases"?caseGroups():lessonGroups();} /* the words tab draws its own list */
 function flat(g){var a=[];(g||groups()).forEach(function(x){x.items.forEach(function(y){a.push(y);});});return a;}
 
 var app=doc.querySelector("#words-view .word-v19"),chooser=doc.getElementById("w-chooser"),hub=null;
@@ -337,11 +339,12 @@ function renderHub(){
  el("h2","Scrolls","cw-title",hub);
  el("p","Start here if you are new to law. Lessons explain one topic; case stories tell one case like a story. All are open, no unlocking needed.","cw-lead",hub);
  var tabs=el("div",undefined,"ls-tabs",hub);tabs.setAttribute("role","tablist");
- [["lessons","📜 Lessons"],["cases","📖 Case stories"]].forEach(function(t){
-  var n=flat(t[0]==="cases"?caseGroups():lessonGroups()).length;
+ [["lessons","📜 Lessons"],["cases","📖 Cases"],["words","🔤 Words"]].forEach(function(t){
+  var n=t[0]==="words"?wordIndex().length:flat(t[0]==="cases"?caseGroups():lessonGroups()).length;
   var b=btn(t[1]+" ("+n+")","ls-tab"+(tab===t[0]?" is-on":""),tabs,function(){tab=t[0];renderHub();});
   b.setAttribute("role","tab");b.setAttribute("aria-selected",tab===t[0]?"true":"false");b.setAttribute("data-tab",t[0]);
  });
+ if(tab==="words"){renderWords(hub);return;}
  var list=flat(),done=list.filter(function(x){return seen(x.id);}).length;
  var bar=el("div",undefined,"cw-bar tp-goal",hub);bar.setAttribute("role","progressbar");bar.setAttribute("aria-label","Scrolls finished");
  bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(list.length));bar.setAttribute("aria-valuenow",String(done));
@@ -367,7 +370,7 @@ function renderHub(){
  });
  el("p","Short study stories for beginners, not legal advice. Check the Bare Act before an exam.","cw-note",hub);
 }
-function hubOpen(which){if(!hub)return;if(which==="cases"||which==="lessons")tab=which;chooser.hidden=true;hub.hidden=false;renderHub();try{root.scrollTo({top:0});}catch(e){}}
+function hubOpen(which){if(!hub)return;if(which==="cases"||which==="lessons"||which==="words")tab=which;chooser.hidden=true;hub.hidden=false;renderHub();try{root.scrollTo({top:0});}catch(e){}}
 if(app&&chooser){
  var entry=btn(undefined,"w-level",null);entry.setAttribute("data-scrolls","1");
  el("strong","📜 Scrolls — start here",undefined,entry);el("span","→",undefined,entry).setAttribute("aria-hidden","true");
@@ -380,21 +383,162 @@ if(app&&chooser){
   e.preventDefault();e.stopImmediatePropagation();hubClose();
  },true);
  var R=root.LawAppCore&&root.LawAppCore.router;
- if(R)R.subscribe(function(r){if(r!=="words"&&!shell)hubClose();if(location.hash==="#scrolls"||location.hash==="#casestories")fromLink();});
+ if(R)R.subscribe(function(r){if(r!=="words"&&!shell)hubClose();if(location.hash==="#scrolls"||location.hash==="#casestories"||location.hash==="#wordbank")fromLink();});
 }
-/* Direct links: #scrolls opens the lesson list; #casestories opens the case stories. */
+/* Direct links: #scrolls opens the lesson list; #casestories the case stories; #wordbank the Word Bank. */
 function fromLink(){
- var h=location.hash;if((h!=="#scrolls"&&h!=="#casestories")||!hub)return;
+ var h=location.hash;if((h!=="#scrolls"&&h!=="#casestories"&&h!=="#wordbank")||!hub)return;
  var R=root.LawAppCore&&root.LawAppCore.router;if(R)R.navigate("words");
  if(history.replaceState)history.replaceState(null,"","#words");
- setTimeout(function(){hubOpen(h==="#casestories"?"cases":"lessons");},0);
+ setTimeout(function(){hubOpen(h==="#casestories"?"cases":h==="#wordbank"?"words":"lessons");},0);
 }
-fromLink();
+/* Wait for every path's data to load before opening the hub from a link. */
+if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",fromLink);else fromLink();
+
+/* ───── Word Bank: every "word" screen from every scroll, with a short daily review. ─────
+   Review uses five boxes (Leitner): a word you know moves up a box and comes back later
+   (1, 2, 4, 7, 15, 30 days); a word you miss goes back to box 0 and comes back tomorrow.
+   Words join the review once you have finished the scroll that teaches them. */
+var WB_KEY="law-learning-words-v1",WB_DAYS=[1,2,4,7,15,30],WB_MAX=10,_words=null,wbQuery="",wbSubject="All",wbOpen=null;
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function addDays(n){var d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function wordKey(w){return String(w).toLowerCase().replace(/\s+/g," ").trim();}
+function wordIndex(){
+ var lg=lessonGroups();
+ if(_words&&_words.groups===lg.length)return _words;
+ var out=[],by={};
+ function scan(id,subject){
+  (DATA[id].cards||[]).forEach(function(c,i){
+   if(c.k!=="word")return;var k=wordKey(c.w);
+   if(by[k]){if(by[k].also.indexOf(id)<0&&by[k].id!==id)by[k].also.push(id);return;}
+   by[k]={key:k,c:c,id:id,at:i,subject:subject,also:[]};out.push(by[k]);
+  });
+ }
+ lg.forEach(function(g){g.items.forEach(function(x){scan(x.id,g.name);});});
+ caseGroups().forEach(function(g){g.items.forEach(function(x){scan(x.id,g.name.replace(/ \(.*\)$/,""));});});
+ out.groups=lg.length;_words=out;return out;
+}
+function wbState(){return getJSON(WB_KEY);}
+function wbSave(v){setJSON(WB_KEY,v);}
+/* Words that are ready to review today: due words first, then new words from finished scrolls. */
+function wbDue(){
+ var st=wbState(),t=today(),all=wordIndex();
+ var due=all.filter(function(w){return st[w.key]&&st[w.key].d<=t;}).sort(function(a,b){return st[a.key].d<st[b.key].d?-1:1;});
+ var fresh=all.filter(function(w){return !st[w.key]&&(seen(w.id)||w.also.some(seen));});
+ return due.concat(fresh).slice(0,WB_MAX);
+}
+function wbLearned(){var st=wbState();return wordIndex().filter(function(w){return st[w.key]&&st[w.key].b>=3;}).length;}
+function wbMark(w,knew){
+ var st=wbState(),e=st[w.key]||{b:0,n:0};
+ e.n=(e.n||0)+1;e.b=knew?Math.min((e.b||0)+1,WB_DAYS.length-1):0;e.d=addDays(knew?WB_DAYS[e.b]:1);
+ st[w.key]=e;wbSave(st);
+}
+function wordDetail(parent,w){
+ var c=w.c,d=el("div",undefined,"wb-detail",parent);
+ if(c.say){var r=el("p",undefined,"ls-say",d);el("span","Say it: ","",r);el("strong",c.say,"",r);
+  if(synth){var sb=btn("🔊","ls-say-btn",r,function(){speak(c.w+". "+c.say.replace(/-/g," "));});sb.setAttribute("aria-label","Hear "+c.w);}}
+ if(c.parts&&c.parts.length){var pr=el("div",undefined,"ls-parts",d);c.parts.forEach(function(p,k){if(k)el("span","+","ls-plus",pr).setAttribute("aria-hidden","true");var chip=el("span",undefined,"ls-part",pr);el("b",p[0],"",chip);el("small",p[1],"",chip);});}
+ var m=el("p",undefined,"ls-means",d);el("span","Means: ","",m);el("strong",c.means,"",m);
+ if(c.ex)el("p",c.ex,"ls-p ls-small",d);
+ if(c.hook){var hk=el("div",undefined,"ls-hook",d);el("span","💡 Remember","",hk);el("p",c.hook,"",hk);}
+ var acts=el("div",undefined,"wb-acts",d);
+ btn("▶ Open its "+(isCase(w.id)?"case story":"lesson"),"ls-again",acts,function(){stack=[];open(w.id,{onClose:renderHub},w.at);});
+ var CB=root.LawCaseBook;
+ if(CB&&CB.words&&CB.words[w.key])btn("Cases that use this word","ls-again",acts,function(){CB.word(w.key);});
+ return d;
+}
+function renderWords(hub){
+ var all=wordIndex(),due=wbDue(),learned=wbLearned();
+ el("p",all.length+" words from all scrolls · "+learned+" learned","ls-hub-count",hub);
+ var go=btn(undefined,"tp-scroll-btn ls-hub-next wb-review",hub,function(){if(due.length)review(due);});
+ el("span","🔁","tp-scroll-play",go).setAttribute("aria-hidden","true");var gs=el("span",undefined,"",go);
+ if(due.length){el("span","Review today: "+due.length+" word"+(due.length>1?"s":""),"",gs);el("small","About "+Math.max(1,Math.round(due.length*15/60))+" min · tap to start","",gs);}
+ else{go.disabled=true;el("span",Object.keys(wbState()).length?"All done for today ✓":"Finish a scroll to start reviewing","",gs);el("small",Object.keys(wbState()).length?"Come back tomorrow":"Its new words join your daily review","",gs);}
+ var row=el("div",undefined,"wb-search",hub);
+ var lab=el("label","Search words","wb-label",row);lab.htmlFor="wb-q";
+ var q=el("input",undefined,"wb-q",row);q.id="wb-q";q.type="search";q.placeholder="Search words…";q.value=wbQuery;q.autocomplete="off";
+ var subs=["All"];all.forEach(function(w){if(subs.indexOf(w.subject)<0)subs.push(w.subject);});
+ var chips=el("div",undefined,"wb-chips",hub);chips.setAttribute("role","group");chips.setAttribute("aria-label","Subject");
+ subs.forEach(function(sname){var b=btn(sname,"wb-chip"+(wbSubject===sname?" is-on":""),chips,function(){wbSubject=sname;wbOpen=null;renderHub();});b.setAttribute("aria-pressed",wbSubject===sname?"true":"false");});
+ var list=el("ol",undefined,"ls-hub-list wb-list",hub),count=el("p","","wb-count",hub);count.setAttribute("aria-live","polite");
+ var st=wbState();
+ function draw(){
+  list.replaceChildren();var needle=wbQuery.toLowerCase().trim(),n=0;
+  all.forEach(function(w){
+   if(wbSubject!=="All"&&w.subject!==wbSubject)return;
+   if(needle&&w.key.indexOf(needle)<0&&String(w.c.means).toLowerCase().indexOf(needle)<0)return;
+   n++;var li=el("li",undefined,"",list);
+   var e=st[w.key],lv=e?(e.b>=3?"is-seen":"is-mid"):"";
+   var b=btn(undefined,"ls-hub-item wb-item "+lv,li,function(){wbOpen=wbOpen===w.key?null:w.key;draw();});
+   b.setAttribute("aria-expanded",wbOpen===w.key?"true":"false");
+   el("span",e&&e.b>=3?"✓":(e?"…":"Aa"),"ls-hub-mark",b).setAttribute("aria-hidden","true");
+   var tt=el("span",undefined,"ls-hub-title",b);el("span",w.c.w,"",tt);el("small",w.subject+" · "+DATA[w.id].title,"",tt);
+   if(wbOpen===w.key)wordDetail(li,w);
+  });
+  count.textContent=n?"":"No words match.";
+ }
+ q.addEventListener("input",function(){wbQuery=q.value;wbOpen=null;draw();});
+ draw();
+ el("p","✓ = learned (known 3 times in a row). Words from a scroll join your daily review after you finish it.","cw-note",hub);
+}
+/* Review: one flashcard per screen in the same full-screen shell as the scrolls. */
+function review(words){
+ if(shell)close(true);
+ var queue=words.slice(),missed={},total=words.length,doneN=0,knewN=0;
+ lastFocus=doc.activeElement;prevOverflow=doc.documentElement.style.overflow;doc.documentElement.style.overflow="hidden";
+ shell=el("div",undefined,"ls wb-shell",doc.body);shell.setAttribute("role","dialog");shell.setAttribute("aria-modal","true");shell.setAttribute("aria-label","Word review");
+ onClose=renderHub;stack=[];
+ var top=el("div",undefined,"ls-top",shell);
+ var x=btn("✕","ls-x",top,function(){close();});x.setAttribute("aria-label","Close review");
+ var bar=el("div",undefined,"ls-bar",top),fill=el("span",undefined,"",bar);
+ var count=el("span","","ls-count",top);
+ var stage=el("div",undefined,"ls-card wb-card",shell);
+ doc.addEventListener("keydown",onKey,true);
+ function next(){
+  stage.replaceChildren();
+  fill.style.width=Math.round(doneN/total*100)+"%";count.textContent=Math.min(doneN+1,total)+"/"+total;
+  var w=queue.shift(),inn=el("div",undefined,"ls-in",stage);
+  if(!w){
+   count.textContent=total+"/"+total;
+   el("p","🎉","ls-emoji",inn);el("h2","Review done","ls-h",inn);
+   el("p",knewN+" of "+total+" known first time.","ls-sum",inn);
+   el("p","Known words come back in a few days; missed ones come back tomorrow.","ls-p ls-small",inn);
+   btn("Back to Words","ls-go",el("div",undefined,"ls-end-row",inn),function(){close();});
+   return;
+  }
+  el("p","Do you know this word?","ls-tag",inn);
+  el("h2",w.c.w,"ls-wordname wb-word",inn);
+  if(synth)btn("🔊 Hear it","ls-again wb-hear",inn,function(){speak(w.c.w+(w.c.say?". "+w.c.say.replace(/-/g," "):""));});
+  var ans=el("div",undefined,"wb-answer",inn);ans.hidden=true;
+  var m=el("p",undefined,"ls-means",ans);el("span","Means: ","",m);el("strong",w.c.means,"",m);
+  if(w.c.hook){var hk=el("div",undefined,"ls-hook",ans);el("span","💡 Remember","",hk);el("p",w.c.hook,"",hk);}
+  var show=btn("Show the meaning","ls-opt ls-reveal-btn",inn,function(){
+   ans.hidden=false;show.hidden=true;row.hidden=false;try{knew.focus({preventScroll:true});}catch(e){}
+  });
+  var row=el("div",undefined,"ls-opts wb-grade",inn);row.hidden=true;
+  btn("✗ Didn't know","ls-opt wb-miss",row,function(){wbMark(w,false);if(!missed[w.key]){missed[w.key]=1;queue.push(w);total++;}doneN++;next();});
+  var knew=btn("✓ Knew it","ls-opt wb-knew",row,function(){if(!missed[w.key]){wbMark(w,true);knewN++;}doneN++;next();});
+  try{show.focus({preventScroll:true});}catch(e){}
+ }
+ next();
+ return true;
+}
+
+/* Case Book hook: a "▶ Story" button on every case that has a case story. */
+(root.LAW_CASE_HOOKS=root.LAW_CASE_HOOKS||[]).push(function(c,w){
+ var id="case-"+c.id;if(!has(id))return;
+ var b=btn(undefined,"tp-scroll-btn cb-story-btn",null,function(){stack=[];open(id,{doneLabel:"Back to the Case Book"});});
+ el("span","▶","tp-scroll-play",b).setAttribute("aria-hidden","true");
+ var st=el("span",undefined,"",b);el("span",seen(id)?"Watch the story again":"Watch it as a story","",st);el("small",minutes(id)+" min · swipe up","",st);
+ var rule=w.querySelector(".cb-rule");if(rule&&rule.nextSibling)w.insertBefore(b,rule.nextSibling);else w.appendChild(b);
+});
 
 root.LessonScroll={
  has:has,seen:seen,attach:attach,
  info:function(id){var L=DATA[id];return L?{title:L.title,minutes:minutes(id),cards:L.cards.length}:null;},
  ids:function(){return flat(lessonGroups()).concat(flat(caseGroups())).map(function(x){return x.id;});},
+ words:function(){return wordIndex().map(function(w){return {key:w.key,word:w.c.w,id:w.id,subject:w.subject};});},
+ review:function(){var d=wbDue();return d.length?review(d):false;},
  open:function(id,opts){stack=[];return open(id,opts);},close:function(){stack=[];close();},hub:hubOpen
 };
 })(window);

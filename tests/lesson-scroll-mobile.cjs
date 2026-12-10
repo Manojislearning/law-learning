@@ -108,6 +108,38 @@ async function run(){
    await page.locator(".ls-go").tap();
    assert.equal(await page.locator(".ls").count(),0);
    assert.notEqual(await page.locator(".tp-card .cw-subject").first().innerText(),"Quick notes","Start the quiz goes to the questions");
+   /* Word Bank: every word screen, search, open a word, and a daily review. */
+   await page.evaluate(()=>window.LessonScroll.hub("words"));
+   const wordCount=await page.evaluate(()=>window.LessonScroll.words().length);
+   assert.ok(wordCount>=150,"Word Bank has the words from all scrolls");
+   assert.equal(await page.locator(".wb-item").count(),wordCount);
+   await page.locator(".wb-q").fill("injuria");
+   assert.ok(await page.locator(".wb-item").count()>=2,"search finds injuria words");
+   await page.locator(".wb-item").first().tap();
+   assert.equal(await page.locator(".wb-item").first().getAttribute("aria-expanded"),"true");
+   assert.ok(await page.locator(".wb-detail .ls-means").first().isVisible());
+   await page.locator(".wb-q").fill("");
+   /* Finished scrolls (What is a crime?, BNS and jurisdiction) feed today's review. */
+   assert.match(await page.locator(".wb-review").innerText(),/Review today: \d+ word/);
+   await page.locator(".wb-review").tap();await page.locator(".wb-shell").waitFor();
+   await page.locator(".wb-shell .ls-reveal-btn").tap();
+   await page.locator(".wb-shell .wb-miss").tap();
+   for(let k=0;k<40;k++){
+    const done=await page.locator(".wb-shell .ls-go").count();if(done)break;
+    const r=page.locator(".wb-shell .ls-reveal-btn");if(await r.isVisible())await r.tap();
+    await page.locator(".wb-shell .wb-knew").tap();
+   }
+   assert.match(await page.locator(".wb-shell").innerText(),/Review done/);
+   await page.locator(".wb-shell .ls-go").tap();
+   assert.match(await page.locator(".wb-review").innerText(),/All done for today/);
+   assert.ok(await page.evaluate(()=>{const v=JSON.parse(localStorage.getItem("law-learning-words-v1")||"{}");return Object.values(v).some(e=>e.b===0)&&Object.values(v).some(e=>e.b>0);}),"missed and known words saved with their boxes");
+   /* Case Book: a case with a story shows the Story button; the story closes back to the Case Book. */
+   await page.evaluate(()=>window.LawCaseBook.open("ashby"));
+   await page.locator(".cb-story-btn").tap();
+   await page.waitForFunction(()=>/Case story: Ashby v White/.test(document.querySelector(".ls")?.getAttribute("aria-label")||""));
+   await page.getByRole("button",{name:"Close scroll"}).tap();
+   assert.equal(await page.locator(".cb-overlay").isVisible(),true,"back in the Case Book");
+   await page.keyboard.press("Escape");
    /* Deep link. */
    await page.goto(base+"#scrolls",{waitUntil:"load"});
    await page.locator(".ls-hub-item").first().waitFor();
@@ -115,7 +147,7 @@ async function run(){
    assert.deepEqual(errors,[],"no page errors");
    await ctx.close();
   }
-  console.log("Lesson Scroll mobile checks passed at 320 and 390px: hub with 46 lessons and 81 case stories, every screen fits, word, compare, think and sorting screens, case story round trip, chaining, progress, path button and deep link.");
+  console.log("Lesson Scroll mobile checks passed at 320 and 390px: hub with 46 lessons, 81 case stories and the Word Bank (search, daily review, saved boxes), Case Book story button, every screen fits, word, compare, think and sorting screens, case story round trip, chaining, progress, path button and deep link.");
  }finally{await browser.close();server.close();}
 }
 run().catch(e=>{console.error(e);server.close();process.exit(1);});

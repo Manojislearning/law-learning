@@ -149,6 +149,8 @@ function renderCase(c,w){
   var score=0;ws.forEach(function(k){var l=BACKLINKS[k]||[];if(l.indexOf(o.id)>=0)score+=1/l.length;});return {o:o,score:score};
  }).filter(function(x){return x.score>=0.2;}).sort(function(a,b){return b.score-a.score;}).slice(0,4).map(function(x){return x.o;});
  if(same.length){var rel=el("section",undefined,"cb-part",w);el("h3","Related cases","",rel);same.forEach(function(o){btn(o.name+" ("+o.year+")","cb-row",rel,openCase.bind(null,o.id));});}
+ /* Other parts of the app can add to a case summary (e.g. lesson-scroll.js adds a "Watch it as a story" button). */
+ (root.LAW_CASE_HOOKS||[]).forEach(function(f){try{f(c,w);}catch(e){}});
 }
 function renderWord(k,w){
  var d=WORDS[k];

@@ -189,8 +189,8 @@
 .ls-toast button{border:none;border-radius:9px;background:#fff;color:#16203a;font:inherit;font-weight:800;padding:6px 10px;cursor:pointer}
 
 /* Hub tabs */
-.ls-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 14px;padding:4px;border-radius:14px;background:var(--surface-2,#eef0f5)}
-.ls-tab{min-height:44px;border:none;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-weight:800;cursor:pointer}
+.ls-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:6px 0 14px;padding:4px;border-radius:14px;background:var(--surface-2,#eef0f5)}
+.ls-tab{min-height:44px;padding:4px 2px;border:none;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:.86rem;font-weight:800;cursor:pointer;line-height:1.2}
 .ls-tab.is-on{background:var(--surface,#fff);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .ls-hub-title small{display:block;font-size:.78rem;font-weight:600;color:var(--muted)}
 
@@ -220,3 +220,29 @@
 .ls-opt,.ls-chip,.ls-tap,.ls-cmp span,.ls-part{min-width:0;overflow-wrap:anywhere}
 .ls-exam-long{font-size:.9em;line-height:1.45}
 @media (max-height:740px){.ls-exam-long{font-size:.84em}}
+
+/* ───── v94 Word Bank ───── */
+.wb-search{margin:14px 0 8px}
+.wb-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wb-q{width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface,#fff);color:var(--text);font:inherit;font-size:1rem}
+.wb-q:focus-visible{outline:3px solid #1d4f9a;outline-offset:2px}
+.wb-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.wb-chips::-webkit-scrollbar{display:none}
+.wb-chip{flex:none;min-height:38px;padding:6px 12px;border:1.5px solid var(--line);border-radius:99px;background:var(--surface,#fff);color:var(--text);font:inherit;font-size:.88rem;font-weight:750;cursor:pointer}
+.wb-chip.is-on{background:var(--text);border-color:var(--text);color:#fff}
+.wb-item .ls-hub-mark{font-size:.75rem}
+.wb-item.is-mid .ls-hub-mark{border-style:dashed}
+.wb-detail{margin:6px 0 4px;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface,#fff);font-size:1rem;line-height:1.5}
+.wb-detail .ls-parts{margin-bottom:10px}
+.wb-acts{display:grid;gap:8px;margin-top:12px}
+.wb-count{margin:10px 0;color:var(--muted);font-weight:700}
+.wb-review:disabled{opacity:.75;cursor:default}
+.wb-shell .wb-card{flex:1;height:auto;min-height:0;padding-top:76px}
+.wb-word{margin:6px 0 14px}
+.wb-hear{margin-bottom:12px;width:100%}
+.wb-answer{margin:4px 0 14px}
+.wb-answer[hidden],.wb-grade[hidden],.ls-reveal-btn[hidden]{display:none}
+.wb-knew{border-color:#2c7a4b!important;background:#e9f5ee!important}
+.wb-miss{border-color:#e6b8b4!important;background:#fbeceb!important}
+/* Case Book: story button */
+.cb-story-btn{margin:12px 0 4px}

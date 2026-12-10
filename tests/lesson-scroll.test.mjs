@@ -65,6 +65,12 @@ test("every case named in all five paths has a case story",()=>{
  assert.ok(tortsCases.length>=28);
 });
 
+test("Word Bank words are unique and complete",()=>{
+ const seenW=new Map();
+ for(const [id,L] of Object.entries(S))for(const c of L.cards)if(c.k==="word"){const k=c.w.toLowerCase().replace(/\s+/g," ").trim();if(!seenW.has(k))seenW.set(k,id);assert.ok(c.means&&c.parts&&c.parts.length,id+" word complete: "+c.w);}
+ assert.ok(seenW.size>=150,"at least 150 distinct words ("+seenW.size+")");
+});
+
 test("every case card in a lesson opens an existing case story",()=>{
  for(const [id,L] of Object.entries(S))for(const c of L.cards)if(c.k==="casecard"){
   assert.ok(S["case-"+c.id],id+" links to case-"+c.id);assert.ok(c.line,id+" case card line");
@@ -117,9 +123,11 @@ test("all screens are valid and short enough for a phone",()=>{
 test("scroll files load in order and are cached for offline use",()=>{
  const html=read("index.html"),sw=read("sw.js");
  const files=[...DATA_FILES,"lesson-scroll.js","lesson-scroll.css"];
- for(const f of files){assert.ok(new RegExp("\\./"+f.replace(".","\\.")+"\\?v=(8[5-9]|9[0-3])").test(html),f+" in index");assert.ok(new RegExp("\\./"+f.replace(".","\\.")+"\\?v=(8[5-9]|9[0-3])").test(sw),f+" in sw");}
+ for(const f of files){assert.ok(new RegExp("\\./"+f.replace(".","\\.")+"\\?v=(8[5-9]|9[0-4])").test(html),f+" in index");assert.ok(new RegExp("\\./"+f.replace(".","\\.")+"\\?v=(8[5-9]|9[0-4])").test(sw),f+" in sw");}
  for(const f of DATA_FILES)assert.ok(html.indexOf(f)<html.indexOf("lesson-scroll.js"),f+" before viewer");
  const view=read("lesson-scroll.js");
  assert.ok(!/innerHTML|insertAdjacentHTML/.test(view),"text only");
  assert.ok(read("torts-path-game.js").includes("LessonScroll.attach")&&read("law-path-game.js").includes("LessonScroll.attach"),"both games show the scroll");
+ assert.ok(read("case-book.js").includes("LAW_CASE_HOOKS")&&view.includes("LAW_CASE_HOOKS"),"Case Book shows a story button");
+ assert.ok(view.includes("law-learning-words-v1")&&/WB_DAYS=\[1,2,4,7,15,30\]/.test(view),"Word Bank review schedule");
 });

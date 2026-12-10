@@ -11,6 +11,13 @@
 
 - **Updates & Rules** now keeps only the KSLU calendar, the March 2026 KSLU circular and the KSLU rules for the 3-year LL.B. The college notices, syllabus check and new-cases updates were removed from this section (the 13 cases stay in the Case Book).
 
+## Version 94 — Word Bank with daily review, and Story buttons in the Case Book
+
+- **🔤 Words tab in Scrolls** (`#wordbank`): every hard word taught in any scroll (about 200), in one list — search, filter by subject, tap a word to see how to say it (🔊), its parts, meaning and memory trick, and jump to the screen in its lesson or to the Case Book cases that use it.
+- **Daily review**: up to 10 words a day as flashcards — "Show the meaning", then "Knew it" or "Didn't know". Known words move up a box and come back after 1, 2, 4, 7, 15, then 30 days; missed words come back tomorrow (and once more in the same review). Words join the review after you finish the scroll that teaches them. ✓ marks a learned word (known three times in a row). Saved on your phone only.
+- **Case Book**: every case that has a case story now shows **▶ Watch it as a story** under "In one line". Closing the story returns to the Case Book.
+- Fixed: opening the Scrolls list straight from a link now waits until every subject has loaded. The three Scrolls tabs fit on one row on small phones.
+
 ## Version 93 — Family Law scrolls and 10 case stories (Stage 5, last) + fixes from class notes
 
 - **All 7 Family Law lessons rewritten as beginner scrolls**, kept deliberately lean (15–18 screens). Checked against the Family Law–I class notes (Units I–V) in Drive, which added: the concept of Dharma, kinds of custom and the A-C-R-C test, Mitakshara vs Dayabhaga in four rows with the five sub-schools, Hindu by religion/birth/conversion, sapinda and saptapadi, void vs voidable, the four remedies, the wife-only divorce grounds (s.13(2)), cruelty and condonation, HMA vs HAMA maintenance, dowry under BNS ss.80 and 85, coparcener, karta's powers, partition, pious obligation, ss.8 and 15 succession, kinds of guardian and adoption rules.
