@@ -1,3 +1,7 @@
+## Version 95 — Sixth Amendment 2022 in Updates & Rules
+
+- **Updates & Rules** gains **Sixth Amendment 2022: Golden Chance** — KSLU added Rule 14(e): one last chance to finish the degree for 3-year LL.B. students admitted from 2009–10 to 2013–14, because of Covid-19 (signed 8 Nov 2022). A short scroll explains Rule 14(a)–(e) and why it does not change anything for current students.
+
 ## Version 91 — Law Guide: degrees, exam words, lawyers and judges
 
 - **Student → Study → Law Guide** (`#guide`): four long beginner scrolls in easy English (24–27 screens each), with new-word cards, comparisons, "don't get confused" traps, think-first questions and quick checks.

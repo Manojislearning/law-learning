@@ -3,12 +3,12 @@
    The scrolls use the Lesson Scroll card kinds (big, story, reveal, sort, check, exam, end) and are added to
    LESSON_SCROLLS under "upd-" ids, so they open full-screen like lesson scrolls but do not appear in Games.
    Sources: KSLU calendar 2026–27, KSLU 3-year LL.B. Regulations (2009) and
-   Second Amendment (2015), KSLU circular 2555(A) of 12.03.2026.
+   Second Amendment (2015), Sixth Amendment (2022), KSLU circular 2555(A) of 12.03.2026.
    Plain text only. Study help, not legal advice: check the original notice when it matters. */
 (function(root){
 "use strict";
 root.LAW_UPDATES={
- checked:"2026-12-09",
+ checked:"2026-12-10",
  list:[
   {id:"upd-calendar",when:"9 Dec 2026",tag:"KSLU",title:"KSLU calendar 2026–27",
    summary:"Odd semester classes end on 28 Jan 2027. Exams, valuation and results fall between 29 Jan and 14 Mar 2027. Sem 2 starts on 15 Mar 2027.",
@@ -16,6 +16,9 @@ root.LAW_UPDATES={
   {id:"upd-circular",when:"12 Mar 2026",tag:"KSLU",title:"New Labour Codes and Drafting syllabus",
    summary:"Labour Law I and II are now Labour and Industrial Law I and II, taught from the four new Labour Codes. The Sem 5 drafting paper now includes legislative and plain-language drafting.",
    source:"KSLU circular 2555(A), 12 Mar 2026"},
+  {id:"upd-amend-2022",when:"8 Nov 2022",tag:"Rules",title:"Sixth Amendment 2022: Golden Chance",
+   summary:"One last 'Golden Chance' to finish the degree for students admitted from 2009–10 to 2013–14, because of Covid. Nothing changes for students admitted now.",
+   source:"KSLU, Amendment to the 3-year LL.B. Regulations (Sixth Amendment) 2022, kslu.karnataka.gov.in"},
   {id:"upd-rules",when:"2009, amended 2015",tag:"Rules",title:"KSLU rules for the 3-year LL.B.",
    summary:"Six semesters of 18 weeks. 12 weeks of internship in the course. Attendance needed to sit exams. Finish in 6 years, plus 2 extra attempts.",
    source:"KSLU Regulations, 3-year LL.B. (2009) and Second Amendment (2015)"}
@@ -70,6 +73,23 @@ Object.assign(S,{
   ["🎤","Viva","10 marks, by the Principal and the course teacher."]]},
  {k:"exam",h:"Remember this",line:"Labour papers now follow the four Labour Codes in force from 21 November 2025; the Sem 5 drafting paper adds legislative and plain-language drafting.",tip:"Exercises are handwritten on one side of bond paper, bound and certified."},
  {k:"end",h:"In one line",line:"Nothing changes in Sem 1; Sem 2, 3 and 5 papers are updated."}
+]},
+
+"upd-amend-2022":{title:"Sixth Amendment 2022: Golden Chance",minutes:2,cards:[
+ {k:"big",e:"📜",h:"A change to Rule 14",p:["Rule 14 of the KSLU 3-year LL.B. rules is about promotion and the time to finish.","In 2022, the Sixth Amendment added a new clause, 14(e)."]},
+ {k:"reveal",h:"Rule 14, step by step",hint:"Tap each one",items:[
+  ["14(a) Promotion","You go to the next class even if you failed some papers."],
+  ["14(b) Six years","Finish the whole course within six years of admission."],
+  ["14(c) Two more attempts","If not finished in six years, you get two more attempts in a row."],
+  ["14(d) Old batches","2009–10 and 2010–11 batches got two more last attempts, one time only."],
+  ["14(e) Golden Chance","New in 2022: one more last chance for 2009–10 to 2013–14 batches."]]},
+ {k:"word",w:"Golden Chance",say:"GOLD-en chance",parts:[["Golden","rare and valuable"],["Chance","an opportunity"]],means:"One special, last opportunity given by the university to finish a pending degree.",ex:"Given in 2022 to old LL.B. batches who could not finish.",hook:"Golden = rare. It is given once, not every year."},
+ {k:"big",e:"😷",h:"Why was it given?",p:["Students asked the university for more time.","Because of Covid-19, they could not use the last chance given by the Fifth Amendment in 2020."]},
+ {k:"check",q:"You joined the 3-year LL.B. in 2026. Does the 2022 Golden Chance apply to you?",o:["No, it is only for the 2009–10 to 2013–14 batches","Yes, it applies to every student"],a:0,
+  yes:"Right. For you, the normal rule applies: six years, then two more attempts.",no:"Not quite. It covers only students admitted from 2009–10 to 2013–14."},
+ {k:"big",e:"🧭",h:"What it means for you",p:["Do not count on special chances.","Clear every paper on time. Rules 14(a) to 14(c) are the ones that apply to you."]},
+ {k:"exam",h:"Remember this",line:"Sixth Amendment (2022) added Rule 14(e): one last Golden Chance for 2009–10 to 2013–14 batches, because of Covid-19. It was signed by the Chancellor on 8 November 2022.",tip:"Check kslu.karnataka.gov.in for new amendments and circulars."},
+ {k:"end",h:"In one line",line:"Old batches got one golden last chance; you should finish within six years."}
 ]},
 
 "upd-rules":{title:"KSLU rules for the 3-year LL.B.",minutes:3,cards:[
