@@ -1,3 +1,9 @@
+## Version 97 — Constitution Units III–IV: Articles 15–28
+
+- **Constitution Path** grows to 19 lessons. New Unit III: Article 15, Articles 16–17 (and 18), Article 19(1)(a) speech, and the other Article 19 freedoms. New Unit IV: Article 20, Articles 21 and 21A, Articles 22–24, and Articles 25–28 (religion).
+- Each lesson has quick notes, mixed questions and a lean beginner scroll.
+- **5 new case stories:** Champakam Dorairajan, Shreya Singhal, Selvi v State of Karnataka, Puttaswamy (privacy) and Shirur Mutt (Udupi). The Scrolls hub now has 61 lessons and 91 stories.
+
 ## Version 96 — Constitution Units I–II: basics, Preamble, citizenship, Articles 12–13, judicial review
 
 - **Constitution Path** grows from 4 to 11 lessons, in KSLU syllabus order: new Unit I (What is a Constitution?, Salient features, The Preamble, Citizenship) and Unit II start (Article 12, Article 13 with eclipse, severability and waiver, Judicial review and amending rights), before the Article 14 lessons.

@@ -1,6 +1,7 @@
-/* Constitution Path v96 — short Duolingo-style lessons for Constitutional Law–I (KSLU Semester I).
+/* Constitution Path v97 — short Duolingo-style lessons for Constitutional Law–I (KSLU Semester I).
    v96 adds Unit I (Constitution basics, Preamble, citizenship) and the start of Unit II (Articles 12 and 13,
    judicial review and amendment) before the Article 14 lessons of v82.
+   v97 adds Unit III (Articles 15–19) and Unit IV (Articles 20–28) after the Article 14 lessons.
    Written in our own simple words from class notes; check the bare text of the Constitution before an exam.
    Question types: mcq, tf, fill (tap the missing word), match (tap pairs). For mcq/fill `a` is the index of the right option. */
 (function(root){
@@ -8,6 +9,11 @@
 var DATA={
 reviewedOn:"2026-12-08",
 cases:[
+ {match:["Champakam"],name:"State of Madras v Champakam Dorairajan",cite:"AIR 1951 SC 226",facts:"A Madras Government order (the Communal G.O.) gave seats in medical and engineering colleges by caste and religion. Champakam, a Brahmin student, said this denied her admission only because of caste."},
+ {match:["Shreya Singhal"],name:"Shreya Singhal v Union of India",cite:"(2015) 5 SCC 1",facts:"Section 66A of the IT Act punished sending 'grossly offensive' or 'annoying' messages online. Two young women in Palghar were arrested over a Facebook post. A law student, Shreya Singhal, challenged the section."},
+ {match:["Selvi"],name:"Selvi v State of Karnataka",cite:"(2010) 7 SCC 263",facts:"Investigators across India, including in Karnataka, made accused persons undergo narco-analysis, lie-detector (polygraph) and brain-mapping tests without their consent. The accused challenged these tests."},
+ {match:["Puttaswamy"],name:"Justice K.S. Puttaswamy (Retd.) v Union of India",cite:"(2017) 10 SCC 1",facts:"Justice K.S. Puttaswamy, a retired Karnataka High Court judge, challenged the Aadhaar scheme. The Government argued that the Constitution gives no fundamental right to privacy."},
+ {match:["Shirur Mutt"],name:"Commissioner, HRE v Sri Lakshmindra Thirtha Swamiar of Sri Shirur Mutt",cite:"AIR 1954 SC 282",facts:"The Madras Hindu Religious and Charitable Endowments Act, 1951 gave a Government Commissioner wide control over temples and mutts. The head of the Shirur Mutt, one of the eight mutts of Udupi, challenged it."},
  {match:["Kesavananda"],name:"Kesavananda Bharati v State of Kerala",cite:"(1973) 4 SCC 225",facts:"Swami Kesavananda Bharati, head of the Edneer Mutt in Kasaragod, Kerala, challenged Kerala land reform laws and the constitutional amendments that protected them from court review."},
  {match:["Ajay Hasia"],name:"Ajay Hasia v Khalid Mujib Sehravardi",cite:"AIR 1981 SC 487",facts:"The Regional Engineering College, Srinagar, run by a registered society, gave one-third of admission marks for a short oral interview. Students who were refused admission said this was arbitrary."},
  {match:["Bhikaji"],name:"Bhikaji Narain Dhakras v State of Madhya Pradesh",cite:"AIR 1955 SC 781",facts:"A 1947 law let the State Government take over the whole bus transport business, pushing private operators out. After 1950 it clashed with Article 19(1)(g); in 1951 the First Amendment changed Article 19(6)."},
@@ -168,9 +174,109 @@ units:[
   {t:"mcq",q:"Indian Young Lawyers Association v State of Kerala was about…",o:["Entry of women aged 10–50 into Sabarimala","Triple talaq","Air hostess rules"],a:0,why:"The Supreme Court in 2018 struck down the ban on women's entry."},
   {t:"fill",q:"Joseph Shine struck down the old offence of ___.",o:["adultery","sedition","bigamy"],a:0,why:"IPC s.497 punished only men and treated the wife like property, so it was struck down."}
  ]}
+]},
+{id:"cu3",title:"Equality and freedoms",sub:"Unit III · Articles 15, 16, 17 and 19",lessons:[
+ {id:"cu3l1",title:"Article 15: no discrimination",
+  notes:["Article 15(1): the State shall not discriminate against a citizen only on grounds of religion, race, caste, sex or place of birth. 15(2): the same for shops, hotels, wells, roads and public places.",
+   "15(3): special provisions for women and children are allowed. 15(4) (First Amendment, 1951): special provisions for socially and educationally backward classes, SCs and STs.",
+   "Champakam Dorairajan (1951) struck down caste-based college seats, which led to the First Amendment. 15(5) (93rd Amendment, 2005): reservation in educational institutions, including private unaided ones.",
+   "15(6) (103rd Amendment, 2019): up to 10% for economically weaker sections (EWS). Upheld in Janhit Abhiyan (2022)."],
+  qs:[
+  {t:"match",q:"Match the clause to what it allows",pairs:[["15(3)","Special provisions for women and children"],["15(4)","Backward classes, SCs and STs"],["15(6)","Economically weaker sections (EWS)"]],why:"Article 15 first forbids discrimination, then allows special provisions to bring equality."},
+  {t:"fill",q:"Article 15(1) forbids discrimination 'only' on grounds of religion, race, caste, sex or place of ___.",o:["birth","residence","work"],a:0,why:"Place of birth is a ground; residence is different and can be a valid basis in some cases."},
+  {t:"tf",q:"State of Madras v Champakam Dorairajan led to the First Amendment adding Article 15(4).",a:true,why:"The Court struck down caste-based seats; Parliament then added 15(4) in 1951."},
+  {t:"mcq",q:"A women-only college run by the State is…",o:["Valid under Article 15(3)","Void as sex discrimination","Valid only if men agree"],a:0,why:"15(3) allows special provisions for women and children."},
+  {t:"tf",q:"Article 15 protects every person, including foreigners.",a:false,why:"Article 15 says 'citizen'. Article 14 protects every person."}
+ ]},
+ {id:"cu3l2",title:"Articles 16 and 17: jobs and untouchability",
+  notes:["Article 16(1): equality of opportunity for all citizens in public employment. 16(2): no discrimination on religion, race, caste, sex, descent, place of birth or residence.",
+   "16(4): reservation in posts for backward classes not adequately represented. Indra Sawhney (1992): 27% OBC quota valid, creamy layer excluded, total usually within 50%, no reservation in promotions.",
+   "Parliament then added 16(4A) (77th Amendment, 1995) for promotions of SCs and STs, and 16(6) (2019) for EWS.",
+   "Article 17 abolishes untouchability and makes its practice an offence (Protection of Civil Rights Act, 1955). It applies against private persons too. Article 18 abolishes titles; Bharat Ratna and Padma awards are not titles."],
+  qs:[
+  {t:"fill",q:"Article 16 is about equality of opportunity in public ___.",o:["employment","education","places"],a:0,why:"Article 15 covers places and education; Article 16 covers Government jobs."},
+  {t:"mcq",q:"Which ground is in Article 16(2) but NOT in Article 15(1)?",o:["Descent and residence","Religion","Sex"],a:0,why:"16(2) adds descent and residence for public jobs."},
+  {t:"tf",q:"Article 17 can be enforced against a private person who practises untouchability.",a:true,why:"Articles 17, 23 and 24 work against private persons too."},
+  {t:"match",q:"Match the provision",pairs:[["16(4)","Reservation in appointments"],["16(4A)","Reservation in promotions (SC/ST)"],["Article 18","Abolition of titles"]],why:"16(4A) was added in 1995 after Indra Sawhney said no reservation in promotions."},
+  {t:"tf",q:"A Padma Shri is a 'title' forbidden by Article 18.",a:false,why:"National awards are not titles and cannot be used as a prefix or suffix to a name."}
+ ]},
+ {id:"cu3l3",title:"Article 19(1)(a): speech and expression",
+  notes:["Article 19(1)(a) gives every citizen freedom of speech and expression — speaking, writing, printing, pictures, films and online posts. It includes freedom of the press (Romesh Thappar, 1950).",
+   "Article 19(2) allows reasonable restrictions on eight grounds: sovereignty and integrity of India, security of the State, friendly relations with foreign States, public order, decency or morality, contempt of court, defamation, incitement to an offence.",
+   "Shreya Singhal (2015): Section 66A of the IT Act struck down as vague and too wide. Discussion and advocacy are protected; only incitement can be stopped.",
+   "Bijoe Emmanuel (1986): the right to remain silent (not singing the national anthem, while standing respectfully) is protected."],
+  qs:[
+  {t:"match",q:"Match the case to the point",pairs:[["Romesh Thappar (1950)","Press freedom is part of 19(1)(a)"],["Shreya Singhal (2015)","Section 66A IT Act struck down"],["Bijoe Emmanuel (1986)","Right to silence protected"]],why:"Three classic 19(1)(a) cases for exams."},
+  {t:"fill",q:"Restrictions on speech are allowed under Article 19(___).",o:["2","4","6"],a:0,why:"19(2) is for speech; 19(3) assembly, 19(4) associations, 19(5) movement and residence, 19(6) profession."},
+  {t:"mcq",q:"Which is NOT a ground in Article 19(2)?",o:["Hurting the Government's image","Public order","Defamation"],a:0,why:"Criticising the Government is protected. Only the eight listed grounds can justify restrictions."},
+  {t:"tf",q:"In Shreya Singhal v Union of India, Section 66A was upheld because online speech spreads fast.",a:false,why:"It was struck down for vagueness; the Court protected discussion and advocacy, and allowed limits only on incitement."},
+  {t:"tf",q:"Article 19 protects only citizens, not companies or foreigners.",a:true,why:"Article 19 says 'all citizens'. Shareholders and editors as citizens can still claim it for a newspaper."}
+ ]},
+ {id:"cu3l4",title:"Article 19: the other freedoms",
+  notes:["Article 19(1) also gives the freedoms: (b) to assemble peaceably without arms, (c) to form associations, unions or co-operative societies, (d) to move freely in India, (e) to reside and settle anywhere in India, (g) to practise any profession, trade or business.",
+   "19(1)(f), the right to property, was removed by the 44th Amendment (1978). Property is now a legal right under Article 300A.",
+   "Each freedom has its own reasonable restrictions in 19(3) to 19(6) — e.g. public order, interests of Scheduled Tribes, general public interest, professional qualifications, and State monopoly.",
+   "A restriction must be reasonable: not arbitrary or excessive, with a fair link to its purpose, decided by the court on the facts."],
+  qs:[
+  {t:"match",q:"Match the freedom to its clause",pairs:[["Assemble peaceably","19(1)(b)"],["Move freely in India","19(1)(d)"],["Practise any profession","19(1)(g)"]],why:"Learn the letters — exam questions often name the clause."},
+  {t:"tf",q:"The right to property is still a fundamental right under Article 19(1)(f).",a:false,why:"The 44th Amendment (1978) removed it. It is now a constitutional right under Article 300A."},
+  {t:"mcq",q:"A rule that only qualified doctors can practise medicine is…",o:["A reasonable restriction under 19(6)","A breach of 19(1)(g)","Allowed only in emergencies"],a:0,why:"19(6) allows professional and technical qualifications."},
+  {t:"fill",q:"The freedom to assemble is only 'peaceably and without ___'.",o:["arms","permission","noise"],a:0,why:"19(1)(b) itself contains these two limits; public order can add more under 19(3)."},
+  {t:"mcq",q:"Who decides whether a restriction is 'reasonable'?",o:["The courts","Only Parliament","The police"],a:0,why:"Courts test whether the restriction is fair, not excessive, and linked to the purpose."}
+ ]}
+]},
+{id:"cu4",title:"Life, liberty and religion",sub:"Unit IV · Articles 20 to 28",lessons:[
+ {id:"cu4l1",title:"Article 20: protection in criminal cases",
+  notes:["20(1) Ex post facto law: no one can be convicted for an act that was not an offence when done, or given a heavier punishment than the law allowed then. It applies to criminal laws only.",
+   "20(2) Double jeopardy: no one can be prosecuted and punished for the same offence more than once. Maqbool Hussain (1953): customs confiscation is not 'prosecution', so a later criminal trial was allowed.",
+   "20(3) Self-incrimination: no accused can be compelled to be a witness against himself. Nandini Satpathy (1978): this applies during police questioning too.",
+   "Selvi (2010): forced narco-analysis, polygraph and brain-mapping tests break Articles 20(3) and 21."],
+  qs:[
+  {t:"match",q:"Match the clause to its idea",pairs:[["20(1)","No punishment under a later law"],["20(2)","Not punished twice for the same offence"],["20(3)","No forced witness against oneself"]],why:"Three protections for a person accused of a crime."},
+  {t:"mcq",q:"A tax law made in 2026 applies to income of 2024. Does Article 20(1) stop it?",o:["No — it protects only against criminal laws","Yes — no law can apply to the past","Yes — but only for companies"],a:0,why:"Civil and tax laws can be retrospective. Article 20(1) covers convictions and penalties for offences."},
+  {t:"tf",q:"In Selvi v State of Karnataka, forced narco-analysis was held to break Article 20(3).",a:true,why:"Compelled tests were held to be testimonial compulsion and also against personal liberty under Article 21."},
+  {t:"fill",q:"Double jeopardy needs both prosecution and ___ for the same offence.",o:["punishment","arrest","bail"],a:0,why:"If the first case ended without prosecution and punishment by a court, 20(2) does not bar a new case."},
+  {t:"tf",q:"Article 20(3) protects only during the trial in court.",a:false,why:"Nandini Satpathy (1978) applied it to police questioning as well."}
+ ]},
+ {id:"cu4l2",title:"Article 21 and 21A: life, liberty, education",
+  notes:["Article 21: no person shall be deprived of life or personal liberty except according to procedure established by law. It protects every person, citizen or not.",
+   "A.K. Gopalan (1950) read it narrowly. Maneka Gandhi (1978): the procedure must be fair, just and reasonable, and Articles 14, 19 and 21 work together.",
+   "'Life' now includes livelihood (Olga Tellis, 1985), dignity, a clean environment, speedy trial, legal aid and privacy (Puttaswamy, 2017, nine judges).",
+   "Article 21A (86th Amendment, 2002): free and compulsory education for children aged 6 to 14. The Right to Education Act, 2009 puts it into practice."],
+  qs:[
+  {t:"mcq",q:"Which case held that the procedure under Article 21 must be 'fair, just and reasonable'?",o:["Maneka Gandhi","A.K. Gopalan","Champakam"],a:0,why:"Maneka Gandhi (1978) overturned the narrow Gopalan view."},
+  {t:"tf",q:"In Justice K.S. Puttaswamy (Retd.) v Union of India, privacy was held to be a fundamental right.",a:true,why:"A nine-judge bench held unanimously that privacy is part of Article 21 and Part III."},
+  {t:"fill",q:"Article 21A gives free and compulsory education to children aged 6 to ___.",o:["14","18","10"],a:0,why:"Added by the 86th Amendment, 2002; made working by the RTE Act, 2009."},
+  {t:"match",q:"Match the right to the case",pairs:[["Livelihood","Olga Tellis"],["Privacy","Puttaswamy"],["Fair procedure","Maneka Gandhi"]],why:"Article 21 grew through these judgments."},
+  {t:"tf",q:"Article 21 protects only citizens of India.",a:false,why:"It says 'no person', so foreigners are also protected."}
+ ]},
+ {id:"cu4l3",title:"Articles 22 to 24: arrest, forced labour, children",
+  notes:["Article 22(1)–(2): an arrested person must be told the grounds, may consult a lawyer of choice, and must be produced before the nearest magistrate within 24 hours (not counting travel time).",
+   "Preventive detention (22(4)–(7)): detention to stop a future harm, not to punish a past crime. More than 3 months needs an Advisory Board's opinion; grounds must be given as soon as possible.",
+   "Article 23 bans traffic in human beings, begar and forced labour. PUDR (Asiad case, 1982): paying less than the minimum wage is forced labour.",
+   "Article 24: no child below 14 may work in a factory, mine or hazardous employment (M.C. Mehta, 1996, Sivakasi)."],
+  qs:[
+  {t:"fill",q:"An arrested person must be produced before a magistrate within ___ hours.",o:["24","48","12"],a:0,why:"Journey time from the place of arrest to the court is not counted."},
+  {t:"match",q:"Match the Article to the protection",pairs:[["Article 22","Rights on arrest and detention"],["Article 23","No forced labour or trafficking"],["Article 24","No child labour in hazardous work"]],why:"Three protections of the 'right against exploitation' and liberty."},
+  {t:"mcq",q:"Preventive detention is mainly meant to…",o:["Stop a feared future harm","Punish a past crime","Collect taxes"],a:0,why:"It detains a person on suspicion, which is why Article 22 adds safeguards."},
+  {t:"tf",q:"Paying a worker less than the minimum wage can amount to forced labour under Article 23.",a:true,why:"PUDR (1982): economic compulsion to work below the minimum wage is 'forced labour'."},
+  {t:"tf",q:"Article 24 bans all work by children below 14, even helping at home.",a:false,why:"It bans work in factories, mines and hazardous employment. Other laws regulate other work."}
+ ]},
+ {id:"cu4l4",title:"Articles 25 to 28: freedom of religion",
+  notes:["Article 25: every person has freedom of conscience and the right to freely profess, practise and propagate religion — subject to public order, morality, health and the other fundamental rights. The State may regulate secular activities and make social reforms.",
+   "Rev. Stanislaus (1977): 'propagate' means to spread one's faith, not a right to convert another person.",
+   "Article 26: religious denominations may manage their own affairs in matters of religion. Shirur Mutt (1954): only essential religious practices are protected, judged by the religion's own teachings.",
+   "Article 27: no tax to promote a particular religion. Article 28: no religious instruction in institutions wholly funded by the State."],
+  qs:[
+  {t:"match",q:"Match the Article to the right",pairs:[["Article 25","Conscience, profess, practise, propagate"],["Article 26","Denominations manage their own affairs"],["Article 28","No religious instruction in State-funded schools"]],why:"Articles 25–28 together form the right to freedom of religion."},
+  {t:"tf",q:"Shirur Mutt held that only essential religious practices get protection.",a:true,why:"The 'essential practices' test came from this 1954 case about an Udupi mutt."},
+  {t:"mcq",q:"In Rev. Stanislaus, 'propagate' was held to mean…",o:["Spread one's faith by teaching","A right to convert others","A right to build temples"],a:0,why:"So State laws against forced or induced conversion were upheld."},
+  {t:"fill",q:"Article 27 says no one can be forced to pay a ___ to promote a particular religion.",o:["tax","fee","fine"],a:0,why:"A fee for services (e.g. at a temple) is different from a tax."},
+  {t:"tf",q:"Freedom of religion under Article 25 is absolute.",a:false,why:"It is subject to public order, morality, health and the other provisions of Part III."}
+ ]}
 ]}
 ]};
 (root.LAW_PATHS=root.LAW_PATHS||[]).push({id:"constitution-path",name:"Constitution Path",short:"Constitution",hash:"conpath",key:"law-learning-constitution-path-v1",
- lead:"Constitutional Law–I in short lessons: basics, Preamble, citizenship, Articles 12–14. Finish one to open the next. KSLU Semester I.",data:DATA});
+ lead:"Constitutional Law–I in short lessons: basics, Preamble, citizenship, Articles 12–28. Finish one to open the next. KSLU Semester I.",data:DATA});
 root.CONSTITUTION_PATH=DATA;
 })(window);
