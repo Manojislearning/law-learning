@@ -1,3 +1,8 @@
+## Version 99 — BNS Units II–III: abetment to kidnapping
+
+- **BNS Path** grows from 7 to 19 lessons in 5 units. New Unit II: abetment, criminal conspiracy, attempt (ss.45–62); rape and consent, modesty and stalking, dowry death and cruelty, offences against children and the unborn (ss.63–99). New Unit III: culpable homicide and murder, exceptions and punishment, negligence and attempt to murder, hurt and grievous hurt, kidnapping and abduction (ss.100–146). Old IPC numbers shown alongside.
+- **6 new case stories:** Sanju, Abhayanand Mishra, Arnesh Kumar, Reg v Govinda, K.M. Nanavati and S. Varadarajan. The Scrolls hub now has 78 lessons and 100 stories.
+
 ## Version 98 — Constitution Unit V: minorities, writs, property, Directive Principles, duties
 
 - **Constitution Path** is now complete for the KSLU syllabus: 24 lessons in 7 units. New Unit V: Articles 29–30 (minority rights), writs (Articles 32 and 226, PIL), right to property (Article 300A), Directive Principles and Fundamental Duties.

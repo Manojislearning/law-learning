@@ -1,4 +1,6 @@
 /* BNS Path v82 — short Duolingo-style lessons for Criminal Law–I (BNS, 2023), KSLU Semester I, Unit I.
+   v99 adds Unit II (abetment, conspiracy, attempt; offences against women and children, ss.45–99) and
+   Unit III (offences affecting the human body, ss.100–146).
    Written in our own simple words from class notes on Unit I; check the Bare Act before an exam.
    Question types: mcq, tf, fill (tap the missing word), match (tap pairs). For mcq/fill `a` is the index of the right option. */
 (function(root){
@@ -6,6 +8,12 @@
 var DATA={
 reviewedOn:"2026-12-08",
 cases:[
+ {match:["Sanju"],name:"Sanju v State of Madhya Pradesh",cite:"(2002) 5 SCC 371",facts:"During a quarrel, the accused told a relative to 'go and die'. Two days later the man took his own life and left a note naming the accused. He was charged with abetment of suicide."},
+ {match:["Abhayanand"],name:"Abhayanand Mishra v State of Bihar",cite:"AIR 1961 SC 1698",facts:"A man applied to Patna University to sit the M.A. exam as a private candidate, falsely claiming he was a graduate and a teacher, with false certificates. The university issued an admit card, then found out and withdrew it."},
+ {match:["Arnesh Kumar"],name:"Arnesh Kumar v State of Bihar",cite:"(2014) 8 SCC 273",facts:"A wife alleged that her husband's family demanded dowry and drove her out. Fearing automatic arrest under the cruelty section (old 498A IPC), the husband sought anticipatory bail, which was refused, and he appealed."},
+ {match:["Govinda"],name:"Reg v Govinda",cite:"(1876) ILR 1 Bom 342",facts:"A young man knocked his wife down, put his knee on her chest and struck her two or three times on the face with his fist. The blows caused bleeding inside the skull, and she died."},
+ {match:["Nanavati"],name:"K.M. Nanavati v State of Maharashtra",cite:"AIR 1962 SC 605",facts:"A naval officer learned from his wife that she was in a relationship with his friend. He dropped his family at a cinema, collected a revolver from his ship, went to the friend's flat and shot him dead."},
+ {match:["Varadarajan"],name:"S. Varadarajan v State of Madras",cite:"AIR 1965 SC 942",facts:"A girl a few months short of 18 left her father's house on her own, met the accused, went with him and registered a marriage. Her father charged him with kidnapping her from lawful guardianship."},
  {match:["Mayer Hans George"],name:"State of Maharashtra v Mayer Hans George",cite:"AIR 1965 SC 722, Supreme Court of India",facts:"A German passenger was flying from Zurich to Manila with gold hidden on his body. The plane stopped at Bombay. He stayed on board, but customs officers searched him and found the gold. He said he did not know about the Indian rule."},
  {match:["Chirangi"],name:"Chirangi v State",cite:"1952 Cri LJ 1212",facts:"In a moment of delusion, a man thought his own son was a tiger and attacked him with an axe. The son died."},
  {match:["Khora Ghasi"],name:"State of Orissa v Khora Ghasi",cite:"1978 Cri LJ 1305, Orissa High Court",facts:"A farmer shot an arrow at what he honestly believed was a bear eating his maize crop. The arrow hit a man, who later died."},
@@ -118,9 +126,158 @@ units:[
   {t:"match",q:"Match the section to its rule",pairs:[["Section 38","Body: may go up to causing death"],["Section 41","Property: may go up to causing death"],["Section 44","Risk of harm to an innocent person"]],why:"Section 41 covers robbery, house-breaking at night and fire on a dwelling."},
   {t:"tf",q:"In Bhimdeo, beating the trespasser to death after he had fallen was held to be private defence.",a:false,why:"Once he fell, the danger ended, so the right ended. The accused was liable."}
  ]}
+]},
+{id:"b3",title:"Abetment, conspiracy, attempt",sub:"Unit II · Sections 45–62: crimes before the crime",lessons:[
+ {id:"b3l1",title:"Abetment",
+  notes:["Section 45 (old IPC 107): a person abets a thing by (1) instigating someone to do it, (2) engaging in a conspiracy for it, if an act is done, or (3) intentionally aiding it.",
+   "Section 46: the abettor is guilty even if the act abetted is never done. Section 49: if it is done, the abettor gets the same punishment as the offence, where no other rule is given.",
+   "Instigation means actively goading or urging someone. Words said in anger in a quarrel, without intent, are not instigation (Sanju, 2002).",
+   "Abetment of suicide (s.108, old 306) needs clear instigation or aid, with intention."],
+  qs:[
+  {t:"match",q:"Match the way of abetting",pairs:[["Instigation","Urging or goading someone to do it"],["Conspiracy","Agreeing with others, and an act is done"],["Intentional aid","Helping it happen on purpose"]],why:"Section 45 gives these three ways."},
+  {t:"tf",q:"Abetment is an offence even if the main offence is never committed.",a:true,why:"Section 46: the act of abetting is itself enough."},
+  {t:"tf",q:"In Sanju v State of Madhya Pradesh, saying 'go and die' in a quarrel was held to be instigation.",a:false,why:"Words in anger, with no intention and a two-day gap, were not instigation. The charge was quashed."},
+  {t:"fill",q:"Abetment is in Section ___ of the BNS.",o:["45","61","62"],a:0,why:"45 abetment; 61 criminal conspiracy; 62 attempt."},
+  {t:"mcq",q:"A gives B a gun, knowing B is going to shoot C. B shoots C. A is…",o:["An abettor by intentional aid","Not liable — he did not shoot","Liable only if paid"],a:0,why:"Supplying the means on purpose is intentional aid."}
+ ]},
+ {id:"b3l2",title:"Criminal conspiracy",
+  notes:["Section 61(1) (old 120A): when two or more persons agree to do an illegal act, or a legal act by illegal means, it is a criminal conspiracy.",
+   "If the agreement is to commit an offence, the agreement alone is enough. For other illegal acts, some act must also be done in pursuance of it.",
+   "Section 61(2) (old 120B): conspiracy to commit a serious offence is punished like abetment of that offence; others up to 6 months, or fine, or both.",
+   "Conspiracy is usually proved by circumstances — secret meetings, calls, money. Each conspirator is liable for acts done by the others to carry out the plan."],
+  qs:[
+  {t:"fill",q:"A conspiracy needs at least ___ persons.",o:["two","three","five"],a:0,why:"One person cannot agree with himself."},
+  {t:"tf",q:"For a conspiracy to commit an offence, the agreement alone is enough.",a:true,why:"No further act is needed. For other illegal acts, an act in pursuance is needed."},
+  {t:"mcq",q:"How is conspiracy usually proved?",o:["By circumstantial evidence","Only by a written agreement","Only by confession"],a:0,why:"Conspiracies are secret, so courts rely on surrounding facts."},
+  {t:"match",q:"Match the BNS section to its old IPC section",pairs:[["Section 61","120A and 120B"],["Section 45","107"],["Section 62","511"]],why:"Exams often ask for both numbers."},
+  {t:"tf",q:"In a conspiracy, a member is liable only for what he personally did.",a:false,why:"Each conspirator is liable for acts done by any of them to carry out the common plan."}
+ ]},
+ {id:"b3l3",title:"Attempt",
+  notes:["A crime has four stages: intention, preparation, attempt and commission. Intention and preparation are usually not punished; attempt and commission are.",
+   "Preparation is punished only in a few cases, like preparing to wage war against India or to commit dacoity.",
+   "Section 62 (old 511): attempting an offence punishable with imprisonment is punished with up to half the longest term, or fine, or both.",
+   "Abhayanand Mishra (1961): attempt starts when preparation is over and the person does an act towards the offence. An impossible attempt, like picking an empty pocket, is still an attempt."],
+  qs:[
+  {t:"match",q:"Put each step in the right stage",pairs:[["Deciding to kill","Intention"],["Buying poison","Preparation"],["Putting poison in the tea","Attempt"]],why:"Usually only attempt and completion are punished."},
+  {t:"tf",q:"In Abhayanand Mishra v State of Bihar, applying with false certificates and getting an admit card was held to be an attempt to cheat.",a:true,why:"Preparation was over when he sent the application; that was an act towards cheating."},
+  {t:"fill",q:"Attempt is punished with up to ___ the longest term for the offence.",o:["half","one-third","double"],a:0,why:"Section 62, unless a special section (like s.109 attempt to murder) applies."},
+  {t:"mcq",q:"A puts his hand in B's pocket to steal, but it is empty. A is…",o:["Guilty of attempt to commit theft","Not guilty — nothing to steal","Guilty of theft"],a:0,why:"Impossibility does not save him; the illustration to the section says so."},
+  {t:"tf",q:"Preparation to commit dacoity is punishable.",a:true,why:"Dacoity and waging war are exceptions where preparation itself is an offence."}
+ ]}
+]},
+{id:"b4",title:"Crimes against women and children",sub:"Unit II · Sections 63–99",lessons:[
+ {id:"b4l1",title:"Rape and consent",
+  notes:["Section 63 (old 375) defines rape by a man in seven circumstances, e.g. against her will, without her consent, consent got by fear or by pretending to be her husband, or when she is under 18.",
+   "Consent means a clear, voluntary agreement shown by words or acts. Not resisting physically is not consent.",
+   "Exception: sexual acts by a man with his own wife, not under 18, are not rape. Section 64: at least 10 years, up to life. Section 70: gang rape.",
+   "Section 69 (new): sex by deceitful means or a false promise to marry is an offence (up to 10 years). Section 72: no one may disclose the victim's identity."],
+  qs:[
+  {t:"tf",q:"Not resisting physically means the woman consented.",a:false,why:"Section 63 says lack of physical resistance is not, by itself, consent."},
+  {t:"fill",q:"Under Section 63, consent of a girl below ___ years does not count.",o:["18","16","21"],a:0,why:"The age of consent is 18."},
+  {t:"mcq",q:"Which offence is new in the BNS?",o:["Sex by false promise to marry (s.69)","Rape (s.63)","Outraging modesty (s.74)"],a:0,why:"Earlier, courts dealt with such cases under rape; now there is a separate section."},
+  {t:"match",q:"Match the section",pairs:[["Section 63","Definition of rape"],["Section 64","Punishment: at least 10 years"],["Section 72","No disclosure of the victim's identity"]],why:"Learn definition, punishment and identity protection together."},
+  {t:"tf",q:"Newspapers may print the name of a rape victim if the story is true.",a:false,why:"Section 72 makes disclosing her identity an offence, with narrow exceptions."}
+ ]},
+ {id:"b4l2",title:"Modesty, harassment, stalking",
+  notes:["Section 74 (old 354): assault or criminal force on a woman intending to outrage her modesty — 1 to 5 years.",
+   "Section 75: sexual harassment (unwelcome physical contact, demands, showing pornography, sexual remarks). Section 76: assault with intent to disrobe. Section 77: voyeurism — watching or capturing images of a woman in a private act.",
+   "Section 78 (old 354D): stalking — following or repeatedly contacting a woman despite her clear disinterest, or monitoring her online. First conviction up to 3 years.",
+   "Section 79 (old 509): a word, gesture or act intended to insult a woman's modesty."],
+  qs:[
+  {t:"match",q:"Match the act to the section",pairs:[["Following and messaging her despite 'no'","Section 78 (stalking)"],["Secretly filming her in a changing room","Section 77 (voyeurism)"],["An obscene gesture to insult her","Section 79"]],why:"Each has its own section in the BNS."},
+  {t:"fill",q:"Assault to outrage a woman's modesty is in Section ___.",o:["74","79","85"],a:0,why:"Section 74, old IPC 354."},
+  {t:"tf",q:"Monitoring a woman's internet or email use can be stalking.",a:true,why:"Section 78 covers online monitoring too."},
+  {t:"mcq",q:"Stalking, first conviction, is punishable with up to…",o:["3 years","7 years","Life"],a:0,why:"Up to 3 years and fine; a second conviction up to 5 years."},
+  {t:"tf",q:"For Section 79, a word or gesture is enough; no touching is needed.",a:true,why:"It covers words, sounds, gestures or showing objects meant to insult modesty."}
+ ]},
+ {id:"b4l3",title:"Dowry death, cruelty, bigamy",
+  notes:["Section 80 (old 304B): dowry death — a woman dies by burns, injury or unusual circumstances within 7 years of marriage, and soon before death was treated cruelly for dowry. At least 7 years, up to life.",
+   "The court then presumes the husband or relative caused it (Bharatiya Sakshya Adhiniyam, s.118).",
+   "Section 85 (old 498A): cruelty by husband or relatives — up to 3 years. Section 86 defines cruelty: conduct likely to drive her to suicide or grave injury, or harassment for dowry.",
+   "Arnesh Kumar (2014): no automatic arrest in such cases; police must justify it. Section 82: bigamy, up to 7 years."],
+  qs:[
+  {t:"fill",q:"Dowry death applies if death occurs within ___ years of marriage.",o:["7","5","10"],a:0,why:"Section 80 needs death within seven years and cruelty for dowry soon before death."},
+  {t:"mcq",q:"Cruelty by husband or relatives is in Section…",o:["85 (old 498A)","80 (old 304B)","82 (old 494)"],a:0,why:"85 cruelty; 80 dowry death; 82 bigamy."},
+  {t:"tf",q:"In Arnesh Kumar v State of Bihar, the Court said police must arrest the husband at once in every cruelty case.",a:false,why:"It said the opposite: arrest is not automatic; police must record reasons and magistrates must check them."},
+  {t:"match",q:"Match the old IPC section to the new BNS section",pairs:[["304B","80"],["498A","85"],["494","82"]],why:"Exams often ask for both numbers."},
+  {t:"tf",q:"Adultery is an offence under the BNS.",a:false,why:"It was struck down in Joseph Shine (2018) and left out of the BNS."}
+ ]},
+ {id:"b4l4",title:"Offences against children and the unborn",
+  notes:["Sections 88–92: causing miscarriage. With the woman's consent, up to 3 years (7 if quick with child); without consent, up to life. Lawful termination under the Medical Termination of Pregnancy Act is not an offence.",
+   "Section 93: abandoning a child under 12 — up to 7 years. Section 94: secretly disposing of a dead child's body to conceal its birth.",
+   "Section 95 (new): hiring or using a child to commit an offence. Section 96: procuring a child under 18 for illicit sex.",
+   "Sections 98–99: selling or buying a child for prostitution. Special law: the POCSO Act, 2012."],
+  qs:[
+  {t:"tf",q:"A doctor ending a pregnancy lawfully under the MTP Act commits an offence under Section 88.",a:false,why:"Section 88 covers miscarriage not caused in good faith to save life; lawful termination under the MTP Act is allowed."},
+  {t:"fill",q:"Abandoning a child under ___ years is an offence under Section 93.",o:["12","16","18"],a:0,why:"By a parent or person in charge, intending to abandon the child."},
+  {t:"mcq",q:"Which offence is new in the BNS?",o:["Hiring a child to commit an offence (s.95)","Concealment of birth (s.94)","Causing miscarriage (s.88)"],a:0,why:"Section 95 punishes using children in crime."},
+  {t:"match",q:"Match the law",pairs:[["POCSO Act, 2012","Sexual offences against children"],["MTP Act, 1971","Lawful termination of pregnancy"],["Section 98","Selling a child for prostitution"]],why:"Special laws work alongside the BNS."},
+  {t:"tf",q:"Causing miscarriage without the woman's consent is more serious than with consent.",a:true,why:"Without consent it can go up to life imprisonment."}
+ ]}
+]},
+{id:"b5",title:"Offences against the body",sub:"Unit III · Sections 100–146",lessons:[
+ {id:"b5l1",title:"Culpable homicide and murder",
+  notes:["Section 100 (old 299): culpable homicide — causing death with intention to cause death, or to cause injury likely to cause death, or with knowledge that the act is likely to cause death.",
+   "Section 101 (old 300): culpable homicide is murder when the act is done with intention to cause death, or injury the person knows will likely kill this victim, or injury sufficient in the ordinary course of nature to cause death, or an imminently dangerous act.",
+   "All murder is culpable homicide, but not all culpable homicide is murder. The difference is the degree of intention and probability of death (Reg v Govinda, 1876)."],
+  qs:[
+  {t:"tf",q:"All murders are culpable homicides, but not all culpable homicides are murders.",a:true,why:"Murder is the more serious form of culpable homicide."},
+  {t:"match",q:"Match the BNS section to the IPC section",pairs:[["Section 100","299 (culpable homicide)"],["Section 101","300 (murder)"],["Section 103","302 (punishment for murder)"]],why:"The new numbers start from 100."},
+  {t:"mcq",q:"In Reg v Govinda, the husband's blows to his wife's face were held to be…",o:["Culpable homicide not amounting to murder","Murder","No offence"],a:0,why:"The injury was likely to cause death but not sufficient in the ordinary course of nature."},
+  {t:"fill",q:"An injury 'sufficient in the ordinary course of ___ to cause death' makes it murder.",o:["nature","law","time"],a:0,why:"This is clause 'thirdly' of the murder section."},
+  {t:"tf",q:"Culpable homicide needs either intention or knowledge.",a:true,why:"Without intention or knowledge, a death may be negligence (s.106), not culpable homicide."}
+ ]},
+ {id:"b5l2",title:"Exceptions to murder and punishment",
+  notes:["Five exceptions make it culpable homicide, not murder: grave and sudden provocation; exceeding private defence; a public servant exceeding powers in good faith; sudden fight without premeditation; death of a person above 18 who consented.",
+   "Provocation must be grave and sudden, and the killing must happen before the accused has time to cool down (Nanavati, 1962).",
+   "Section 103: murder — death or life imprisonment, and fine. 103(2) (new): murder by a group of five or more on grounds like caste, religion or language (mob lynching).",
+   "Section 105: culpable homicide not amounting to murder. Death penalty only in the 'rarest of rare' cases (Bachan Singh, 1980)."],
+  qs:[
+  {t:"mcq",q:"In K.M. Nanavati v State of Maharashtra, why did provocation fail?",o:["He had time to cool down","He did not own a gun","The victim had consented"],a:0,why:"Hours passed between the confession and the shooting, so the provocation was not 'sudden'."},
+  {t:"match",q:"Match the exception",pairs:[["Grave and sudden provocation","Loss of self-control"],["Sudden fight","No premeditation, heat of passion"],["Consent","Victim above 18 agreed"]],why:"These turn murder into culpable homicide not amounting to murder."},
+  {t:"fill",q:"Murder by a group of ___ or more on grounds like caste or religion is covered by s.103(2).",o:["five","three","ten"],a:0,why:"This new clause targets mob lynching."},
+  {t:"tf",q:"The punishment for murder is death or imprisonment for life, and fine.",a:true,why:"Section 103(1), old IPC 302."},
+  {t:"tf",q:"The death penalty is the normal punishment for murder.",a:false,why:"Life imprisonment is the rule; death only in the 'rarest of rare' cases."}
+ ]},
+ {id:"b5l3",title:"Negligence, suicide abetment, attempt to murder",
+  notes:["Section 106(1) (old 304A): causing death by a rash or negligent act not amounting to culpable homicide — up to 5 years; for a registered doctor during a medical procedure, up to 2 years.",
+   "106(2): rash or negligent driving causing death and escaping without reporting — up to 10 years. It was put on hold when the BNS began, after truck drivers protested; check its current status.",
+   "Section 108: abetment of suicide — up to 10 years. Attempt to commit suicide is no longer a general offence in the BNS.",
+   "Section 109 (old 307): attempt to murder — up to 10 years; if hurt is caused, up to life."],
+  qs:[
+  {t:"fill",q:"Causing death by negligence is in Section ___ of the BNS.",o:["106","101","109"],a:0,why:"106 (old 304A). 101 is murder; 109 is attempt to murder."},
+  {t:"tf",q:"Under Section 106(1), a registered doctor causing death by negligence during a procedure gets a lower maximum (2 years).",a:true,why:"The general maximum is 5 years; doctors in medical procedures up to 2 years."},
+  {t:"mcq",q:"What is the key difference between s.106 and culpable homicide?",o:["No intention or knowledge of causing death","The weapon used","The age of the victim"],a:0,why:"Negligence lacks the mental element of culpable homicide."},
+  {t:"match",q:"Match the BNS section to the old IPC section",pairs:[["Section 106","304A"],["Section 108","306"],["Section 109","307"]],why:"Exams often ask for both numbers."},
+  {t:"tf",q:"Attempt to murder is punished even if no hurt is caused.",a:true,why:"Up to 10 years; more if hurt is caused."}
+ ]},
+ {id:"b5l4",title:"Hurt, grievous hurt, restraint",
+  notes:["Section 114 (old 319): hurt — causing bodily pain, disease or infirmity. Section 115(2): voluntarily causing hurt — up to 1 year, or fine up to ₹10,000, or both.",
+   "Section 116 (old 320): grievous hurt — eight kinds, e.g. emasculation, loss of sight or hearing, loss of a limb or joint, permanent disfigurement of head or face, fracture, or hurt causing severe pain or inability to do normal work for 15 days.",
+   "Section 124: acid attack — at least 10 years, up to life; fine paid to the victim.",
+   "Section 126: wrongful restraint (stopping someone going where they have a right to go). Section 127: wrongful confinement (enclosing them on all sides)."],
+  qs:[
+  {t:"fill",q:"Under the BNS, hurt that stops a person from normal work for ___ days is grievous.",o:["15","20","30"],a:0,why:"The IPC said 20 days; the BNS reduced it to 15."},
+  {t:"match",q:"Match the term to its meaning",pairs:[["Hurt","Bodily pain, disease or infirmity"],["Wrongful restraint","Blocking one direction"],["Wrongful confinement","Blocking all directions"]],why:"Confinement is a stronger form of restraint."},
+  {t:"mcq",q:"Which of these is grievous hurt?",o:["A fractured arm","A slap that hurts for a minute","A bruise on the leg"],a:0,why:"Fracture or dislocation of a bone or tooth is listed in Section 116."},
+  {t:"tf",q:"In an acid attack case, the fine is paid to the victim.",a:true,why:"Section 124: the fine must be just and reasonable to meet medical expenses and is paid to the victim."},
+  {t:"tf",q:"Locking a person in a room is wrongful restraint, not wrongful confinement.",a:false,why:"Enclosing on all sides is wrongful confinement."}
+ ]},
+ {id:"b5l5",title:"Kidnapping and abduction",
+  notes:["Section 137 (old 359–361): kidnapping from India, or from lawful guardianship — taking or enticing a child (under 18, boy or girl) or a person of unsound mind from the guardian without consent. Up to 7 years.",
+   "Section 138 (old 362): abduction — making any person go from a place by force or deceit. It is punished only with a purpose, like murder or ransom.",
+   "Varadarajan (1965): if a minor leaves home on her own and the accused plays no active part, there is no 'taking', so no kidnapping.",
+   "Section 140(2): kidnapping for ransom — death or life. Section 139: kidnapping or maiming a child for begging."],
+  qs:[
+  {t:"match",q:"Match kidnapping vs abduction",pairs:[["Kidnapping","Child or person of unsound mind"],["Abduction","Any person, by force or deceit"]],why:"Kidnapping protects guardianship; abduction punishes the means used."},
+  {t:"fill",q:"Under the BNS, kidnapping from lawful guardianship protects a child under ___ years.",o:["18","16","14"],a:0,why:"The IPC said 16 for boys and 18 for girls; the BNS uses 18 for all children."},
+  {t:"tf",q:"In S. Varadarajan v State of Madras, the accused was held guilty of kidnapping.",a:false,why:"The girl left home on her own; he did not 'take' or 'entice' her, so he was acquitted."},
+  {t:"mcq",q:"Consent of the child in kidnapping is…",o:["Irrelevant; only the guardian's consent matters","A full defence","Needed for the offence"],a:0,why:"The offence is against the guardian's right, so the minor's consent does not help."},
+  {t:"tf",q:"Kidnapping for ransom can be punished with death.",a:true,why:"Section 140(2), old IPC 364A."}
+ ]}
 ]}
 ]};
 (root.LAW_PATHS=root.LAW_PATHS||[]).push({id:"bns-path",name:"BNS Path",short:"BNS",hash:"bnspath",key:"law-learning-bns-path-v1",
- lead:"Criminal Law–I, Unit I in short lessons. Finish one to open the next. KSLU Semester I.",data:DATA});
+ lead:"Criminal Law–I in short lessons: Units I–III (crime, exceptions, abetment, attempt, women and children, body offences). Finish one to open the next. KSLU Semester I.",data:DATA});
 root.BNS_PATH=DATA;
 })(window);

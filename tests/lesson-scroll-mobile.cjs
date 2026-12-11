@@ -25,15 +25,15 @@ async function run(){
    assert.equal(await page.locator("#w-chooser > *").first().getAttribute("data-scrolls"),"1");
    await page.locator('#w-chooser [data-scrolls]').tap();
    assert.match(await page.locator(".ls-hub .cw-title").innerText(),/Scrolls/);
-   assert.equal(await page.locator(".ls-hub-item").count(),66,"66 scrolls listed");
+   assert.equal(await page.locator(".ls-hub-item").count(),78,"78 scrolls listed");
    assert.equal(await page.locator(".ls-hub-group").count(),5,"five subjects");
-   assert.match(await page.locator(".ls-hub-count").innerText(),/0 of 66/);
+   assert.match(await page.locator(".ls-hub-count").innerText(),/0 of 78/);
    /* Case stories tab: 28 Torts cases. */
    await page.locator('.ls-tab[data-tab="cases"]').tap();
-   assert.equal(await page.locator(".ls-hub-item").count(),94,"94 case stories listed");
-   assert.match(await page.locator(".ls-hub-count").innerText(),/0 of 94 case stories/);
+   assert.equal(await page.locator(".ls-hub-item").count(),100,"100 case stories listed");
+   assert.match(await page.locator(".ls-hub-count").innerText(),/0 of 100 case stories/);
    await page.locator('.ls-tab[data-tab="lessons"]').tap();
-   assert.equal(await page.locator(".ls-hub-item").count(),66);
+   assert.equal(await page.locator(".ls-hub-item").count(),78);
    /* Every scroll: each screen fits the width, and its content fits inside the screen height. */
    const bad=await page.evaluate(async()=>{
     const out=[];
@@ -65,7 +65,7 @@ async function run(){
    await page.waitForFunction(()=>/BNS and jurisdiction/.test(document.querySelector(".ls")?.getAttribute("aria-label")||""));
    await page.getByRole("button",{name:"Close scroll"}).tap();
    assert.equal(await page.locator(".ls").count(),0);
-   assert.match(await page.locator(".ls-hub-count").innerText(),/1 of 66/,"finished scroll is counted");
+   assert.match(await page.locator(".ls-hub-count").innerText(),/1 of 78/,"finished scroll is counted");
    assert.equal(await page.locator(".ls-hub-item.is-seen").count(),1);
    assert.match(await page.locator(".ls-hub-next").innerText(),/Continue: What is a tort/);
    /* A case card inside a Torts lesson opens the story and comes back to the same screen. */
@@ -147,7 +147,7 @@ async function run(){
    assert.deepEqual(errors,[],"no page errors");
    await ctx.close();
   }
-  console.log("Lesson Scroll mobile checks passed at 320 and 390px: hub with 66 lessons, 94 case stories and the Word Bank (search, daily review, saved boxes), Case Book story button, every screen fits, word, compare, think and sorting screens, case story round trip, chaining, progress, path button and deep link.");
+  console.log("Lesson Scroll mobile checks passed at 320 and 390px: hub with 78 lessons, 100 case stories and the Word Bank (search, daily review, saved boxes), Case Book story button, every screen fits, word, compare, think and sorting screens, case story round trip, chaining, progress, path button and deep link.");
  }finally{await browser.close();server.close();}
 }
 run().catch(e=>{console.error(e);server.close();process.exit(1);});
