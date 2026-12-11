@@ -1,7 +1,8 @@
-/* Constitution Path v97 — short Duolingo-style lessons for Constitutional Law–I (KSLU Semester I).
+/* Constitution Path v98 — short Duolingo-style lessons for Constitutional Law–I (KSLU Semester I).
    v96 adds Unit I (Constitution basics, Preamble, citizenship) and the start of Unit II (Articles 12 and 13,
    judicial review and amendment) before the Article 14 lessons of v82.
    v97 adds Unit III (Articles 15–19) and Unit IV (Articles 20–28) after the Article 14 lessons.
+   v98 adds Unit V (Articles 29–30, writs, property, Directive Principles, Fundamental Duties).
    Written in our own simple words from class notes; check the bare text of the Constitution before an exam.
    Question types: mcq, tf, fill (tap the missing word), match (tap pairs). For mcq/fill `a` is the index of the right option. */
 (function(root){
@@ -9,6 +10,9 @@
 var DATA={
 reviewedOn:"2026-12-08",
 cases:[
+ {match:["T.M.A. Pai"],name:"T.M.A. Pai Foundation v State of Karnataka",cite:"(2002) 8 SCC 481",facts:"Private and minority colleges, including the T.M.A. Pai Foundation of Manipal, challenged Government control over their admissions and fees. Eleven judges heard the case on the scope of Articles 19(1)(g) and 30."},
+ {match:["ADM Jabalpur","Jabalpur"],name:"ADM Jabalpur v Shivkant Shukla",cite:"(1976) 2 SCC 521",facts:"During the 1975 Emergency, a Presidential order under Article 359 suspended the right to move courts to enforce Article 21. Persons detained without trial filed habeas corpus petitions in High Courts."},
+ {match:["Vidya Devi"],name:"Vidya Devi v State of Himachal Pradesh",cite:"(2020) 2 SCC 569",facts:"In 1967–68 the State took an elderly, unlettered widow's land to build a road, without any acquisition proceedings or compensation. She went to court decades later; the High Court refused relief for delay."},
  {match:["Champakam"],name:"State of Madras v Champakam Dorairajan",cite:"AIR 1951 SC 226",facts:"A Madras Government order (the Communal G.O.) gave seats in medical and engineering colleges by caste and religion. Champakam, a Brahmin student, said this denied her admission only because of caste."},
  {match:["Shreya Singhal"],name:"Shreya Singhal v Union of India",cite:"(2015) 5 SCC 1",facts:"Section 66A of the IT Act punished sending 'grossly offensive' or 'annoying' messages online. Two young women in Palghar were arrested over a Facebook post. A law student, Shreya Singhal, challenged the section."},
  {match:["Selvi"],name:"Selvi v State of Karnataka",cite:"(2010) 7 SCC 263",facts:"Investigators across India, including in Karnataka, made accused persons undergo narco-analysis, lie-detector (polygraph) and brain-mapping tests without their consent. The accused challenged these tests."},
@@ -274,9 +278,71 @@ units:[
   {t:"fill",q:"Article 27 says no one can be forced to pay a ___ to promote a particular religion.",o:["tax","fee","fine"],a:0,why:"A fee for services (e.g. at a temple) is different from a tax."},
   {t:"tf",q:"Freedom of religion under Article 25 is absolute.",a:false,why:"It is subject to public order, morality, health and the other provisions of Part III."}
  ]}
+]},
+{id:"cu5",title:"Minorities, remedies and goals",sub:"Unit V · Articles 29–32, property, DPSP, duties",lessons:[
+ {id:"cu5l1",title:"Articles 29 and 30: minority rights",
+  notes:["Article 29(1): any section of citizens with its own language, script or culture has the right to conserve it. 29(2): no citizen can be denied admission to a State-run or State-aided institution only on religion, race, caste or language.",
+   "Article 30(1): all minorities, religious or linguistic, may establish and administer educational institutions of their choice. 30(2): the State shall not discriminate against them in giving aid.",
+   "T.M.A. Pai Foundation (2002, 11 judges): minority status is decided State by State. The State may regulate standards, but not take over admission, fees and staff of unaided institutions.",
+   "St. Stephen's College (1992): an aided minority college may reserve up to about 50% seats for its own community. P.A. Inamdar (2005): no State quotas in unaided institutions."],
+  qs:[
+  {t:"match",q:"Match the clause to its right",pairs:[["29(1)","Conserve one's language, script or culture"],["29(2)","No denial of admission on religion, race, caste, language"],["30(1)","Minorities may set up and run schools and colleges"]],why:"29 protects all sections of citizens; 30 is only for minorities."},
+  {t:"fill",q:"Under T.M.A. Pai, minority status is decided taking the ___ as the unit.",o:["State","whole country","district"],a:0,why:"A group may be a minority in one State and a majority in another."},
+  {t:"tf",q:"In T.M.A. Pai Foundation v State of Karnataka, the State was allowed to regulate standards of minority institutions.",a:true,why:"Rules for quality, health and discipline are allowed; taking over management is not."},
+  {t:"mcq",q:"Article 30 protects which minorities?",o:["Religious and linguistic","Only religious","Only economic"],a:0,why:"The Article names both religious and linguistic minorities."},
+  {t:"tf",q:"Article 29(1) is only for minorities.",a:false,why:"It protects 'any section of citizens' with a distinct language, script or culture."}
+ ]},
+ {id:"cu5l2",title:"Writs: Articles 32 and 226",
+  notes:["Article 32: the right to move the Supreme Court to enforce fundamental rights is itself a fundamental right. Dr Ambedkar called it the 'heart and soul' of the Constitution. Article 226: High Courts can issue writs for fundamental rights and other legal rights.",
+   "Five writs: habeas corpus (produce the detained person), mandamus (order an authority to do its public duty), prohibition (stop a lower court acting beyond its powers), certiorari (quash a lower court's order), quo warranto (by what right do you hold this public office?).",
+   "Public interest litigation (PIL): the courts relaxed locus standi so anyone acting in good faith can approach for people who cannot (S.P. Gupta, 1981; Hussainara Khatoon, 1979).",
+   "ADM Jabalpur (1976) allowed habeas corpus to be blocked in the Emergency. The 44th Amendment (1978) made Articles 20 and 21 non-suspendable, and Puttaswamy (2017) overruled ADM Jabalpur."],
+  qs:[
+  {t:"match",q:"Match the writ to its meaning",pairs:[["Habeas corpus","Produce the detained person"],["Mandamus","Do your public duty"],["Quo warranto","By what right do you hold the office?"],["Certiorari","Quash the lower court's order"]],why:"Learn the Latin meaning and the use together."},
+  {t:"mcq",q:"Which court can issue writs for legal rights other than fundamental rights?",o:["High Court under Article 226","Supreme Court under Article 32","Any civil court"],a:0,why:"Article 226 covers fundamental rights 'and for any other purpose'."},
+  {t:"tf",q:"ADM Jabalpur v Shivkant Shukla was overruled in Puttaswamy (2017).",a:true,why:"The nine judges said the majority in ADM Jabalpur was seriously wrong; Justice Khanna's dissent was right."},
+  {t:"fill",q:"Prohibition is issued to stop a lower court ___ it decides.",o:["before","after","when"],a:0,why:"Prohibition stops proceedings while they are pending; certiorari quashes a decision already made."},
+  {t:"tf",q:"In a PIL, only the person whose right was broken can file the petition.",a:false,why:"PIL relaxed locus standi: a public-spirited person can file for those who cannot."}
+ ]},
+ {id:"cu5l3",title:"Right to property",
+  notes:["Originally, property was a fundamental right under Article 19(1)(f) and Article 31 (compensation on acquisition). Land reform laws clashed with it again and again.",
+   "Parliament replied with Articles 31A, 31B and the Ninth Schedule (First Amendment, 1951) and the 25th Amendment (1971), after R.C. Cooper (bank nationalisation, 1970).",
+   "The 44th Amendment (1978) removed 19(1)(f) and 31. Article 300A now says: no person shall be deprived of property save by authority of law. It is a constitutional right, not a fundamental right.",
+   "K.T. Plantation (2011): such a law must be just and reasonable. Vidya Devi (2020): the right to property is also a human right; the State cannot take land without law and compensation."],
+  qs:[
+  {t:"fill",q:"Today the right to property is in Article ___.",o:["300A","19(1)(f)","31"],a:0,why:"The 44th Amendment (1978) moved it out of Part III into Article 300A."},
+  {t:"tf",q:"Since 1978, the right to property is a fundamental right.",a:false,why:"It is a constitutional (and legal) right. A writ under Article 32 is not available for it, but Article 226 is."},
+  {t:"tf",q:"In Vidya Devi v State of Himachal Pradesh, the State had to pay compensation for land taken without law.",a:true,why:"The Court held the right to property is a human right and a constitutional right under Article 300A."},
+  {t:"match",q:"Match the step to its year",pairs:[["First Amendment (Ninth Schedule)","1951"],["25th Amendment","1971"],["44th Amendment (Article 300A)","1978"]],why:"The property story runs from 1951 to 1978."},
+  {t:"mcq",q:"What protects land reform laws placed in the Ninth Schedule?",o:["Article 31B","Article 300A","Article 32"],a:0,why:"31B protects them, but I.R. Coelho (2007) allows review of laws added after 24 April 1973 on the basic structure test."}
+ ]},
+ {id:"cu5l4",title:"Directive Principles of State Policy",
+  notes:["Part IV (Articles 36–51) lists goals for the State, taken from the Irish Constitution. Article 37: they cannot be enforced in court, but are fundamental in governing the country.",
+   "Socialist: 38 (welfare State), 39 (equal pay, wealth not concentrated), 39A (free legal aid), 41–43 (work, living wage). Gandhian: 40 (village panchayats), 43 (cottage industries), 47 (prohibition), 48 (cow protection).",
+   "Liberal: 44 (Uniform Civil Code), 45 (early childhood care), 48A (environment), 50 (separate judiciary from executive), 51 (international peace).",
+   "Champakam (1951): rights prevail. Kesavananda and Minerva Mills (1980): rights and Directive Principles must be in harmony; neither is above the other."],
+  qs:[
+  {t:"fill",q:"Article ___ says Directive Principles are not enforceable by courts.",o:["37","36","51"],a:0,why:"But it also calls them fundamental in governance and a duty of the State."},
+  {t:"match",q:"Match the Article to its goal",pairs:[["Article 40","Village panchayats"],["Article 44","Uniform Civil Code"],["Article 39A","Free legal aid"],["Article 48A","Protect the environment"]],why:"Learn one example from each group."},
+  {t:"tf",q:"In Minerva Mills v Union of India, Directive Principles were placed above all fundamental rights.",a:false,why:"The Court struck that down: harmony and balance between Parts III and IV is part of the basic structure."},
+  {t:"mcq",q:"Directive Principles were borrowed from…",o:["Ireland","USA","USSR"],a:0,why:"Ireland's Constitution has similar 'directive principles of social policy'."},
+  {t:"tf",q:"In State of Madras v Champakam Dorairajan, the Court held that fundamental rights prevail over Directive Principles.",a:true,why:"This was the first, strict view. Later cases moved to harmony between the two."}
+ ]},
+ {id:"cu5l5",title:"Fundamental Duties",
+  notes:["Part IVA, Article 51A, was added by the 42nd Amendment (1976) on the Swaran Singh Committee's advice. The idea came from the USSR Constitution.",
+   "There were 10 duties; the 86th Amendment (2002) added the 11th — parents and guardians must give children aged 6–14 the chance of education.",
+   "Examples: respect the Constitution, the National Flag and Anthem; uphold unity and integrity; promote harmony and renounce practices against the dignity of women; protect the environment; develop scientific temper; safeguard public property; strive for excellence.",
+   "They apply to citizens and cannot be enforced directly in court, but courts use them to interpret laws and to uphold reasonable restrictions."],
+  qs:[
+  {t:"fill",q:"Fundamental Duties are in Article ___.",o:["51A","51","50A"],a:0,why:"Part IVA has only one Article, 51A."},
+  {t:"mcq",q:"Which amendment added Fundamental Duties?",o:["42nd (1976)","44th (1978)","86th (2002)"],a:0,why:"The 86th added only the 11th duty."},
+  {t:"tf",q:"Fundamental Duties were borrowed from the USSR Constitution.",a:true,why:"The Soviet Constitution listed duties of citizens alongside rights."},
+  {t:"match",q:"Match the duty to its clause",pairs:[["Protect the environment","51A(g)"],["Scientific temper","51A(h)"],["Education for children 6–14","51A(k)"]],why:"51A(k) is the newest, added in 2002."},
+  {t:"tf",q:"A citizen can be sent to jail directly under Article 51A for not having scientific temper.",a:false,why:"Duties are not enforceable by themselves. Some are backed by separate laws, like the law against insulting the National Flag."}
+ ]}
 ]}
 ]};
 (root.LAW_PATHS=root.LAW_PATHS||[]).push({id:"constitution-path",name:"Constitution Path",short:"Constitution",hash:"conpath",key:"law-learning-constitution-path-v1",
- lead:"Constitutional Law–I in short lessons: basics, Preamble, citizenship, Articles 12–28. Finish one to open the next. KSLU Semester I.",data:DATA});
+ lead:"Constitutional Law–I in short lessons: basics, Preamble, citizenship, Articles 12–32, property, Directive Principles and duties. Finish one to open the next. KSLU Semester I.",data:DATA});
 root.CONSTITUTION_PATH=DATA;
 })(window);

@@ -43,7 +43,7 @@ async function run(){
    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
    const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(base+"#home",{waitUntil:"load"});
-   for(const [id,name,units,key] of [["bns-path","BNS Path",2,"law-learning-bns-path-v1"],["constitution-path","Constitution Path",6,"law-learning-constitution-path-v1"],["contract-path","Contract Path",3,"law-learning-contract-path-v1"],["family-path","Family Law Path",3,"law-learning-family-path-v1"]]){
+   for(const [id,name,units,key] of [["bns-path","BNS Path",2,"law-learning-bns-path-v1"],["constitution-path","Constitution Path",7,"law-learning-constitution-path-v1"],["contract-path","Contract Path",3,"law-learning-contract-path-v1"],["family-path","Family Law Path",3,"law-learning-family-path-v1"]]){
     await page.locator('#home-view [data-open="words"]').tap();
     await page.locator('#w-chooser [data-path="'+id+'"]').tap();
     const box=page.locator('.tp[aria-label="'+name+' game"]');

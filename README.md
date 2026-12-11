@@ -1,3 +1,8 @@
+## Version 98 — Constitution Unit V: minorities, writs, property, Directive Principles, duties
+
+- **Constitution Path** is now complete for the KSLU syllabus: 24 lessons in 7 units. New Unit V: Articles 29–30 (minority rights), writs (Articles 32 and 226, PIL), right to property (Article 300A), Directive Principles and Fundamental Duties.
+- **3 new case stories:** T.M.A. Pai Foundation (Manipal), ADM Jabalpur (habeas corpus in the Emergency) and Vidya Devi (property). The Scrolls hub now has 66 lessons and 94 stories.
+
 ## Version 97 — Constitution Units III–IV: Articles 15–28
 
 - **Constitution Path** grows to 19 lessons. New Unit III: Article 15, Articles 16–17 (and 18), Article 19(1)(a) speech, and the other Article 19 freedoms. New Unit IV: Article 20, Articles 21 and 21A, Articles 22–24, and Articles 25–28 (religion).
