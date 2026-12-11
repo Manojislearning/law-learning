@@ -6,7 +6,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 
 const read=f=>fs.readFileSync(new URL("../"+f,import.meta.url),"utf8");
-const DATA_FILES=["lesson-scroll-torts.js","lesson-scroll-torts-2.js","lesson-scroll-bns.js","lesson-scroll-bns-2.js","lesson-scroll-constitution.js","lesson-scroll-constitution-2.js","lesson-scroll-constitution-3.js","lesson-scroll-constitution-4.js","lesson-scroll-contract.js","lesson-scroll-family.js","case-scroll-torts.js","case-scroll-torts-2.js","case-scroll-bns.js","case-scroll-bns-2.js","case-scroll-constitution.js","case-scroll-constitution-2.js","case-scroll-constitution-3.js","case-scroll-constitution-4.js","case-scroll-contract.js","case-scroll-family.js"];
+const DATA_FILES=["lesson-scroll-torts.js","lesson-scroll-torts-2.js","lesson-scroll-bns.js","lesson-scroll-bns-2.js","lesson-scroll-bns-3.js","lesson-scroll-constitution.js","lesson-scroll-constitution-2.js","lesson-scroll-constitution-3.js","lesson-scroll-constitution-4.js","lesson-scroll-contract.js","lesson-scroll-family.js","case-scroll-torts.js","case-scroll-torts-2.js","case-scroll-bns.js","case-scroll-bns-2.js","case-scroll-bns-3.js","case-scroll-constitution.js","case-scroll-constitution-2.js","case-scroll-constitution-3.js","case-scroll-constitution-4.js","case-scroll-contract.js","case-scroll-family.js"];
 const ctx={window:{}};
 for(const f of ["torts-path-data.js","bns-path-data.js","constitution-path-data.js","contract-path-data.js","family-path-data.js","cases-data.js","cases-data-2.js",...DATA_FILES])vm.runInNewContext(read(f),ctx);
 const W=ctx.window,S=W.LESSON_SCROLLS;
@@ -25,14 +25,14 @@ const words=t=>String(t).trim().split(/\s+/).length;
 const isCase=id=>id.startsWith("case-");
 
 test("every lesson in all five paths has a scroll, and no lesson scroll is orphaned",()=>{
- assert.equal(lessons.length,78);
+ assert.equal(lessons.length,88);
  for(const l of lessons){assert.ok(S[l.id],"scroll for "+l.id);assert.equal(S[l.id].title,l.title,l.id+" title matches lesson");}
  const ids=new Set(lessons.map(l=>l.id));
  for(const id of Object.keys(S))if(!isCase(id))assert.ok(ids.has(id),"orphan scroll "+id);
 });
 
 test("every lesson in all five paths is a word-by-word beginner version",()=>{
- assert.equal(longIds.size,78);
+ assert.equal(longIds.size,88);
  for(const id of longIds){
   const L=S[id];
   assert.ok(L.cards.length>=14,id+" is long ("+L.cards.length+")");
@@ -123,7 +123,7 @@ test("all screens are valid and short enough for a phone",()=>{
 test("scroll files load in order and are cached for offline use",()=>{
  const html=read("index.html"),sw=read("sw.js");
  const files=[...DATA_FILES,"lesson-scroll.js","lesson-scroll.css"];
- for(const f of files){assert.ok(new RegExp("\\./"+f.replace(".","\\.")+"\\?v=(8[5-9]|9[0-9])").test(html),f+" in index");assert.ok(new RegExp("\\./"+f.replace(".","\\.")+"\\?v=(8[5-9]|9[0-9])").test(sw),f+" in sw");}
+ for(const f of files){assert.ok(new RegExp("\\./"+f.replace(".","\\.")+"\\?v=(8[5-9]|9[0-9]|100)").test(html),f+" in index");assert.ok(new RegExp("\\./"+f.replace(".","\\.")+"\\?v=(8[5-9]|9[0-9]|100)").test(sw),f+" in sw");}
  for(const f of DATA_FILES)assert.ok(html.indexOf(f)<html.indexOf("lesson-scroll.js"),f+" before viewer");
  const view=read("lesson-scroll.js");
  assert.ok(!/innerHTML|insertAdjacentHTML/.test(view),"text only");

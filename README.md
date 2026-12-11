@@ -1,3 +1,8 @@
+## Version 100 — BNS Units IV–V: the BNS Path is complete
+
+- **BNS Path** now covers all five KSLU units: 29 lessons in 7 units. New Unit IV: offences against the State (s.147, old sedition and new s.152), unlawful assembly, rioting and affray, false evidence and public justice, forgery. New Unit V: theft and snatching, extortion–robbery–dacoity, misappropriation and criminal breach of trust, cheating, mischief and criminal trespass, intimidation and defamation.
+- **5 new case stories:** Kedar Nath Singh, Mohd. Ibrahim, Pyare Lal Bhargava, Pratibha Rani and Subramanian Swamy. The Scrolls hub now has 88 lessons and 105 stories.
+
 ## Version 99 — BNS Units II–III: abetment to kidnapping
 
 - **BNS Path** grows from 7 to 19 lessons in 5 units. New Unit II: abetment, criminal conspiracy, attempt (ss.45–62); rape and consent, modesty and stalking, dowry death and cruelty, offences against children and the unborn (ss.63–99). New Unit III: culpable homicide and murder, exceptions and punishment, negligence and attempt to murder, hurt and grievous hurt, kidnapping and abduction (ss.100–146). Old IPC numbers shown alongside.

@@ -1,6 +1,8 @@
 /* BNS Path v82 — short Duolingo-style lessons for Criminal Law–I (BNS, 2023), KSLU Semester I, Unit I.
    v99 adds Unit II (abetment, conspiracy, attempt; offences against women and children, ss.45–99) and
    Unit III (offences affecting the human body, ss.100–146).
+   v100 adds Unit IV (State, public tranquillity, public justice, forgery) and Unit V (property offences,
+   intimidation and defamation).
    Written in our own simple words from class notes on Unit I; check the Bare Act before an exam.
    Question types: mcq, tf, fill (tap the missing word), match (tap pairs). For mcq/fill `a` is the index of the right option. */
 (function(root){
@@ -8,6 +10,11 @@
 var DATA={
 reviewedOn:"2026-12-08",
 cases:[
+ {match:["Kedar Nath"],name:"Kedar Nath Singh v State of Bihar",cite:"AIR 1962 SC 955",facts:"In 1953 a party worker in Bihar made a speech attacking the ruling party and officials and calling for revolution. He was charged with sedition (old IPC 124A) and challenged the section itself."},
+ {match:["Mohd. Ibrahim","Mohammed Ibrahim"],name:"Mohd. Ibrahim v State of Bihar",cite:"(2009) 8 SCC 751",facts:"A man executed sale deeds in his own name, selling land that actually belonged to someone else. The real owner complained of forgery and cheating."},
+ {match:["Pyare Lal"],name:"Pyare Lal Bhargava v State of Rajasthan",cite:"AIR 1963 SC 1094",facts:"A Government officer took a file home from the office, let another person replace some papers in it, and returned it to the office the next day."},
+ {match:["Pratibha Rani"],name:"Pratibha Rani v Suraj Kumar",cite:"(1985) 2 SCC 370",facts:"A wife said her jewellery and other stridhan, given at her marriage, were kept by her husband and in-laws. When she was turned out, they refused to return them."},
+ {match:["Subramanian Swamy"],name:"Subramanian Swamy v Union of India",cite:"(2016) 7 SCC 221",facts:"Several politicians facing criminal defamation cases challenged the defamation sections (old IPC 499 and 500) as an unreasonable restriction on free speech."},
  {match:["Sanju"],name:"Sanju v State of Madhya Pradesh",cite:"(2002) 5 SCC 371",facts:"During a quarrel, the accused told a relative to 'go and die'. Two days later the man took his own life and left a note naming the accused. He was charged with abetment of suicide."},
  {match:["Abhayanand"],name:"Abhayanand Mishra v State of Bihar",cite:"AIR 1961 SC 1698",facts:"A man applied to Patna University to sit the M.A. exam as a private candidate, falsely claiming he was a graduate and a teacher, with false certificates. The university issued an admit card, then found out and withdrew it."},
  {match:["Arnesh Kumar"],name:"Arnesh Kumar v State of Bihar",cite:"(2014) 8 SCC 273",facts:"A wife alleged that her husband's family demanded dowry and drove her out. Fearing automatic arrest under the cruelty section (old 498A IPC), the husband sought anticipatory bail, which was refused, and he appealed."},
@@ -275,9 +282,133 @@ units:[
   {t:"mcq",q:"Consent of the child in kidnapping is…",o:["Irrelevant; only the guardian's consent matters","A full defence","Needed for the offence"],a:0,why:"The offence is against the guardian's right, so the minor's consent does not help."},
   {t:"tf",q:"Kidnapping for ransom can be punished with death.",a:true,why:"Section 140(2), old IPC 364A."}
  ]}
+]},
+{id:"b6",title:"The State, public peace and justice",sub:"Unit IV · Sections 147–269 and 335–343",lessons:[
+ {id:"b6l1",title:"Offences against the State",
+  notes:["Section 147 (old 121): waging, attempting or abetting war against the Government of India — death or life imprisonment. Section 148: conspiracy for it. Section 149: collecting arms to wage war.",
+   "Sedition (old 124A) is gone. Kedar Nath Singh (1962) had limited it to words that tend to cause violence or public disorder; in 2022 the Supreme Court put it on hold.",
+   "Section 152 (new): exciting secession, armed rebellion or subversive activities, or endangering the sovereignty, unity and integrity of India — life, or up to 7 years.",
+   "Criticising Government measures to change them by lawful means is not an offence under Section 152."],
+  qs:[
+  {t:"fill",q:"Waging war against the Government of India is in Section ___ of the BNS.",o:["147","152","196"],a:0,why:"147 (old IPC 121): death or imprisonment for life, and fine."},
+  {t:"tf",q:"The word 'sedition' appears in the BNS.",a:false,why:"Old 124A was dropped. Section 152 deals with acts endangering sovereignty, unity and integrity."},
+  {t:"tf",q:"In Kedar Nath Singh v State of Bihar, sedition was limited to words tending to cause violence or public disorder.",a:true,why:"The Court upheld 124A but read it down to protect strong criticism of the Government."},
+  {t:"mcq",q:"Which is NOT an offence under Section 152?",o:["Criticising a Government policy to change it lawfully","Encouraging armed rebellion","Exciting secession"],a:0,why:"The Explanation to Section 152 protects lawful criticism."},
+  {t:"match",q:"Match the section",pairs:[["Section 147","Waging war against the Government"],["Section 149","Collecting arms to wage war"],["Section 152","Endangering sovereignty, unity and integrity"]],why:"Chapter VII: offences against the State."}
+ ]},
+ {id:"b6l2",title:"Unlawful assembly, rioting, affray",
+  notes:["Section 189 (old 141): an assembly of five or more persons is unlawful if their common object is, e.g., to overawe the Government by criminal force, resist the law, or commit mischief, trespass or another offence.",
+   "Section 190 (old 149): every member is guilty of an offence committed by any member in prosecution of the common object.",
+   "Section 191 (old 146–148): rioting — force or violence used by an unlawful assembly; up to 2 years, or 5 if armed with a deadly weapon. Section 194: affray — two or more fighting in a public place and disturbing public peace.",
+   "Section 3(5) (old 34): common intention — acts done by several persons sharing a plan. Section 196 (old 153A): promoting enmity between groups."],
+  qs:[
+  {t:"fill",q:"An unlawful assembly needs at least ___ persons.",o:["five","two","ten"],a:0,why:"Section 189. Affray needs only two."},
+  {t:"tf",q:"Under Section 190, every member of an unlawful assembly can be guilty of an offence another member commits for the common object.",a:true,why:"This is constructive liability (old 149)."},
+  {t:"match",q:"Match the term",pairs:[["Unlawful assembly","Five or more with a common unlawful object"],["Rioting","Force or violence used by an unlawful assembly"],["Affray","Two or more fighting in public"]],why:"Number and violence are the keys."},
+  {t:"mcq",q:"Common object (s.190) differs from common intention (s.3(5)) because…",o:["Common object needs no prior meeting of minds","Common intention needs five persons","They are the same"],a:0,why:"Common intention needs a pre-arranged plan; common object needs five or more sharing an object."},
+  {t:"tf",q:"Two people fighting in a private bedroom is affray.",a:false,why:"Affray needs a public place and disturbance of public peace."}
+ ]},
+ {id:"b6l3",title:"False evidence and public justice",
+  notes:["Section 227 (old 191): giving false evidence — a person bound by oath or law to tell the truth makes a statement he knows or believes to be false. This is commonly called perjury.",
+   "Section 228 (old 192): fabricating false evidence — creating a false circumstance, entry or document so that it appears as evidence in a proceeding.",
+   "Section 229 (old 193): false evidence in a judicial proceeding — up to 7 years and fine up to ₹10,000.",
+   "Section 238 (old 201): causing evidence to disappear to protect an offender. Section 248 (old 211): bringing a false criminal charge to injure someone."],
+  qs:[
+  {t:"match",q:"Match the section to the offence",pairs:[["Section 227","Giving false evidence"],["Section 228","Fabricating false evidence"],["Section 238","Causing evidence to disappear"]],why:"Chapter XIV: offences against public justice."},
+  {t:"mcq",q:"A witness on oath says he saw the accused at the scene, knowing it is untrue. This is…",o:["Giving false evidence","Fabricating false evidence","Defamation"],a:0,why:"A false statement on oath is giving false evidence (s.227)."},
+  {t:"tf",q:"Planting a knife at a scene so that police find it is fabricating false evidence.",a:true,why:"Creating a false circumstance meant to be used as evidence is s.228."},
+  {t:"fill",q:"False evidence in a judicial proceeding is punishable with up to ___ years.",o:["7","3","2"],a:0,why:"Section 229(1), with fine up to ₹10,000."},
+  {t:"tf",q:"Burning a dead body to hide a murder done by a friend is an offence.",a:true,why:"Section 238: causing disappearance of evidence to screen the offender."}
+ ]},
+ {id:"b6l4",title:"Forgery",
+  notes:["Section 335 (old 464): making a false document — making or altering a document so that people believe it was made or authorised by someone who did not make or authorise it.",
+   "Section 336 (old 463, 465): forgery is making a false document with intent to cause damage, support a false claim, or commit fraud — up to 2 years; for cheating, up to 7 years.",
+   "Section 338 (old 467): forging a valuable security or will — life or up to 10 years. Section 340 (old 470–471): using a forged document as genuine is punished as forgery.",
+   "Mohd. Ibrahim (2009): selling land you do not own, in your own name, is not making a false document, so it is not forgery."],
+  qs:[
+  {t:"tf",q:"In Mohd. Ibrahim v State of Bihar, selling another's land in one's own name was held to be forgery.",a:false,why:"The deed was what it claimed to be — executed by him. A false claim of title is not a false document."},
+  {t:"mcq",q:"Which is a 'false document'?",o:["A cheque signed with someone else's signature","A true letter with a spelling mistake","A diary with your own opinions"],a:0,why:"It falsely appears to be made by the account holder."},
+  {t:"fill",q:"Forgery of a will is in Section ___ of the BNS.",o:["338","336","318"],a:0,why:"Wills and valuable securities: life or up to 10 years."},
+  {t:"match",q:"Match the BNS section to the old IPC section",pairs:[["Section 335","464"],["Section 336","463"],["Section 340","470 and 471"]],why:"Exams often ask for both numbers."},
+  {t:"tf",q:"Using a forged document knowing it is forged is punished as if you had forged it.",a:true,why:"Section 340(2)."}
+ ]}
+]},
+{id:"b7",title:"Property offences and defamation",sub:"Unit V · Sections 303–334 and 351–356",lessons:[
+ {id:"b7l1",title:"Theft and snatching",
+  notes:["Section 303 (old 378): theft — intending to take dishonestly any movable property out of the possession of a person without consent, and moving it for that purpose.",
+   "Five parts: dishonest intention, movable property, out of another's possession, without consent, and moving it. Taking even for a short time is enough (Pyare Lal Bhargava, 1963).",
+   "Punishment up to 3 years. New: a first-time thief of property under ₹5,000 who returns it may get community service.",
+   "Section 304 (new): snatching — suddenly or forcibly grabbing property from a person; up to 3 years. Section 305: theft in a house, vehicle or place of worship — up to 7 years."],
+  qs:[
+  {t:"tf",q:"In Pyare Lal Bhargava v State of Rajasthan, taking a file home for one night and returning it was held to be theft.",a:true,why:"A dishonest taking, even temporary, causes wrongful loss and wrongful gain."},
+  {t:"mcq",q:"Which can be the subject of theft?",o:["A bicycle","A piece of land","A house"],a:0,why:"Only movable property; land and houses are immovable."},
+  {t:"fill",q:"Snatching is a new offence under Section ___.",o:["304","303","309"],a:0,why:"Section 304 covers sudden or forcible grabbing, like chain snatching."},
+  {t:"match",q:"Match the ingredient of theft to its example",pairs:[["Dishonest intention","Intends wrongful gain or loss"],["Without consent","Owner did not agree"],["Moving","Shifting the property to take it"]],why:"All five ingredients must be proved."},
+  {t:"tf",q:"A person can commit theft of his own property.",a:true,why:"If he dishonestly takes it from someone who lawfully holds it, e.g. a pawnbroker (illustration to the section)."}
+ ]},
+ {id:"b7l2",title:"Extortion, robbery, dacoity",
+  notes:["Section 308 (old 383): extortion — putting a person in fear of injury and dishonestly making them hand over property. Up to 7 years.",
+   "Section 309 (old 390): robbery — theft or extortion with violence or fear of instant death, hurt or wrongful restraint. Up to 10 years; on a highway at night, up to 14.",
+   "Section 310 (old 391, 395): dacoity — robbery by five or more persons together. Life, or up to 10 years. Preparing for dacoity is also punished.",
+   "Theft → robbery when violence is used; extortion → robbery when the fear is instant and the victim is present."],
+  qs:[
+  {t:"match",q:"Match the offence to its key feature",pairs:[["Extortion","Fear makes the victim hand over property"],["Robbery","Theft or extortion with violence or instant fear"],["Dacoity","Robbery by five or more"]],why:"Each is a step up from the last."},
+  {t:"fill",q:"Dacoity needs at least ___ persons.",o:["five","three","two"],a:0,why:"Section 310: five or more persons conjointly."},
+  {t:"mcq",q:"A threatens on the phone to publish B's photos unless B pays. B pays. This is…",o:["Extortion","Robbery","Theft"],a:0,why:"Fear of injury, not instant violence in B's presence — extortion."},
+  {t:"tf",q:"Preparing to commit dacoity is itself an offence.",a:true,why:"Section 310(4) — one of the rare cases where preparation is punished."},
+  {t:"tf",q:"Robbery on a highway between sunset and sunrise can get up to 14 years.",a:true,why:"Section 309(4)."}
+ ]},
+ {id:"b7l3",title:"Misappropriation and criminal breach of trust",
+  notes:["Section 314 (old 403): dishonest misappropriation — property comes into your hands innocently (e.g. found), but you dishonestly keep it as your own. 6 months to 2 years.",
+   "Section 316 (old 405–409): criminal breach of trust — property is entrusted to you, and you dishonestly use or dispose of it against the trust. Up to 5 years; by a public servant, banker or agent, up to life.",
+   "Pratibha Rani (1985): a wife's stridhan kept by the husband or in-laws is held in trust; refusing to return it is criminal breach of trust.",
+   "Section 317 (old 410–414): dishonestly receiving stolen property."],
+  qs:[
+  {t:"tf",q:"In Pratibha Rani v Suraj Kumar, refusing to return a wife's stridhan was held to be criminal breach of trust.",a:true,why:"Stridhan is her absolute property; the husband holds it as a trustee."},
+  {t:"mcq",q:"Ravi finds a wallet on the road and keeps it, though the ID shows the owner. This is…",o:["Dishonest misappropriation","Theft","Extortion"],a:0,why:"It came to him innocently; keeping it dishonestly is s.314. It was not taken from anyone's possession."},
+  {t:"fill",q:"The key word in criminal breach of trust is ___.",o:["entrustment","violence","fear"],a:0,why:"Property must first be entrusted to the accused."},
+  {t:"match",q:"Match the offence",pairs:[["Theft","Taken from another's possession"],["Criminal breach of trust","Entrusted, then dishonestly used"],["Misappropriation","Came innocently, then kept dishonestly"]],why:"Look at how the property first reached the accused."},
+  {t:"tf",q:"A bank manager who uses customers' deposits for himself faces a heavier punishment than an ordinary person.",a:true,why:"Section 316(5): public servant, banker, merchant or agent — up to life."}
+ ]},
+ {id:"b7l4",title:"Cheating",
+  notes:["Section 318 (old 415): cheating — deceiving a person and so dishonestly or fraudulently inducing them to deliver property, or to do or not do something that causes them harm.",
+   "The intention to deceive must exist at the start. A mere failure to keep a promise later is a breach of contract, not cheating (Hridaya Ranjan, 2000).",
+   "Section 318(2): up to 3 years. 318(4) (old 420): cheating and dishonestly inducing delivery of property — up to 7 years.",
+   "Section 319 (old 416, 419): cheating by personation — pretending to be someone else."],
+  qs:[
+  {t:"tf",q:"Every breach of a promise to pay is cheating.",a:false,why:"Only if there was a dishonest intention to deceive from the very beginning."},
+  {t:"fill",q:"Old IPC 420 is now Section 318(___).",o:["4","2","1"],a:0,why:"Cheating and dishonestly inducing delivery of property — up to 7 years."},
+  {t:"mcq",q:"A person sells a fake gold chain as real gold. This is…",o:["Cheating","Theft","Mischief"],a:0,why:"Deceiving the buyer into paying money is cheating."},
+  {t:"match",q:"Match the case to the idea",pairs:[["Pratibha Rani","Criminal breach of trust"],["Pyare Lal","Temporary taking is theft"],["Mohd. Ibrahim","Not a false document"]],why:"Three property-offence cases to remember."},
+  {t:"tf",q:"Pretending to be a bank officer on the phone to get an OTP is cheating by personation.",a:true,why:"Section 319: cheating by pretending to be another person."}
+ ]},
+ {id:"b7l5",title:"Mischief and criminal trespass",
+  notes:["Section 324 (old 425): mischief — intending or knowing that you will cause wrongful loss or damage, you destroy property or change it so its value or use is reduced. Up to 6 months; more for bigger loss.",
+   "Section 329 (old 441): criminal trespass — entering another's property to commit an offence, or to intimidate, insult or annoy the person in possession, or staying there unlawfully with that intent.",
+   "House-trespass: criminal trespass into a building used as a dwelling, place of worship or for keeping property. Trespass: up to 3 months; house-trespass up to 1 year.",
+   "Section 330–331: lurking house-trespass and house-breaking, more serious if by night."],
+  qs:[
+  {t:"tf",q:"Mischief needs the property to be destroyed completely.",a:false,why:"Any change that reduces its value or usefulness is enough."},
+  {t:"mcq",q:"Entering a neighbour's house to insult him is…",o:["House-trespass","Mischief","Affray"],a:0,why:"Entry into a dwelling with intent to insult is house-trespass."},
+  {t:"fill",q:"Criminal trespass is in Section ___ of the BNS.",o:["329","324","303"],a:0,why:"329 (old 441, 447, 448)."},
+  {t:"match",q:"Match the act to the offence",pairs:[["Cutting a neighbour's water pipe","Mischief"],["Entering a field to annoy the owner","Criminal trespass"],["Entering a home at night by breaking a window","House-breaking"]],why:"Damage vs unlawful entry."},
+  {t:"tf",q:"Mere entry on land without any intent to commit an offence, annoy or insult is not criminal trespass.",a:true,why:"Criminal trespass needs one of the intentions listed in s.329; otherwise it is only a civil trespass."}
+ ]},
+ {id:"b7l6",title:"Intimidation and defamation",
+  notes:["Section 351 (old 503, 506): criminal intimidation — threatening injury to a person, reputation or property to make them do or stop doing something. Up to 2 years; up to 7 for threats to kill or cause grievous hurt.",
+   "Section 356 (old 499, 500): defamation — making or publishing an imputation about a person, intending or knowing it will harm their reputation.",
+   "There are ten exceptions, e.g. truth for the public good, fair comment on public servants or public questions, and good-faith complaints to proper authorities.",
+   "Punishment: simple imprisonment up to 2 years, fine, or community service (new). Subramanian Swamy (2016) upheld criminal defamation."],
+  qs:[
+  {t:"tf",q:"In Subramanian Swamy v Union of India, criminal defamation was struck down.",a:false,why:"It was upheld: reputation is part of Article 21, and defamation is a reasonable restriction under 19(2)."},
+  {t:"mcq",q:"Which is a defence to defamation?",o:["Truth, published for the public good","The victim is rich","It was said in English"],a:0,why:"Exception 1 needs both truth and public good."},
+  {t:"fill",q:"Criminal intimidation is in Section ___ of the BNS.",o:["351","356","318"],a:0,why:"351 (old 503 and 506)."},
+  {t:"match",q:"Match the exception",pairs:[["Fair comment on a public servant's conduct","Exception 2"],["Complaint in good faith to the police","Exception 8"],["Truth for the public good","Exception 1"]],why:"Ten exceptions in s.356 — learn at least five."},
+  {t:"tf",q:"Community service is a new punishment for defamation under the BNS.",a:true,why:"Section 356(2) adds community service as an option."}
+ ]}
 ]}
 ]};
 (root.LAW_PATHS=root.LAW_PATHS||[]).push({id:"bns-path",name:"BNS Path",short:"BNS",hash:"bnspath",key:"law-learning-bns-path-v1",
- lead:"Criminal Law–I in short lessons: Units I–III (crime, exceptions, abetment, attempt, women and children, body offences). Finish one to open the next. KSLU Semester I.",data:DATA});
+ lead:"Criminal Law–I (BNS) in short lessons: all five units, from crime and exceptions to property offences and defamation. Finish one to open the next. KSLU Semester I.",data:DATA});
 root.BNS_PATH=DATA;
 })(window);
