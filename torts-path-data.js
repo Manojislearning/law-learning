@@ -1,4 +1,5 @@
 /* Torts Path v74 — short, simple lessons for the Law of Torts (KSLU Semester I, five units).
+   v101 adds the history of tort law (Unit I) and abuse of legal process, family and business wrongs (Unit IV).
    Each lesson: a few quick notes, then mixed questions.
    Question types: mcq (pick one), tf (true or false), fill (tap the missing word), match (tap pairs).
    For mcq/fill, `a` is the index of the right option. Options are shuffled when shown. */
@@ -9,6 +10,10 @@ reviewedOn:"2026-10-22",
 /* Case briefs: shown at the start of any question that names the case, with a link to read it.
    `match` lists the words that identify the case in a question. Facts only, so the question still makes you think. */
 cases:[
+ {match:["Lumley v Gye"],name:"Lumley v Gye",cite:"(1853) 2 E & B 216, England",facts:"Lumley, a London theatre manager, had a contract with the opera singer Johanna Wagner to sing only at his theatre for a season. Gye, a rival manager, persuaded her to break it and sing for him."},
+ {match:["Quinn v Leathem"],name:"Quinn v Leathem",cite:"[1901] AC 495, House of Lords",facts:"Leathem, a butcher, employed workers who were not union members. Union officials told his main customer to stop buying from him, or the customer's own workers would strike. The customer stopped."},
+ {match:["Grainger v Hill"],name:"Grainger v Hill",cite:"(1838) 4 Bing NC 212, England",facts:"A lender had a ship-owner arrested through a civil court process before the loan was due, to force him to hand over the ship's register, which he needed to sail."},
+ {match:["Rookes v Barnard"],name:"Rookes v Barnard",cite:"[1964] AC 1129, House of Lords",facts:"Rookes left a trade union. Union officials told his employer that the workers would strike, in breach of their contracts, unless Rookes was dismissed. He was dismissed with notice."},
  {match:["Ashby v White"],name:"Ashby v White",cite:"(1703), England",facts:"Ashby was a qualified voter. The returning officer, White, wrongly refused to let him vote in an election. The candidate Ashby supported won anyway."},
  {match:["Gloucester Grammar School"],name:"Gloucester Grammar School case",cite:"(1410), England",facts:"A schoolmaster opened a new school next to an old grammar school. Students moved to the new school, and the old school had to cut its fees from 40 pence to 12 pence."},
  {match:["Bhim Singh"],name:"Bhim Singh v State of J&K",cite:"AIR 1986 SC 494 (1985), Supreme Court of India",facts:"Bhim Singh, an MLA, was arrested by the police on his way to the Assembly session. He was not produced before a magistrate in time and missed the session."},
@@ -55,6 +60,18 @@ units:[
   {t:"mcq",q:"In a tort case, what does the winning plaintiff mainly get?",o:["Compensation (damages)","Jail for the defendant","Fine paid to Government"],a:0,why:"Tort gives compensation to the victim. Punishment and fines belong to criminal law."},
   {t:"tf",q:"One act can be both a tort and a crime.",a:true,why:"Yes. If Ravi slaps Suresh, Suresh can file a criminal case (hurt) and also sue in tort (battery)."},
   {t:"match",q:"Match the wrong to what it gives",pairs:[["Crime","Punishment"],["Tort","Compensation"],["Breach of contract","Damages for broken promise"]],why:"Each branch gives a different remedy."}
+ ]},
+ {id:"u1l5",title:"Where tort law came from",
+  notes:["Roman law called civil wrongs 'delicts'. English tort law grew from the King's writs: the writ of trespass for direct, forcible harm, and the 'action on the case' for indirect harm.",
+   "The Statute of Westminster II (1285) let clerks frame new writs for similar cases, which helped 'case' grow. Negligence and nuisance came from it.",
+   "The old 'forms of action' were abolished in the 19th century (Common Law Procedure Act 1852, Judicature Acts 1873–75).",
+   "India took English tort law as 'justice, equity and good conscience'. It is mostly uncodified, but Indian courts added absolute liability and constitutional tort."],
+  qs:[
+  {t:"match",q:"Match the writ to the harm",pairs:[["Trespass","Direct, forcible harm"],["Action on the case","Indirect harm"]],why:"Hitting someone was trespass; leaving a log on the road that someone trips over was case."},
+  {t:"fill",q:"Negligence grew mainly out of the action on the ___.",o:["case","contract","trust"],a:0,why:"Most modern torts, like negligence and nuisance, grew from 'case'."},
+  {t:"tf",q:"Indian tort law is mostly found in one code passed by Parliament.",a:false,why:"It is mostly judge-made, based on English law adapted as justice, equity and good conscience."},
+  {t:"mcq",q:"Which idea did Indian courts add to tort law?",o:["Absolute liability for hazardous industries","The writ of trespass","The forms of action"],a:0,why:"M.C. Mehta (1987) went beyond Rylands v Fletcher."},
+  {t:"tf",q:"The Statute of Westminster II (1285) helped new writs develop for similar cases.",a:true,why:"Its 'in a like case' clause is linked to the growth of the action on the case."}
  ]},
  {id:"u1l2",title:"Injuria and Damnum",
   notes:["Injuria = violation of a legal right. Damnum = loss or damage (money, comfort, health).",
@@ -250,6 +267,30 @@ units:[
   {t:"mcq",q:"Ramu borrows Somu's bike and sells it. This is…",o:["Conversion","Nuisance","False imprisonment"],a:0,why:"Selling goods as if they were your own is conversion."},
   {t:"fill",q:"Entering with legal authority and then abusing it makes one a trespasser ab ___.",o:["initio","extra","limine"],a:0,why:"Trespass ab initio = trespass from the beginning."},
   {t:"match",q:"Match",pairs:[["Conversion","Using goods as one's own"],["Detinue","Keeping goods after demand"],["Trespass to land","Entering without permission"]],why:"Each protects a different interest in property."}
+ ]},
+ {id:"u4l5",title:"Abuse of legal process and family wrongs",
+  notes:["Mayhem: an old form of battery — maiming a person, e.g. destroying a limb. Today it is treated as aggravated battery, with higher damages.",
+   "Malicious civil proceedings: usually no action, except where a malicious case (like a bankruptcy or winding-up petition) causes special damage to credit or property.",
+   "Abuse of process: using a court process for a purpose it was not meant for. Grainger v Hill (1838): arrest used to force a ship-owner to give up the ship's register.",
+   "Old wrongs to family rights: a husband's action for loss of consortium, a parent's or master's action for loss of a child's or servant's services. Mostly historical now."],
+  qs:[
+  {t:"mcq",q:"Grainger v Hill is about…",o:["Abuse of legal process","Defamation","Nuisance"],a:0,why:"A civil arrest was used for a collateral purpose — to get the ship's register."},
+  {t:"tf",q:"For abuse of process, the earlier case must end in the plaintiff's favour.",a:false,why:"Unlike malicious prosecution, the wrong is the misuse of the process itself."},
+  {t:"match",q:"Match the wrong to its meaning",pairs:[["Mayhem","Maiming — an aggravated battery"],["Abuse of process","Using a court process for a wrong purpose"],["Loss of consortium","Old action for loss of a spouse's company"]],why:"These are the smaller Unit IV wrongs."},
+  {t:"fill",q:"A malicious civil case is actionable only if it causes ___ damage.",o:["special","no","small"],a:0,why:"E.g. a malicious winding-up petition that harms a company's credit."},
+  {t:"tf",q:"The old actions for loss of a wife's or servant's services were criticised for treating people like property.",a:true,why:"England abolished most of them (1970, 1982); they are mostly of historical interest."}
+ ]},
+ {id:"u4l6",title:"Inducing breach, intimidation, conspiracy",
+  notes:["Inducing breach of contract: knowingly persuading someone to break a contract with another is a tort (Lumley v Gye, 1853).",
+   "Intimidation: threatening an unlawful act against a third person to make him act to the plaintiff's harm (Rookes v Barnard, 1964).",
+   "Conspiracy: two or more combine with the main purpose of injuring the plaintiff, and cause damage (Quinn v Leathem, 1901).",
+   "No conspiracy if the main purpose is to protect a legitimate interest, like trade or wages (Mogul Steamship, 1892; Crofter, 1942)."],
+  qs:[
+  {t:"tf",q:"In Lumley v Gye, persuading a singer to break her contract was held to be a tort.",a:true,why:"Knowingly inducing a breach of contract is actionable against the inducer."},
+  {t:"mcq",q:"In Quinn v Leathem, the union officials were liable for…",o:["Conspiracy to injure","Negligence","Defamation"],a:0,why:"Their main purpose was to harm Leathem, not to protect a legitimate interest."},
+  {t:"fill",q:"Rookes v Barnard is the leading case on the tort of ___.",o:["intimidation","nuisance","trespass"],a:0,why:"A threat of an unlawful strike made the employer dismiss Rookes."},
+  {t:"match",q:"Match the case to the tort",pairs:[["Lumley v Gye","Inducing breach of contract"],["Rookes v Barnard","Intimidation"],["Quinn v Leathem","Conspiracy"]],why:"The three 'economic torts'."},
+  {t:"tf",q:"A group of traders who combine only to win business by lower prices commit conspiracy.",a:false,why:"Protecting a legitimate trade interest is not conspiracy (Mogul Steamship)."}
  ]}
 ]},
 /* ───────────── UNIT 5 ───────────── */

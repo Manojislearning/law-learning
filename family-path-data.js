@@ -1,4 +1,4 @@
-/* Family Law Path v83 — short Duolingo-style lessons for Family Law–I (Hindu Law), KSLU Semester I.
+/* Family Law Path v83 (v101: + partition, reunion, endowments; stridhan, gifts, wills) — short Duolingo-style lessons for Family Law–I (Hindu Law), KSLU Semester I.
    Written in our own simple words; check the Bare Acts before an exam.
    Question types: mcq, tf, fill (tap the missing word), match (tap pairs). For mcq/fill `a` is the index of the right option. */
 (function(root){
@@ -81,7 +81,7 @@ units:[
   {t:"tf",q:"Cruelty by the husband's relatives can also be a criminal offence.",a:true,why:"The BNS punishes cruelty by the husband or his relatives (old IPC s.498A)."}
  ]}
 ]},
-{id:"f3",title:"Family, property and children",sub:"Units III–V · joint family, succession, guardianship, adoption",lessons:[
+{id:"f3",title:"Family, property and children",sub:"Units III–V · joint family, succession, partition, stridhan, wills, guardianship, adoption",lessons:[
  {id:"f3l1",title:"Joint family and succession",
   notes:["A Hindu Undivided Family includes all descendants of a common ancestor. The coparcenary is the narrower group with a right in joint property by birth.",
    "The karta manages the family property. He may sell it for legal necessity or for the benefit of the estate.",
@@ -93,6 +93,30 @@ units:[
   {t:"fill",q:"The manager of a joint Hindu family is called the ___.",o:["karta","coparcener","sapinda"],a:0,why:"The karta manages the family and its property."},
   {t:"mcq",q:"The karta may sell joint family property for…",o:["Legal necessity or benefit of the estate","Any personal reason","Only with court permission every time"],a:0,why:"These are the recognised grounds for a karta's sale."},
   {t:"match",q:"Match the case",pairs:[["Tulasamma","Woman's property becomes absolute (s.14)"],["Vineeta Sharma","Daughter's right as coparcener"]],why:"Both are leading cases on women's property rights."}
+ ]},
+ {id:"f3l3",title:"Partition, reunion and endowments",
+  notes:["Partition ends joint status. Severance happens by a clear declaration of intention to separate, even before the property is divided by metes and bounds.",
+   "Reunion: after partition, members may come together again as a joint family by agreement. Under Mitakshara, only parties to the partition can reunite — a father, sons, brothers or paternal uncle.",
+   "Religious and charitable endowment: property dedicated to a religious or charitable purpose, e.g. a temple or a math. A public endowment benefits the public; a private one, a family.",
+   "The idol is a juristic person; a shebait or mahant manages the property. In Karnataka, the Hindu Religious Institutions and Charitable Endowments Act, 1997 applies."],
+  qs:[
+  {t:"tf",q:"Severance of joint status needs the property to be physically divided first.",a:false,why:"A clear, communicated intention to separate is enough; division by metes and bounds can follow."},
+  {t:"mcq",q:"Under Mitakshara, who can reunite after a partition?",o:["Only those who were parties to the partition","Any relatives","Only women members"],a:0,why:"Traditionally a father, sons, brothers or paternal uncle who had separated."},
+  {t:"match",q:"Match the term",pairs:[["Shebait","Manager of a deity's property"],["Mahant","Head of a math"],["Idol","Juristic person that holds temple property"]],why:"The deity owns; the manager manages."},
+  {t:"fill",q:"An endowment that benefits the general public is a ___ endowment.",o:["public","private","joint"],a:0,why:"A family deity's endowment for the family alone is private."},
+  {t:"tf",q:"A dedication of property to a temple must always be in writing.",a:false,why:"No writing is needed for a dedication made during life, unless it is made by will."}
+ ]},
+ {id:"f3l4",title:"Stridhan, gifts and wills",
+  notes:["Stridhan is a woman's own property — gifts at marriage and other property she owns absolutely. Section 14 of the Hindu Succession Act, 1956 made her the full owner of property she holds.",
+   "Tulasamma (1977): property given to a widow in place of maintenance becomes her absolute property under s.14(1). Pratibha Rani (1985): refusing to return stridhan is criminal breach of trust.",
+   "Gifts follow the Transfer of Property Act, 1882: a gift of immovable property needs a registered deed signed by the donor and attested by two witnesses, accepted during the donor's life.",
+   "Wills: s.30 of the Hindu Succession Act lets a Hindu will away any property, even an undivided coparcenary share. The will must be signed and attested by two witnesses (Indian Succession Act, s.63)."],
+  qs:[
+  {t:"tf",q:"In V. Tulasamma v Sesha Reddy, property given in lieu of maintenance became the widow's absolute property.",a:true,why:"Her pre-existing right to maintenance meant s.14(1), not 14(2), applied."},
+  {t:"fill",q:"A Hindu woman became the full owner of her property under Section ___ of the Hindu Succession Act.",o:["14","8","30"],a:0,why:"Section 14 ended the old 'limited estate'."},
+  {t:"mcq",q:"A gift of a house needs…",o:["A registered deed attested by two witnesses","Only an oral promise","Only payment of a price"],a:0,why:"Section 123, Transfer of Property Act, 1882. A gift is without price."},
+  {t:"match",q:"Match the section to the rule",pairs:[["HSA s.14","Woman as full owner"],["HSA s.30","Hindu may make a will"],["ISA s.63","Will signed and attested by two witnesses"]],why:"Three sections for this lesson."},
+  {t:"tf",q:"A Hindu cannot make a will of his share in coparcenary property.",a:false,why:"Section 30 of the Hindu Succession Act allows it."}
  ]},
  {id:"f3l2",title:"Guardianship and adoption",
   notes:["Natural guardian of a boy or unmarried girl: the father, and after him the mother. Custody of a child under five is ordinarily with the mother (s.6, Hindu Minority and Guardianship Act).",

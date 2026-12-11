@@ -1,3 +1,10 @@
+## Version 101 — Stage 10: syllabus gaps filled
+
+- **Torts Path** (now 23 lessons): new "Where tort law came from" (Unit I) and two Unit IV lessons — abuse of legal process, mayhem and old family wrongs; inducing breach of contract, intimidation and conspiracy. Lumley v Gye, Quinn v Leathem, Grainger v Hill and Rookes v Barnard added to the Case Book, with stories for Lumley and Quinn.
+- **Family Law Path**: new lessons on partition, reunion and religious and charitable endowments, and on stridhan, gifts and wills.
+- **Contract Path**: new Unit V lesson on specific relief, with a link straight to the full Contract–I Unit V guide.
+- Finished lessons stay open in the Torts Path when lessons are added before them. Scrolls hub: 94 lessons, 107 stories.
+
 ## Version 100 — BNS Units IV–V: the BNS Path is complete
 
 - **BNS Path** now covers all five KSLU units: 29 lessons in 7 units. New Unit IV: offences against the State (s.147, old sedition and new s.152), unlawful assembly, rioting and affray, false evidence and public justice, forgery. New Unit V: theft and snatching, extortion–robbery–dacoity, misappropriation and criminal breach of trust, cheating, mischief and criminal trespass, intimidation and defamation.

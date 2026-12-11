@@ -243,5 +243,29 @@ add({id:"bwssb",name:"Bangalore Water Supply v A. Rajappa",also:["Bangalore Wate
  held:"Any organised activity with employer–employee cooperation to make goods or services for people is an industry, even without profit. The 'triple test' was laid down.",
  rule:"Wide meaning of industry; hospitals, clubs and many public services are included (sovereign functions excluded).",
  exam:"In Bangalore Water Supply v A. Rajappa (1978), a seven-judge bench gave 'industry' a wide meaning through the triple test: systematic activity, employer–employee cooperation, and production of goods or services."});
+add({id:"lumley",name:"Lumley v Gye",also:["Lumley v. Gye"],cite:"(1853) 2 E & B 216",court:"Court of Queen's Bench, England",year:1853,subject:"torts",
+ facts:"Lumley, a London theatre manager, had a contract with the opera singer Johanna Wagner to sing only at his theatre for a season. Gye, a rival manager, persuaded her to break it and sing for him.",
+ issue:"Can a person who was not a party to a contract be sued for persuading another to break it?",
+ held:"Yes. Knowingly and intentionally inducing a breach of contract is a tort, and the inducer is liable to the other party.",
+ rule:"Inducing breach of contract is an actionable tort, even without privity of contract.",
+ exam:"In Lumley v Gye (1853), a rival manager who persuaded an opera singer to break her exclusive contract was held liable in tort for knowingly inducing the breach."});
+add({id:"quinn",name:"Quinn v Leathem",also:["Quinn v. Leathem"],cite:"[1901] AC 495",court:"House of Lords",year:1901,subject:"torts",
+ facts:"Leathem, a butcher, employed workers who were not union members. Union officials told his main customer to stop buying from him, or the customer's own workers would strike. The customer stopped.",
+ issue:"Is a combination whose main purpose is to injure a person's business actionable?",
+ held:"Yes. The officials' main purpose was to injure Leathem, not to protect a legitimate interest, so they were liable for conspiracy.",
+ rule:"Conspiracy to injure: a combination whose main purpose is to harm the plaintiff, causing damage, is a tort.",
+ exam:"In Quinn v Leathem (1901), union officials who pressured a butcher's customer to stop dealing with him were liable for conspiracy, as their main purpose was to injure him."});
+add({id:"grainger",name:"Grainger v Hill",also:["Grainger v. Hill"],cite:"(1838) 4 Bing NC 212",court:"Court of Common Pleas, England",year:1838,subject:"torts",
+ facts:"A lender had a ship-owner arrested through a civil court process before the loan was due, to force him to hand over the ship's register, which he needed to sail.",
+ issue:"Is it a tort to use a legal process for a purpose it was not meant to serve?",
+ held:"Yes. Using the arrest to obtain the ship's register was an abuse of process, actionable even without the earlier proceedings ending in the plaintiff's favour.",
+ rule:"Abuse of process: using a legal process for a collateral purpose is actionable.",
+ exam:"In Grainger v Hill (1838), arresting a ship-owner to force him to surrender the ship's register was held to be an actionable abuse of process."});
+add({id:"rookes",name:"Rookes v Barnard",also:["Rookes v. Barnard"],cite:"[1964] AC 1129",court:"House of Lords",year:1964,subject:"torts",
+ facts:"Rookes left a trade union. Union officials told his employer that the workers would strike, in breach of their contracts, unless Rookes was dismissed. He was dismissed with notice.",
+ issue:"Is threatening an unlawful act against a third person, to make him harm the plaintiff, a tort?",
+ held:"Yes. A threat to break contracts of employment was an unlawful threat, and the officials were liable for intimidation.",
+ rule:"Intimidation: threatening an unlawful act to coerce a third person into harming the plaintiff is actionable.",
+ exam:"In Rookes v Barnard (1964), union officials who threatened an unlawful strike unless the employer dismissed Rookes were held liable for the tort of intimidation."});
 root.LAW_CASES_B=C;
 })(typeof window!=="undefined"?window:globalThis);

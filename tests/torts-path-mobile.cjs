@@ -46,8 +46,8 @@ async function run(){
    await page.locator('#w-chooser [data-torts]').tap();
    assert.match(await page.locator(".tp .cw-title").innerText(),/Torts Path/);
    assert.equal(await page.locator(".tp-unit").count(),5,"Five units");
-   assert.equal(await page.locator(".tp-node").count(),20,"Twenty lessons");
-   assert.equal(await page.locator(".tp-node.is-locked").count(),19,"Only the first lesson is open");
+   assert.equal(await page.locator(".tp-node").count(),23,"Twenty-three lessons (v101)");
+   assert.equal(await page.locator(".tp-node.is-locked").count(),22,"Only the first lesson is open");
    const overflow=await page.evaluate(()=>[...document.querySelectorAll(".tp-node,.tp-node-label,.tp-unit-head")].filter(e=>{const r=e.getBoundingClientRect();return r.left<-1||r.right>innerWidth+1;}).length);
    assert.equal(overflow,0,width+"px path fits");
    /* Locked lesson gives a hint and does not open. */
@@ -55,7 +55,7 @@ async function run(){
    assert.match(await page.locator(".tp-hint").innerText(),/Finish the lesson/);
    /* Guidebook. */
    await page.locator(".tp-notes-btn").first().tap();
-   assert.equal(await page.locator(".tp-notes").count(),4,"Unit notes list each lesson");
+   assert.equal(await page.locator(".tp-notes").count(),5,"Unit notes list each lesson (Unit 1 has 5 since v101)");
    await page.getByRole("button",{name:"← Path"}).tap();
    const before=await page.evaluate(()=>window.LawPoints.total());
    /* Lesson 1: notes, then play with one deliberate mistake. */

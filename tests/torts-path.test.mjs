@@ -7,9 +7,9 @@ const read=f=>fs.readFileSync(new URL("../"+f,import.meta.url),"utf8");
 const ctx={window:{}};vm.runInNewContext(read("torts-path-data.js"),ctx);
 const D=ctx.window.TORTS_PATH;
 
-test("Torts Path has five KSLU units with four lessons each",()=>{
+test("Torts Path has five KSLU units (v101: 5, 4, 4, 6, 4 lessons)",()=>{
  assert.equal(D.units.length,5);
- for(const u of D.units)assert.equal(u.lessons.length,4,u.id);
+ assert.equal(D.units.map(u=>u.lessons.length).join(","),"5,4,4,6,4");
 });
 
 test("every lesson has short notes and valid questions",()=>{
@@ -50,7 +50,7 @@ test("current-law figures match the statutory accuracy notes",()=>{
 
 test("Torts Path is wired into the app, offline cache, backups and points",()=>{
  const sw=read("sw.js"),html=read("index.html"),view=read("torts-path-game.js");
- for(const f of ["./torts-path-data.js?v=78","./torts-path-game.js?v=85","./torts-path.css?v=83"])assert.ok(sw.includes(f)&&html.includes(f.slice(2)),f);
+ for(const f of ["./torts-path-data.js?v=101","./torts-path-game.js?v=101","./torts-path.css?v=101"])assert.ok(sw.includes(f)&&html.includes(f.slice(2)),f);
  assert.ok(html.indexOf("torts-path-data.js")<html.indexOf("torts-path-game.js"));
  assert.ok(read("backup-core.js").includes('"law-learning-torts-path-v1"'));
  assert.match(view,/LawPoints\.award\("torts-path:"/);
@@ -60,7 +60,7 @@ test("Torts Path is wired into the app, offline cache, backups and points",()=>{
 
 test("questions that name a case have a brief and a read link",()=>{
  const text=q=>[q.q,...(q.o||[]),...(q.pairs||[]).flat()].join(" ");
- const named=/ v [A-Z]|Gloucester|Wagon Mound|Re Polemis|Limpus|Century Insurance|Vidyawati|Kasturi Lal|Nilabati|Rudul Sah|Bhim Singh/;
+ const named=/ v [A-Z]|Gloucester|Wagon Mound|Re Polemis|Limpus|Century Insurance|Vidyawati|Kasturi Lal|Nilabati|Rudul Sah|Bhim Singh|Lumley|Quinn|Grainger|Rookes/;
  let n=0;
  for(const u of D.units)for(const l of u.lessons)for(const q of l.qs){
   const t=text(q);if(!named.test(t))continue;n++;

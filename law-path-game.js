@@ -157,6 +157,9 @@ function notes(){
  el("h2",view.lesson.title,"tp-q",c);
  var ul=el("ul",undefined,"tp-notelist",c);view.lesson.notes.forEach(function(n){el("li",n,"",ul);});
  noteLinks(c,view.lesson.notes);
+ /* v101: optional link to a deeper guide elsewhere in the app (e.g. Contract–I Unit V). */
+ var more=view.lesson.more;
+ if(more&&more.href&&more.text){var a=el("a",more.text,"lp-more",c);a.href=more.href;}
  var go=btn("Start lesson →","cw-primary",c,ask);go.focus({preventScroll:true});
 }
 

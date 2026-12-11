@@ -128,6 +128,21 @@ units:[
   {t:"fill",q:"Where a contract names a sum for breach, the court gives reasonable compensation not more than that sum (s.___).",o:["74","73","56"],a:0,why:"Section 74 covers penalty and liquidated damages."},
   {t:"mcq",q:"A pays B ₹500 by mistake thinking he owes it. B must…",o:["Repay it","Keep it","Pay half"],a:0,why:"Section 72: money paid by mistake must be repaid."}
  ]}
+]},
+{id:"k4",title:"Specific relief",sub:"Unit V · Specific Relief Act, 1963 (amended 2018)",lessons:[
+ {id:"k4l1",title:"Specific relief: the basics",
+  more:{text:"Go deeper: full Unit V guide (Specific Relief Act) →",href:"./?learn=contract1-unit5#syllabus"},
+  notes:["Specific relief means the court orders the actual thing promised to be done, instead of only money damages.",
+   "After the 2018 amendment, specific performance of a contract is the normal rule (s.10), subject to the bars in ss.11(2), 14 and 16. The plaintiff must prove readiness and willingness to perform.",
+   "Section 14: no specific performance where substituted performance was taken, where the court would have to supervise a continuous duty, or where the contract depends on personal skill or is by nature determinable.",
+   "Other reliefs: recovery of possession (ss.5–8), rectification, rescission and cancellation of documents, declarations (s.34), and injunctions — temporary and perpetual (ss.36–42)."],
+  qs:[
+  {t:"tf",q:"After 2018, specific performance is generally a matter of the court's discretion only.",a:false,why:"The 2018 amendment made it the normal rule, subject to the listed bars."},
+  {t:"mcq",q:"Which contract cannot be specifically enforced?",o:["A contract to paint a portrait by a famous artist","A contract to sell a house","A contract to sell a rare old painting"],a:0,why:"Contracts depending on personal skill cannot be forced (s.14)."},
+  {t:"fill",q:"A plaintiff seeking specific performance must prove ___ and willingness to perform.",o:["readiness","wealth","possession"],a:0,why:"Section 16(c)."},
+  {t:"match",q:"Match the relief",pairs:[["Specific performance","Do exactly what was promised"],["Perpetual injunction","Never do the forbidden act"],["Declaration","Court states the legal position"]],why:"Different reliefs for different problems."},
+  {t:"tf",q:"A person dispossessed without consent can sue within six months to get possession back, even without proving title.",a:true,why:"Section 6: a quick remedy against dispossession not by due process of law."}
+ ]}
 ]}
 ]};
 (root.LAW_PATHS=root.LAW_PATHS||[]).push({id:"contract-path",name:"Contract Path",short:"Contract",hash:"contractpath",key:"law-learning-contract-path-v1",

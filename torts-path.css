@@ -98,3 +98,5 @@ html.paper .tp-case-link{font-weight:600!important}
 
 /* v83: lesson progress on path buttons in Games */
 .w-level .tp-entry-progress{font-size:.9rem;font-weight:600;color:var(--muted,#5b6472);opacity:1}
+/* v101: link from a path lesson to a deeper guide (e.g. Contract–I Unit V). */
+.lp-more{display:flex;align-items:center;min-height:44px;margin:4px 0 10px;font-weight:750;color:var(--text);text-decoration:underline;text-underline-offset:3px;line-height:1.4}
