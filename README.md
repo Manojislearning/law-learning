@@ -1,3 +1,10 @@
+## Version 96 — Constitution Units I–II: basics, Preamble, citizenship, Articles 12–13, judicial review
+
+- **Constitution Path** grows from 4 to 11 lessons, in KSLU syllabus order: new Unit I (What is a Constitution?, Salient features, The Preamble, Citizenship) and Unit II start (Article 12, Article 13 with eclipse, severability and waiver, Judicial review and amending rights), before the Article 14 lessons.
+- Each new lesson has quick notes, mixed questions and a lean beginner scroll (about 15–18 screens).
+- **5 new case stories:** Kesavananda Bharati, Ajay Hasia, Bhikaji Narain Dhakras, Golak Nath and Minerva Mills. All Constitution stories now sit under one "Constitution" group in the Scrolls hub (53 lessons, 86 stories).
+- Law paths: a lesson you have already finished stays open, even when new lessons are added before it.
+
 ## Version 95 — Sixth Amendment 2022 in Updates & Rules
 
 - **Updates & Rules** gains **Sixth Amendment 2022: Golden Chance** — KSLU added Rule 14(e): one last chance to finish the degree for 3-year LL.B. students admitted from 2009–10 to 2013–14, because of Covid-19 (signed 8 Nov 2022). A short scroll explains Rule 14(a)–(e) and why it does not change anything for current students.

@@ -4,7 +4,7 @@
 (function(root){
 "use strict";
 var S=root.LESSON_SCROLLS=root.LESSON_SCROLLS||{};
-var SUBJ="Constitution (Article 14)";
+var SUBJ="Constitution"; /* v96: one Constitution group in the hub (was "Constitution (Article 14)") */
 function C(id,title,year,court,cards){S["case-"+id]={title:title,caseId:id,subject:SUBJ,year:year,court:court,cards:cards};}
 
 C("anwarali","State of West Bengal v Anwar Ali Sarkar",1952,"Supreme Court of India",[

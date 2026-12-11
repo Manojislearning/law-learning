@@ -38,11 +38,12 @@ function addXp(n){
  save();
 }
 
-/* Flat lesson list, so "unlocked" means the lesson before it is done. */
+/* Flat lesson list, so "unlocked" means the lesson before it is done.
+   v96: a lesson already done stays open, so lessons added earlier in a path never lock finished work. */
 var LESSONS=[];
 DATA.units.forEach(function(u,ui){u.lessons.forEach(function(l,li){LESSONS.push({unit:u,ui:ui,li:li,lesson:l});});});
 function indexOf(id){for(var i=0;i<LESSONS.length;i++)if(LESSONS[i].lesson.id===id)return i;return -1;}
-function unlocked(i){return i===0||!!store.done[LESSONS[i-1].lesson.id];}
+function unlocked(i){return i===0||!!store.done[LESSONS[i].lesson.id]||!!store.done[LESSONS[i-1].lesson.id];}
 function current(){for(var i=0;i<LESSONS.length;i++)if(!store.done[LESSONS[i].lesson.id])return i;return -1;}
 
 var entry=el("button",undefined,"w-level",chooser);entry.type="button";entry.setAttribute("data-path",P.id);

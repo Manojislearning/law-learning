@@ -49,7 +49,7 @@ test("every lesson has short notes and valid questions",()=>{
 });
 
 test("questions that name a case have a brief",()=>{
- const named=/ v [A-Z]|Mayer Hans George|Chirangi|Khora Ghasi|Sita Ram|Dudley|M'Naghten|Kanbi Kurji|Ulla Mahapatra|Yogendra|James Martin|Bhimdeo|Anwar Ali|Dalmia|Royappa|Maneka|Nargesh|Navtej|Joseph Shine|Shayara|Indra Sawhney|Young Lawyers|Carlill|Lalman|Harvey|Boots|Felthouse|Bhagwandas|Durga Prasad|Chinnaya|Tweddle|Mohori|Chikham|Derry|Satyabrata|Hadley|Hochster|Yagnapurushdasji|Sarla Mudgal|Seema|Amardeep|Shilpa Sailesh|Gita Hariharan|Tulasamma|Vineeta/;
+ const named=/ v [A-Z]|Mayer Hans George|Chirangi|Khora Ghasi|Sita Ram|Dudley|M'Naghten|Kanbi Kurji|Ulla Mahapatra|Yogendra|James Martin|Bhimdeo|Anwar Ali|Dalmia|Royappa|Maneka|Nargesh|Navtej|Joseph Shine|Shayara|Indra Sawhney|Young Lawyers|Carlill|Lalman|Harvey|Boots|Felthouse|Bhagwandas|Durga Prasad|Chinnaya|Tweddle|Mohori|Chikham|Derry|Satyabrata|Hadley|Hochster|Yagnapurushdasji|Sarla Mudgal|Seema|Amardeep|Shilpa Sailesh|Gita Hariharan|Tulasamma|Vineeta|Kesavananda|Ajay Hasia|Bhikaji|Golak Nath|Minerva/;
  for(const P of PATHS){
   const D=P.data;
   for(const u of D.units)for(const l of u.lessons)for(const q of l.qs){
@@ -74,7 +74,7 @@ test("key legal facts stay correct",()=>{
 
 test("paths are wired into the app, offline cache, backups and points",()=>{
  const sw=read("sw.js"),html=read("index.html"),view=read("law-path-game.js"),backup=read("backup-core.js");
- for(const f of ["./bns-path-data.js?v=82","./constitution-path-data.js?v=82","./contract-path-data.js?v=93","./family-path-data.js?v=83","./law-path-game.js?v=85"])assert.ok(sw.includes(f)&&html.includes(f.slice(2)),f);
+ for(const f of ["./bns-path-data.js?v=82","./constitution-path-data.js?v=96","./contract-path-data.js?v=93","./family-path-data.js?v=83","./law-path-game.js?v=96"])assert.ok(sw.includes(f)&&html.includes(f.slice(2)),f);
  assert.ok(html.indexOf("bns-path-data.js")<html.indexOf("law-path-game.js"));
  for(const d of ["constitution-path-data.js","contract-path-data.js","family-path-data.js"])assert.ok(html.indexOf(d)<html.indexOf("law-path-game.js"),d);
  for(const p of PATHS)assert.ok(backup.includes('"'+p.key+'"'),p.key);

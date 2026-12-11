@@ -1,4 +1,4 @@
-/* Lesson Scroll v89 — Constitution Path (Article 14), 4 lessons, long beginner versions.
+/* Lesson Scroll v89 (v96: cache bump) — Constitution Path (Article 14), 4 lessons, long beginner versions.
    Same method as the Torts and BNS scrolls. Built from the checked notes in constitution-path-data.js
    and the Case Book. Not legal advice. */
 (function(root){
