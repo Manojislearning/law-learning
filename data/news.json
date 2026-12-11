@@ -1,7 +1,62 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-10T23:09:08Z",
+  "generatedAt": "2026-12-11T15:25:37Z",
   "items": [
+    {
+      "id": "4fbebf8a43d8773c",
+      "title": "Gauri Khan's Torii approaches Bombay High Court after FDA suspends license",
+      "url": "https://legal.economictimes.indiatimes.com/news/litigation/gauri-khans-torii-approaches-bombay-high-court-after-fda-suspends-license/136648952",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-11T08:53:16Z",
+      "category": "Latest",
+      "priority": 1,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136648952,imgsize-107331,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/gauri-khans-torii-approaches-bombay-high-court-after-fda-suspends-license.jpg",
+      "brief": "After the Maharashtra Food and Drug Administration (FDA) suspended the licence of Torii, the restaurant owned by Shah Rukh Khan's wife and interior designer…"
+    },
+    {
+      "id": "138f9165bd547224",
+      "title": "Delhi HC sets aside part of Vedanta arbitration award over recovery of exploration costs for Rajasthan Oil & Gas Block",
+      "url": "https://legal.economictimes.indiatimes.com/news/litigation/delhi-hc-sets-aside-part-of-vedanta-arbitration-award-over-recovery-of-exploration-costs-for-rajasthan-oil-gas-block/136646887",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-11T07:27:03Z",
+      "category": "Latest",
+      "priority": 1,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136646887,imgsize-338100,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/delhi-hc-sets-aside-part-of-vedanta-arbitration-award-over-recovery-of-exploration-costs-for-rajasthan-oil-gas-block.jpg",
+      "brief": "The Delhi High Court has set aside a portion of an arbitral award allowing Vedanta Limited and Cairn Energy Hydrocarbons Limited to recover exploration…"
+    },
+    {
+      "id": "9dd13d46f45262c9",
+      "title": "West Bengal's ease-of-doing-business push puts land rights, investor certainty in focus",
+      "url": "https://legal.economictimes.indiatimes.com/news/law-policy/west-bengals-ease-of-doing-business-push-puts-land-rights-investor-certainty-in-focus/136621914",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-11T06:48:41Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136621914,imgsize-91194,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/west-bengals-ease-of-doing-business-push-puts-land-rights-investor-certainty-in-focus.jpg",
+      "brief": "The West Bengal Legislative Assembly has passed a series of Bills aimed at reducing regulatory hurdles for businesses"
+    },
+    {
+      "id": "23321987be3911f3",
+      "title": "New York law firm Cahill to merge with Hogan Lovells Cadwalader",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/new-york-law-firm-cahill-to-merge-with-hogan-lovells-cadwalader/136641650",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-11T03:28:44Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136641650,imgsize-51936,width-1200,height=627,overlay-etlegal,resizemode-75/international/new-york-law-firm-cahill-to-merge-with-hogan-lovells-cadwalader.jpg",
+      "brief": "Cahill, an old-line New York firm with more than 300 lawyers, is known for its leading leveraged-finance practice and a historically important First Amendment…"
+    },
+    {
+      "id": "fa4bb0730a7d07e6",
+      "title": "AI is top challenge for law firms in 2027, new report says​",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/ai-is-top-challenge-for-law-firms-in-2027-new-report-says/136641617",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-11T03:25:35Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136641617,imgsize-57324,width-1200,height=627,overlay-etlegal,resizemode-75/international/ai-is-top-challenge-for-law-firms-in-2027-new-report-says.jpg",
+      "brief": "One of the biggest impacts could be to so-called attorney leverage - the ratio of junior lawyers to more experienced timekeepers and partners."
+    },
     {
       "id": "7f8e6923440206c6",
       "title": "Calcutta HC sets aside order in Future Market Networks arbitration dispute, remands case for fresh hearing",
