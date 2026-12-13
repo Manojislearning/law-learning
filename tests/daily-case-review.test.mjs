@@ -80,7 +80,7 @@ test('Daily queue scripts preserve original ID references and backup schema',()=
  const html=readFileSync(resolve(root,'index.html'),'utf8');
  const sw=readFileSync(resolve(root,'sw.js'),'utf8');
  const ui=readFileSync(resolve(root,'case-practice-view.js'),'utf8');
- for(const asset of ['case-review-core.js?v=55','case-practice-view.js?v=55']){
+ for(const asset of ['case-review-core.js?v=55','case-practice-view.js?v=102']){
   assert.ok(html.includes(asset));assert.ok(sw.includes(asset));
  }
  assert.ok(ui.includes('caseReview.dailyPlan(root.localStorage,banks)'));

@@ -14,7 +14,7 @@ var histories={contract:new Map(),torts:new Map(),bns:new Map(),constitution:new
 var history=histories[bankKey],weak=weakBySubject[bankKey],session=null,pos=0,analysed=0,skipped=0,mode="mixed";
 var transfers=[],transferIndex=0,transferDone=0,transferSkipped=0;
 try{core.verify(banks.contract);core.verify(banks.torts);core.verify(banks.bns);core.verify(banks.constitution);core.verify(banks.hindu);if(!transferCore)throw Error("Changed-facts engine unavailable.");transferCore.verify(transferData,banks);}catch(err){host.textContent="Case practice is unavailable: "+err.message;return;}
-var css=document.createElement("style");css.textContent=".cp-wrap{max-width:710px;margin:0 auto;padding:9px 0 58px}.cp-wrap p{line-height:1.65;font-size:.91rem}.cp-eyebrow{font-size:.72rem;font-weight:850;letter-spacing:.055em;color:var(--muted);text-transform:uppercase}.cp-wrap h2{font-size:clamp(1.6rem,4.8vw,2rem);line-height:1.2;margin:8px 0 14px}.cp-panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(16px,4vw,24px);margin:13px 0}.cp-banner{background:#f4f6f8;border-radius:12px;padding:12px 15px;color:#243044;font-size:.84rem;line-height:1.5;margin:14px 0}.cp-button{display:block;width:100%;margin-top:12px;background:#101c2d;color:#fff;border:1px solid #101c2d;border-radius:12px;padding:12px 15px;font:inherit;font-weight:780;cursor:pointer}.cp-button.alt{background:white;color:#101c2d;border-color:var(--line)}.cp-button:focus-visible,.cp-wrap textarea:focus-visible,.cp-rubric input:focus-visible,.cp-wrap a:focus-visible{outline:3px solid #7691b3;outline-offset:3px}.cp-meta{display:flex;gap:10px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.78rem;font-weight:800;margin-bottom:16px}.cp-facts{font-size:1rem!important;line-height:1.8!important;color:var(--text)}.cp-question{border-left:3px solid #1c304f;padding:8px 13px;margin:14px 0;font-weight:700}.cp-writing{display:block;font-size:.84rem;font-weight:750;margin-top:16px}.cp-writing textarea{width:100%;display:block;margin-top:9px;padding:12px;border:1px solid #b5c0ce;border-radius:12px;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.6;resize:vertical;min-height:160px;background:#fff;color:var(--text)}.cp-help{font-size:.82rem;color:var(--muted);margin:16px 0}.cp-help summary{cursor:pointer;font-weight:750}.cp-error{color:#864324;font-size:.85rem;min-height:22px;margin-top:9px}.cp-model{background:#f2f5f8;border-radius:12px;padding:15px;margin:16px 0}.cp-model h3{font-size:.89rem;margin:17px 0 4px}.cp-model h3:first-child{margin-top:0}.cp-model p{margin:3px 0 12px}.cp-rubric{border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:16px}.cp-rubric legend{font-size:.87rem;font-weight:800;padding:0 5px}.cp-rubric label{display:flex;gap:12px;align-items:flex-start;font-size:.85rem;line-height:1.5;margin:11px 0}.cp-rubric input{width:20px;height:20px;flex:none;accent-color:#1e4c71}.cp-result{font-size:.83rem;background:#f5f7f8;border-radius:10px;padding:12px;margin-top:10px}.cp-case-source{display:block;font-size:.82rem;color:#285988;margin:9px 0;line-height:1.5}.cp-topic{font-size:.85rem;color:var(--muted)}.cp-wrap [hidden]{display:none!important}.cp-coaching{margin:14px 0 0;background:#f1f5f8;border-radius:12px;padding:12px}.cp-coaching summary{min-height:44px;padding:9px 2px;cursor:pointer;font-size:.86rem;font-weight:760}.cp-coaching-list{padding-left:20px;margin:0}.cp-coaching-list li{line-height:1.6;font-size:.85rem;margin:8px 0;overflow-wrap:anywhere}.cp-coaching-list li:first-child{margin-top:0}.cp-coaching-list li:last-child{margin-bottom:0}.cp-rubric label{min-height:44px;padding:7px 0;cursor:pointer}.cp-rubric input{width:24px;height:24px}.cp-help summary{min-height:44px;padding:10px 2px;display:list-item}.cp-case-source{min-height:40px;padding:9px 0;overflow-wrap:anywhere}.cp-wrap button{min-height:44px}.cp-wrap h2:focus,.cp-model:focus{outline:none}.cp-wrap h2:focus-visible,.cp-model:focus-visible{outline:3px solid #7691b3;outline-offset:4px}.cp-reasoning{border:1px solid var(--line);border-radius:12px;padding:4px 13px;margin:13px 0}.cp-reasoning summary{cursor:pointer;min-height:44px;padding:10px 0;font-size:.86rem;font-weight:770}.cp-reasoning ul{padding-left:19px;margin:9px 0 13px}.cp-reasoning li{font-size:.85rem;line-height:1.65;margin:8px 0}.cp-retry-reminder{padding:11px 13px;border-left:3px solid #486988;background:#eef3f6;border-radius:0 10px 10px 0;font-size:.82rem;line-height:1.6}.cp-unit-link{font-size:.88rem;font-weight:760;display:block;margin:13px 0;border:1px solid var(--line);background:white;color:var(--text);border-radius:11px;padding:12px;width:100%;text-align:left;min-height:44px}.cp-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:15px 0}.cp-subjects .cp-button{margin:0;min-height:48px;min-width:0}.cp-subjects .cp-button[aria-pressed=true]{background:#101c2d;color:white;border-color:#101c2d}@media(max-width:350px){.cp-panel{padding:14px}.cp-meta{flex-wrap:wrap}.cp-coaching{padding:10px}.cp-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-subjects .cp-button:last-child{grid-column:auto}}";document.head.appendChild(css);
+var css=document.createElement("style");css.textContent=".cp-wrap{max-width:710px;margin:0 auto;padding:9px 0 58px}.cp-wrap p{line-height:1.65;font-size:.91rem}.cp-eyebrow{font-size:.72rem;font-weight:850;letter-spacing:.055em;color:var(--muted);text-transform:uppercase}.cp-wrap h2{font-size:clamp(1.6rem,4.8vw,2rem);line-height:1.2;margin:8px 0 14px}.cp-panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(16px,4vw,24px);margin:13px 0}.cp-banner{background:#f4f6f8;border-radius:12px;padding:12px 15px;color:#243044;font-size:.84rem;line-height:1.5;margin:14px 0}.cp-button{display:block;width:100%;margin-top:12px;background:#101c2d;color:#fff;border:1px solid #101c2d;border-radius:12px;padding:12px 15px;font:inherit;font-weight:780;cursor:pointer}.cp-button.alt{background:white;color:#101c2d;border-color:var(--line)}.cp-button:focus-visible,.cp-wrap textarea:focus-visible,.cp-rubric input:focus-visible,.cp-wrap a:focus-visible{outline:3px solid #7691b3;outline-offset:3px}.cp-meta{display:flex;gap:10px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.78rem;font-weight:800;margin-bottom:16px}.cp-facts{font-size:1rem!important;line-height:1.8!important;color:var(--text)}.cp-question{border-left:3px solid #1c304f;padding:8px 13px;margin:14px 0;font-weight:700}.cp-writing{display:block;font-size:.84rem;font-weight:750;margin-top:16px}.cp-writing textarea{width:100%;display:block;margin-top:9px;padding:12px;border:1px solid #b5c0ce;border-radius:12px;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.6;resize:vertical;min-height:160px;background:#fff;color:var(--text)}.cp-help{font-size:.82rem;color:var(--muted);margin:16px 0}.cp-help summary{cursor:pointer;font-weight:750}.cp-error{color:#864324;font-size:.85rem;min-height:22px;margin-top:9px}.cp-model{background:#f2f5f8;border-radius:12px;padding:15px;margin:16px 0}.cp-model h3{font-size:.89rem;margin:17px 0 4px}.cp-model h3:first-child{margin-top:0}.cp-model p{margin:3px 0 12px}.cp-rubric{border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:16px}.cp-rubric legend{font-size:.87rem;font-weight:800;padding:0 5px}.cp-rubric label{display:flex;gap:12px;align-items:flex-start;font-size:.85rem;line-height:1.5;margin:11px 0}.cp-rubric input{width:20px;height:20px;flex:none;accent-color:#1e4c71}.cp-result{font-size:.83rem;background:#f5f7f8;border-radius:10px;padding:12px;margin-top:10px}.cp-case-source{display:block;font-size:.82rem;color:#285988;margin:9px 0;line-height:1.5}.cp-topic{font-size:.85rem;color:var(--muted)}.cp-wrap [hidden]{display:none!important}.cp-coaching{margin:14px 0 0;background:#f1f5f8;border-radius:12px;padding:12px}.cp-coaching summary{min-height:44px;padding:9px 2px;cursor:pointer;font-size:.86rem;font-weight:760}.cp-coaching-list{padding-left:20px;margin:0}.cp-coaching-list li{line-height:1.6;font-size:.85rem;margin:8px 0;overflow-wrap:anywhere}.cp-coaching-list li:first-child{margin-top:0}.cp-coaching-list li:last-child{margin-bottom:0}.cp-rubric label{min-height:44px;padding:7px 0;cursor:pointer}.cp-rubric input{width:24px;height:24px}.cp-help summary{min-height:44px;padding:10px 2px;display:list-item}.cp-case-source{min-height:40px;padding:9px 0;overflow-wrap:anywhere}.cp-wrap button{min-height:44px}.cp-wrap h2:focus,.cp-model:focus{outline:none}.cp-wrap h2:focus-visible,.cp-model:focus-visible{outline:3px solid #7691b3;outline-offset:4px}.cp-reasoning{border:1px solid var(--line);border-radius:12px;padding:4px 13px;margin:13px 0}.cp-reasoning summary{cursor:pointer;min-height:44px;padding:10px 0;font-size:.86rem;font-weight:770}.cp-reasoning ul{padding-left:19px;margin:9px 0 13px}.cp-reasoning li{font-size:.85rem;line-height:1.65;margin:8px 0}.cp-retry-reminder{padding:11px 13px;border-left:3px solid #486988;background:#eef3f6;border-radius:0 10px 10px 0;font-size:.82rem;line-height:1.6}.cp-unit-link{font-size:.88rem;font-weight:760;display:block;margin:13px 0;border:1px solid var(--line);background:white;color:var(--text);border-radius:11px;padding:12px;width:100%;text-align:left;min-height:44px}.cp-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:15px 0}.cp-subjects .cp-button{margin:0;min-height:48px;min-width:0}.cp-subjects .cp-button[aria-pressed=true]{background:#101c2d;color:white;border-color:#101c2d}@media(max-width:350px){.cp-panel{padding:14px}.cp-meta{flex-wrap:wrap}.cp-coaching{padding:10px}.cp-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-subjects .cp-button:last-child{grid-column:auto}}";css.textContent+=".cp-guided-panel{border-color:#c9d3df}.cp-gp-tip{background:#f4f6f8;border-radius:12px;padding:11px 14px;font-size:.86rem;margin:10px 0}.cp-gp-step{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.cp-gp-step h3{margin:2px 0 8px}.cp-gp-q{font-weight:750;margin:6px 0}.cp-gp-opt{display:block;width:100%;text-align:left;margin:7px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px;font:inherit;font-size:.95rem;line-height:1.4;color:inherit;cursor:pointer}.cp-gp-opt.is-right{border:2px solid #1f7a3d;background:#eef8f1}.cp-gp-opt.is-wrong{border-color:#b3261e;opacity:.6;text-decoration:line-through}.cp-gp-result{font-size:.9rem;font-weight:650;min-height:1.2em}.cp-gp-recall{border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin:8px 0}.cp-gp-label{font-weight:800;margin:0 0 4px}.cp-gp-hidden{margin:0}.cp-gp-reveal{background:none;border:1px dashed #7a8696;border-radius:10px;padding:9px 12px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;color:inherit}.cp-gp-opt:focus-visible,.cp-gp-reveal:focus-visible{outline:3px solid #7691b3;outline-offset:2px}";document.head.appendChild(css);
 function E(parent,tag,text,cl){
  var n=document.createElement(tag);if(cl)n.className=cl;if(text!==undefined)n.textContent=String(text);
  parent.appendChild(n);return n;
@@ -94,6 +94,15 @@ function dashboard(){
   E(wrap,"p","No saved case is due yet. Your next revisit is "+new Date(daily.nextAt).toLocaleDateString()+". You can practise early by selecting a subject below.","cp-topic");
  }
  B(panel,"Start 5 cases →",start);
+ var gp=root.LawGuidedProblems&&root.LawGuidedProblems[bankKey];
+ if(gp&&gp.length){
+  var gpanel=E(wrap,"section",undefined,"cp-panel cp-guided-panel");
+  E(gpanel,"p","STEP BY STEP · FROM KSLU PAPERS","cp-eyebrow");
+  E(gpanel,"h3","Guided problems");
+  var doneN=gp.filter(function(q){return guidedDone()[q.id];}).length;
+  E(gpanel,"p",gp.length+" problems that keep coming back in KSLU papers. Spot the unit and the turning point, recall the rule, recap in the lesson scroll, then write and compare. "+doneN+" of "+gp.length+" done.");
+  B(gpanel,"Start guided problems →",function(){guidedStart(0);});
+ }
  B(panel,"Changed-facts challenge · 5 scenarios →",function(){startTransfer();},true);
  if(weak.size){
   var dueCount=Array.from(weak.values()).filter(function(x){return !x.nextAt||x.nextAt<=Date.now();}).length;
@@ -252,6 +261,110 @@ function draw(){
  var skip=B(wrap,"Skip case",function(){advance(false);},true);
  B(wrap,"End practice",dashboard,true);
  if(typeof heading.focus==="function")heading.focus();
+}
+/* v102 Guided problems: read → spot the unit → spot the turning point → remember → recap in scroll →
+   write IRAC (kept only while this screen is open, like all practice essays) → compare and self-check.
+   Only the IDs of checked problems are saved. */
+function guidedDone(){return root.LawGuidedStore?root.LawGuidedStore.done():{};}
+function gpSession(code){var m=/^(\d{4})-(\d{2})$/.exec(code);if(!m)return code;return ["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]]+" "+m[1];}
+function gpChoice(parent,q,options,answer,why,onDone){
+ var box=E(parent,"div",undefined,"cp-gp-choice");
+ E(box,"p",q,"cp-gp-q");
+ var res=E(box,"p","","cp-gp-result");res.setAttribute("role","status");res.setAttribute("aria-live","polite");
+ var btns=[],order=options.map(function(_,k){return k;});
+ for(var k=order.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=order[k];order[k]=order[j];order[j]=t;}
+ order.forEach(function(i){
+  var text=options[i];
+  var b=E(box,"button",text,"cp-gp-opt");b.type="button";btns.push(b);
+  b.addEventListener("click",function(){
+   if(box.dataset.done)return;
+   if(i===answer){
+    box.dataset.done="1";b.classList.add("is-right");btns.forEach(function(x){x.disabled=true;});
+    res.textContent="✓ Right. "+why;onDone();
+   }else{
+    b.classList.add("is-wrong");b.disabled=true;res.textContent="Not this one — think again.";
+   }
+  });
+ });
+ box.insertBefore(res,null);
+ return box;
+}
+function guidedStart(i){
+ var list=root.LawGuidedProblems&&root.LawGuidedProblems[bankKey];
+ if(!list||!list.length){dashboard();return;}
+ if(i>=list.length){guidedEnd(list);return;}
+ var q=list[i],wrap=shell();
+ E(wrap,"p","GUIDED · "+courseName().toUpperCase(),"cp-eyebrow");
+ var box=E(wrap,"article",undefined,"cp-panel");
+ var meta=E(box,"div",undefined,"cp-meta");
+ E(meta,"span","Problem "+(i+1)+" / "+list.length);
+ E(meta,"span","Asked "+(q.sessions.length>1?q.sessions.length+" times":"once")+" · "+q.sessions.map(gpSession).join(", "));
+ var heading=E(box,"h2","Read the problem");heading.tabIndex=-1;
+ E(box,"p",q.facts,"cp-facts");
+ var ask=E(box,"p",undefined,"cp-question");E(ask,"strong","Question: ");ask.appendChild(document.createTextNode(q.ask));
+ var tip=E(box,"p",undefined,"cp-gp-tip");E(tip,"strong","Step 1 · Read. ");tip.appendChild(document.createTextNode("Read the last line first — it tells you what to answer. Then read the facts again and note who did what, and in what order."));
+ function step(n,title){var sec=E(box,"section",undefined,"cp-gp-step");E(sec,"p","STEP "+n,"cp-eyebrow");E(sec,"h3",title);return sec;}
+ var s2=step(2,"Which unit is this from?");
+ var s3=step(3,"Spot the turning point");s3.hidden=true;
+ var s4=step(4,"Remember first, then check");s4.hidden=true;
+ var s5=step(5,"Write your answer");s5.hidden=true;
+ gpChoice(s2,"Pick the unit:",q.units,q.unitA,q.unitWhy,function(){s3.hidden=false;});
+ gpChoice(s3,q.turn.q,q.turn.o,q.turn.a,q.turn.why,function(){s4.hidden=false;s5.hidden=false;});
+ E(s4,"p","Say each one in your head before you tap it.","cp-topic");
+ q.remember.forEach(function(r){
+  var row=E(s4,"div",undefined,"cp-gp-recall");
+  E(row,"p",r[0],"cp-gp-label");
+  var hid=E(row,"p",r[1],"cp-gp-hidden");hid.hidden=true;
+  var show=E(row,"button","Tap to check","cp-gp-reveal");show.type="button";
+  show.addEventListener("click",function(){hid.hidden=false;show.hidden=true;});
+ });
+ if(root.LessonScroll&&root.LessonScroll.has&&root.LessonScroll.has(q.scroll.id)){
+  var rec=B(s4,"📜 Recap this in the lesson scroll",function(){
+   var at=gpFindCard(q.scroll.id,q.scroll.find);
+   root.LessonScroll.open(q.scroll.id,{doneLabel:"Back to the problem ✓",onClose:function(){if(typeof rec.focus==="function")rec.focus();}},at);
+  },true);
+  rec.classList.add("cp-gp-scroll");
+  E(s4,"p","The scroll opens on the right screen. Close it to come back here.","cp-topic");
+ }
+ var label=E(s5,"label","Issue → Rule → Application → Conclusion","cp-writing");
+ var draft=E(label,"textarea");draft.rows=8;draft.maxLength=4200;
+ draft.placeholder="Issue: The issue is whether…\nRule: Under Section…\nApplication: In the present case…\nConclusion: Hence…";
+ E(s5,"p","Your answer stays while this screen is open (also when you visit the scroll). It is not saved after you leave.","cp-topic");
+ var warn=E(s5,"p","","cp-error");warn.setAttribute("role","status");
+ var model=E(box,"section",undefined,"cp-model");model.hidden=true;model.tabIndex=-1;
+ var reveal=B(s5,"Check my answer →",function(){
+  if(draft.value.trim().length<40){warn.textContent="Write at least a few lines (40 characters) before checking.";return;}
+  warn.textContent="";reveal.hidden=true;model.hidden=false;draft.readOnly=true;
+  if(root.LawGuidedStore&&root.LawGuidedStore.mark(q.id)&&root.LawPoints)root.LawPoints.award("guided:"+q.id,15);
+  if(typeof model.focus==="function")model.focus();
+ });
+ E(model,"p","MODEL ANSWER · "+["","UNIT I","UNIT II","UNIT III","UNIT IV","UNIT V"][q.unit],"cp-eyebrow");
+ ["issue","rule","application","conclusion"].forEach(function(k){E(model,"h3",k[0].toUpperCase()+k.slice(1));E(model,"p",q.answer[k]);});
+ var rub=E(model,"fieldset",undefined,"cp-rubric");
+ E(rub,"legend","Did your answer do these? (not a grade)");
+ q.check.concat(["I wrote all four parts: Issue, Rule, Application, Conclusion."]).forEach(function(t){var l=E(rub,"label"),inp=E(l,"input");inp.type="checkbox";E(l,"span",t);});
+ E(model,"p","A teaching outline, not an official KSLU answer key. Your words can differ — the method should not.","cp-topic");
+ B(model,i+1<list.length?"Next problem →":"Finish",function(){guidedStart(i+1);});
+ B(wrap,"Back to Case Practice",dashboard,true);
+ if(typeof heading.focus==="function")heading.focus();
+}
+function gpFindCard(id,find){
+ try{
+  var L=root.LESSON_SCROLLS&&root.LESSON_SCROLLS[id];if(!L||!find)return 0;
+  for(var k=0;k<L.cards.length;k++){var c=L.cards[k];if(c.id===find||c.h===find||c.w===find)return k;}
+  for(k=0;k<L.cards.length;k++){if(JSON.stringify(L.cards[k]).indexOf(find)>=0)return k;}
+ }catch(e){}
+ return 0;
+}
+function guidedEnd(list){
+ var wrap=shell();
+ E(wrap,"p","GUIDED · "+courseName().toUpperCase(),"cp-eyebrow");
+ var h=E(wrap,"h2","Set complete");h.tabIndex=-1;
+ var done=guidedDone(),n=list.filter(function(q){return done[q.id];}).length;
+ E(wrap,"p",n+" of "+list.length+" guided problems checked. Now try the exam-style cases, where the topic is hidden — just like the real paper.");
+ B(wrap,"Start 5 exam-style cases →",start);
+ B(wrap,"Back to Case Practice",dashboard,true);
+ if(typeof h.focus==="function")h.focus();
 }
 function finish(){
  var wrap=shell(),box=E(wrap,"section",undefined,"cp-panel");

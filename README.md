@@ -1,3 +1,9 @@
+## Version 102 — Guided problems (Stage 11a)
+
+- **Case Practice → Guided problems** for Constitution (8) and Contract (12): the repeat problem patterns from KSLU papers (April 2022 – January 2026), with the dates each was asked.
+- Each problem walks through: Step 1 read (last line first) → Step 2 spot the unit → Step 3 spot the turning point → Step 4 remember the section, checklist and case (tap to reveal), with a "Recap in the lesson scroll" button that opens the matching scroll screen and returns to the problem → Step 5 write IRAC → model answer and a problem-specific self-check.
+- Options are shuffled; essays stay in memory only (never saved); only the IDs of checked problems are saved, for progress.
+
 ## Version 101 — Stage 10: syllabus gaps filled
 
 - **Torts Path** (now 23 lessons): new "Where tort law came from" (Unit I) and two Unit IV lessons — abuse of legal process, mayhem and old family wrongs; inducing breach of contract, intimidation and conspiracy. Lumley v Gye, Quinn v Leathem, Grainger v Hill and Rookes v Barnard added to the Case Book, with stories for Lumley and Quinn.
