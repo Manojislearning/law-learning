@@ -46,7 +46,7 @@ for(const subject of SUBJECTS){
 test("guided data loads before the practice view and is cached",()=>{
  const html=fs.readFileSync("index.html","utf8"),sw=fs.readFileSync("sw.js","utf8");
  assert.ok(html.indexOf("guided-problems-data.js?v=104")>0);
- assert.ok(html.indexOf("guided-problems-data.js?v=104")<html.indexOf("case-practice-view.js?v=104"));
+ assert.ok(html.indexOf("guided-problems-data.js?v=104")<html.indexOf("case-practice-view.js?v=105"));
  assert.ok(sw.includes("./guided-problems-data.js?v=104"));
 });
 
@@ -61,6 +61,6 @@ test("every guided problem has a how-to-think walkthrough",()=>{
   assert.ok(t.apply&&words(t.apply)<=60,id+" apply");
  }
  const html=fs.readFileSync("index.html","utf8"),sw=fs.readFileSync("sw.js","utf8");
- assert.ok(html.indexOf("guided-thinking-data.js?v=104")>0&&html.indexOf("guided-thinking-data.js?v=104")<html.indexOf("case-practice-view.js?v=104"));
+ assert.ok(html.indexOf("guided-thinking-data.js?v=104")>0&&html.indexOf("guided-thinking-data.js?v=104")<html.indexOf("case-practice-view.js?v=105"));
  assert.ok(sw.includes("./guided-thinking-data.js?v=104"));
 });

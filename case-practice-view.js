@@ -359,7 +359,7 @@ function gpThink(parent,q){
  E(parent,"p","🧠 HOW TO THINK","cp-eyebrow");
  var ol=E(parent,"ol",undefined,"cp-gp-steps");
  function item(title,text,list){var li=E(ol,"li");E(li,"strong",title);if(text)E(li,"p",text);if(list){var ul=E(li,"ul");list.forEach(function(x){E(ul,"li",x);});}return li;}
- item("Read the last line first","“"+q.ask+"”"+(t&&t.frame?" — "+t.frame:""));
+ item("Read the last line first",t&&t.frame?t.frame:"“"+q.ask+"”");
  if(t&&t.facts)item("Mark the key facts","",t.facts);
  item("Find the unit",q.units[q.unitA]+". "+q.unitWhy);
  item("Recall the rule","",q.remember.map(function(r){return r[0]+": "+r[1];}));
