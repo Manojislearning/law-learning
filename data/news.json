@@ -1,7 +1,51 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-13T04:42:06Z",
+  "generatedAt": "2026-12-13T21:57:30Z",
   "items": [
+    {
+      "id": "57bc9cde16a6a8ef",
+      "title": "Property dispute ends after 52-year legal battle, over 2,500 court hearings",
+      "url": "https://legal.economictimes.indiatimes.com/news/litigation/property-dispute-ends-after-52-year-legal-battle-over-2500-court-hearings/136706355",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-13T17:10:58Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136706355,imgsize-164219,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/property-dispute-ends-after-52-year-legal-battle-over-2500-court-hearings.jpg",
+      "brief": "The case that outlasted the original litigants was resolved on Saturday after both sides submitted a compromise agreement before the National Lok Adalat."
+    },
+    {
+      "id": "c0606041f4d5ad57",
+      "title": "Manipur HC judge stresses need for technology-enabled, future-ready judiciary",
+      "url": "https://legal.economictimes.indiatimes.com/news/litigation/manipur-hc-judge-stresses-need-for-technology-enabled-future-ready-judiciary/136706313",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-13T17:09:27Z",
+      "category": "Latest",
+      "priority": 1,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136706313,imgsize-111711,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/manipur-hc-judge-stresses-need-for-technology-enabled-future-ready-judiciary.jpg",
+      "brief": "Manipur High Court judge Justice A. Bimol Singh on Sunday stressed the need to build a technologically empowered, legally informed and constitutionally anchored judiciary…"
+    },
+    {
+      "id": "76164aaf64ea2bd8",
+      "title": "CJI inaugurates Nyaya Sadan, calls for fair and responsible state litigation",
+      "url": "https://legal.economictimes.indiatimes.com/news/law-policy/cji-inaugurates-nyaya-sadan-calls-for-fair-and-responsible-state-litigation/136706280",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-13T17:07:51Z",
+      "category": "Supreme Court",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136706280,imgsize-119781,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/cji-inaugurates-nyaya-sadan-calls-for-fair-and-responsible-state-litigation.jpg",
+      "brief": "Chief Justice of India (CJI) Surya Kant on Sunday called upon the Odisha government to adopt a fair and responsible approach to litigation, saying…"
+    },
+    {
+      "id": "7ddb8fde8d2a987d",
+      "title": "Liberty granted by Supreme Court to reapproach NCLAT cannot extend IBC appeal limitation period",
+      "url": "https://legal.economictimes.indiatimes.com/news/litigation/liberty-granted-by-supreme-court-to-reapproach-nclat-cannot-extend-ibc-appeal-limitation-period/136706132",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-13T17:04:26Z",
+      "category": "Supreme Court",
+      "priority": 1,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136706132,imgsize-207338,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/liberty-granted-by-supreme-court-to-reapproach-nclat-cannot-extend-ibc-appeal-limitation-period.jpg",
+      "brief": "While dismissing a plea by Sumiran Foods Pvt Ltd and its five directors to restore their time-barred appeal, a two-member Principal Bench of NCLAT…"
+    },
     {
       "id": "8369ef19132d0924",
       "title": "Delhi HC gives Centre 4 weeks to form National Sports Tribunal for speedy disposal of disputes",
