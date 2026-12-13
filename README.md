@@ -1,3 +1,9 @@
+## Version 103 — Guided problems for all five subjects (Stage 11b)
+
+- **Guided problems** now cover every repeat KSLU problem pattern: Torts (11), Family Law (6) and BNS (5), added to Constitution (8) and Contract (12) — 42 in all, each with the paper dates it was asked.
+- Unit options use the official KSLU unit titles for each subject.
+- Scrolls updated so every recap has the rule to show: BNS ss.26, 30 and 31 (good faith for a person's benefit), the guardian's power over a minor's property (HMGA s.8), and a widowed daughter-in-law's maintenance (HAMA s.19).
+
 ## Version 102 — Guided problems (Stage 11a)
 
 - **Case Practice → Guided problems** for Constitution (8) and Contract (12): the repeat problem patterns from KSLU papers (April 2022 – January 2026), with the dates each was asked.

@@ -5,19 +5,19 @@ import vm from "node:vm";
 
 const ctx={window:{}};
 vm.runInNewContext(fs.readFileSync("guided-problems-data.js","utf8"),ctx);
-for(const f of fs.readdirSync(".").filter(f=>/^lesson-scroll-(contract|constitution).*\.js$/.test(f)))vm.runInNewContext(fs.readFileSync(f,"utf8"),ctx);
+for(const f of fs.readdirSync(".").filter(f=>/^lesson-scroll-.*\.js$/.test(f)&&f!=="lesson-scroll.js"))vm.runInNewContext(fs.readFileSync(f,"utf8"),ctx);
 const G=ctx.window.LawGuidedProblems,S=ctx.window.LESSON_SCROLLS;
 const analysis=(()=>{const s=fs.readFileSync("kslu-paper-analysis.js","utf8");return JSON.parse(s.slice(s.indexOf("{"),s.lastIndexOf("}")+1));})();
 const words=s=>String(s).trim().split(/\s+/).length;
 
-test("Guided problems cover every Constitution and Contract repeat problem",()=>{
- assert.equal(G.constitution.length,analysis.problems.constitution.length);
- assert.equal(G.contract.length,analysis.problems.contract.length);
+const SUBJECTS=["constitution","contract","torts","hindu","bns"];
+test("Guided problems cover every repeat problem in all five subjects",()=>{
+ for(const s of SUBJECTS)assert.equal(G[s].length,analysis.problems[s].length,s);
 });
 
 test("each guided problem is complete, short and points to a real scroll screen",()=>{
  const ids=new Set();
- for(const subject of ["constitution","contract"])for(const q of G[subject]){
+ for(const subject of SUBJECTS)for(const q of G[subject]){
   assert.ok(!ids.has(q.id),q.id);ids.add(q.id);
   assert.ok(q.unit>=1&&q.unit<=5,q.id);
   assert.ok(q.facts&&words(q.facts)<=70,q.id+" facts");
@@ -35,7 +35,7 @@ test("each guided problem is complete, short and points to a real scroll screen"
 });
 
 test("paper dates match the KSLU paper analysis",()=>{
- for(const subject of ["constitution","contract"]){
+for(const subject of SUBJECTS){
   const real=analysis.problems[subject].map(p=>p.sessions.join(",")).sort();
   const mine=G[subject].map(q=>q.sessions.join(",")).sort();
   assert.equal(mine.join("|"),real.join("|"),subject);
@@ -44,7 +44,7 @@ test("paper dates match the KSLU paper analysis",()=>{
 
 test("guided data loads before the practice view and is cached",()=>{
  const html=fs.readFileSync("index.html","utf8"),sw=fs.readFileSync("sw.js","utf8");
- assert.ok(html.indexOf("guided-problems-data.js?v=102")>0);
- assert.ok(html.indexOf("guided-problems-data.js?v=102")<html.indexOf("case-practice-view.js?v=102"));
- assert.ok(sw.includes("./guided-problems-data.js?v=102"));
+ assert.ok(html.indexOf("guided-problems-data.js?v=103")>0);
+ assert.ok(html.indexOf("guided-problems-data.js?v=103")<html.indexOf("case-practice-view.js?v=102"));
+ assert.ok(sw.includes("./guided-problems-data.js?v=103"));
 });

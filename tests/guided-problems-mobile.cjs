@@ -70,6 +70,45 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    assert.deepEqual(errors,[]);
    await ctx.close();
   }
-  console.log("Guided problems mobile checks passed at 320 and 390px: steps unlock in order, scroll recap returns with the answer intact, IDs only are saved");
+  /* v103: every subject has guided problems; check the first and last problem's scroll recap in each. */
+  {
+   const ctx=await browser.newContext({viewport:{width:360,height:740},hasTouch:true,isMobile:true,serviceWorkers:"block"});
+   await markScrollsSeen(ctx,[]);
+   const page=await ctx.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
+   for(const subject of ["torts","hindu","bns"]){
+    let n=0;const open=()=>page.goto(base+"?course="+subject+"&r="+(n++)+"#practice");
+    await open();
+    const pr=page.locator("#practice-root");
+    const list=await page.evaluate(s=>window.LawGuidedProblems[s],subject);
+    await pr.getByRole("button",{name:/Start guided problems/}).tap();
+    for(const idx of [0,list.length-1]){
+     if(idx>0){
+      /* jump straight to the last problem by finishing earlier ones' steps is slow; use Next after checking */
+      for(let k=0;k<idx;k++){
+       const q=list[k],st=pr.locator(".cp-gp-step");
+       await st.nth(0).getByRole("button",{name:q.units[q.unitA]}).tap();
+       await st.nth(1).getByRole("button",{name:q.turn.o[q.turn.a]}).tap();
+       await st.nth(3).locator("textarea").fill("Issue, rule, application and conclusion written here for practice only.");
+       await st.nth(3).getByRole("button",{name:/Check my answer/}).tap();
+       await pr.locator(".cp-model").getByRole("button",{name:/Next problem|Finish/}).tap();
+      }
+     }
+     const q=list[idx],st=pr.locator(".cp-gp-step");
+     assert.match(await pr.locator(".cp-facts").innerText(),new RegExp(q.facts.slice(0,20).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")));
+     await st.nth(0).getByRole("button",{name:q.units[q.unitA]}).tap();
+     await st.nth(1).getByRole("button",{name:q.turn.o[q.turn.a]}).tap();
+     await st.nth(2).getByRole("button",{name:/Recap this in the lesson scroll/}).tap();
+     await page.getByRole("button",{name:"Close scroll"}).waitFor({state:"visible"});
+     await page.getByRole("button",{name:"Close scroll"}).tap();
+     assert.equal(await st.nth(3).isVisible(),true,subject+" back on the problem");
+     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
+     assert.ok(overflow<=1,subject+" overflow "+overflow);
+     if(idx===0&&list.length>1){await open();await pr.getByRole("button",{name:/Start guided problems/}).tap();}
+    }
+   }
+   assert.deepEqual(errors,[]);
+   await ctx.close();
+  }
+  console.log("Guided problems mobile checks passed at 320 and 390px: steps unlock in order, scroll recap returns with the answer intact, IDs only are saved; Torts, Family Law and BNS guided problems open their scrolls");
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

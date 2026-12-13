@@ -1,5 +1,5 @@
 /* Network-first application worker: keep user data in localStorage, never cache stale navigations. */
-const CACHE = "law-learning-v102";
+const CACHE = "law-learning-v103";
 const ASSETS = [
   "./",
   "./index.html",
@@ -43,7 +43,7 @@ const ASSETS = [
   "./case-practice-core.js?v=54",
   "./case-transfer-data.js?v=52",
   "./case-transfer-core.js?v=52",
-  "./guided-problems-data.js?v=102",
+  "./guided-problems-data.js?v=103",
   "./guided-problems-core.js?v=102",
   "./case-practice-view.js?v=102",
   "./legal-accuracy-data.js?v=46",
@@ -78,7 +78,7 @@ const ASSETS = [
   "./torts-path-game.js?v=101",
   "./lesson-scroll-torts.js?v=86",
   "./lesson-scroll-torts-2.js?v=93",
-  "./lesson-scroll-bns.js?v=87",
+  "./lesson-scroll-bns.js?v=103",
   "./lesson-scroll-bns-2.js?v=99",
   "./lesson-scroll-bns-3.js?v=100",
   "./lesson-scroll-constitution.js?v=96",
@@ -86,7 +86,7 @@ const ASSETS = [
   "./lesson-scroll-constitution-3.js?v=97",
   "./lesson-scroll-constitution-4.js?v=98",
   "./lesson-scroll-contract.js?v=92",
-  "./lesson-scroll-family.js?v=93",
+  "./lesson-scroll-family.js?v=103",
   "./lesson-scroll-gaps.js?v=101",
   "./case-scroll-torts.js?v=93",
   "./case-scroll-torts-2.js?v=86",

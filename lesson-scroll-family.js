@@ -161,7 +161,8 @@ f2l3:{title:"Maintenance and dowry",cards:[
   ["She may live apart and still get maintenance if the husband…","Deserted her, was cruel, has another wife or a concubine at home, converted, or for any other justifiable cause."]]},
  {k:"reveal",h:"Others who can claim under HAMA",hint:"Tap each",items:[
   ["Children and aged parents (s.20)","A Hindu must maintain his minor children and aged, infirm parents."],
-  ["Dependants (s.21–22)","Heirs who take the estate must maintain the deceased's dependants."]]},
+  ["Dependants (s.21–22)","Heirs who take the estate must maintain the deceased's dependants."],
+  ["Widowed daughter-in-law (s.19)","Her father-in-law must maintain her only if she cannot maintain herself from her own property, her husband's or parents' estate, or her children."]]},
  {k:"compare",h:"HMA vs HAMA",cols:["HMA ss.24–25","HAMA s.18"],rows:[
   ["Needs a pending case?","Yes","No"],
   ["Who claims","Either spouse","Wife (and others in ss.20–22)"]]},
@@ -222,6 +223,9 @@ f3l2:{title:"Guardianship and adoption",cards:[
   ["Testamentary","Appointed by a parent's will (s.9)."],
   ["Court-appointed","Appointed by the court."],
   ["De facto","Looks after the child without legal authority — cannot deal with the minor's property (s.11)."]]},
+ {k:"reveal",h:"Guardian's power over property (s.8)",hint:"Tap each",items:[
+  ["Needs court permission","To sell, mortgage, gift or exchange the minor's immovable property, or lease it for over 5 years or beyond majority (s.8(2))."],
+  ["Without permission","The deal is voidable at the minor's option (s.8(3))."]]},
  {k:"big",e:"👶",h:"Under five",p:["Custody of a child under 5 is ordinarily with the mother (s.6)."]},
  {k:"casecard",id:"githa",line:"The RBI said only the father could act for the child. The mother challenged it."},
  {k:"big",e:"❤️",h:"The most important rule (s.13)",p:["The welfare of the minor is the paramount consideration."]},

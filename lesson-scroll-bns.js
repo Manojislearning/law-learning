@@ -229,6 +229,10 @@ b2l3:{title:"Consent, threats, trifles",cards:[
   ["Misconception of fact","Given under a wrong belief, known to the other person."],
   ["Unsound mind or intoxication","He cannot understand what he agrees to."],
   ["A child under 12","Too young to give valid consent."]]},
+ {k:"reveal",h:"Good faith for someone's benefit (ss.26, 30, 31)",hint:"Tap each",items:[
+  ["s.26 (IPC 88) — with consent","Harm not intended to cause death, done in good faith for a person's benefit with consent — e.g. a risky operation."],
+  ["s.30 (IPC 92) — without consent","When consent cannot be taken in time — e.g. firing at a tiger carrying a man away, knowing the shot may hit him."],
+  ["s.31 (IPC 93) — honest words","A doctor honestly telling a patient he cannot live commits no offence, even if the shock kills him."]]},
  {k:"chapter",n:"Part 2",h:"Threats (s.32; IPC s.94)"},
  {k:"word",w:"Duress",say:"dyoo-RESS",parts:[["durus","Latin: hard"]],means:"Being forced to act by a threat.",hook:"DURESS = under 'hard' pressure."},
  {k:"compare",h:"When does a threat excuse you?",cols:["Excused","Never excused"],rows:[
