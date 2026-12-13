@@ -1,3 +1,8 @@
+## Version 104 — "How to think" for every guided problem
+
+- Each of the 42 guided problems has a **🧠 Show me how to think** button: a 7-step think-aloud — read the last line, mark the key facts, find the unit, recall the rule, spot the turning point, apply, give a verdict.
+- After checking an answer, the walkthrough appears again above the model IRAC answer, followed by **📚 Recap — back to your notes**: the lesson's path notes, the scroll opened at the right screen, and the KSLU syllabus unit text.
+
 ## Version 103 — Guided problems for all five subjects (Stage 11b)
 
 - **Guided problems** now cover every repeat KSLU problem pattern: Torts (11), Family Law (6) and BNS (5), added to Constitution (8) and Contract (12) — 42 in all, each with the paper dates it was asked.

@@ -5,6 +5,7 @@ import vm from "node:vm";
 
 const ctx={window:{}};
 vm.runInNewContext(fs.readFileSync("guided-problems-data.js","utf8"),ctx);
+vm.runInNewContext(fs.readFileSync("guided-thinking-data.js","utf8"),ctx);
 for(const f of fs.readdirSync(".").filter(f=>/^lesson-scroll-.*\.js$/.test(f)&&f!=="lesson-scroll.js"))vm.runInNewContext(fs.readFileSync(f,"utf8"),ctx);
 const G=ctx.window.LawGuidedProblems,S=ctx.window.LESSON_SCROLLS;
 const analysis=(()=>{const s=fs.readFileSync("kslu-paper-analysis.js","utf8");return JSON.parse(s.slice(s.indexOf("{"),s.lastIndexOf("}")+1));})();
@@ -44,7 +45,22 @@ for(const subject of SUBJECTS){
 
 test("guided data loads before the practice view and is cached",()=>{
  const html=fs.readFileSync("index.html","utf8"),sw=fs.readFileSync("sw.js","utf8");
- assert.ok(html.indexOf("guided-problems-data.js?v=103")>0);
- assert.ok(html.indexOf("guided-problems-data.js?v=103")<html.indexOf("case-practice-view.js?v=102"));
- assert.ok(sw.includes("./guided-problems-data.js?v=103"));
+ assert.ok(html.indexOf("guided-problems-data.js?v=104")>0);
+ assert.ok(html.indexOf("guided-problems-data.js?v=104")<html.indexOf("case-practice-view.js?v=104"));
+ assert.ok(sw.includes("./guided-problems-data.js?v=104"));
+});
+
+test("every guided problem has a how-to-think walkthrough",()=>{
+ const T=ctx.window.LawGuidedThinking;
+ const all=SUBJECTS.flatMap(s=>G[s].map(q=>q.id));
+ assert.equal(Object.keys(T).length,all.length);
+ for(const id of all){
+  const t=T[id];assert.ok(t,id);
+  assert.ok(t.frame&&words(t.frame)<=35,id+" frame");
+  assert.ok(Array.isArray(t.facts)&&t.facts.length>=2&&t.facts.length<=5,id+" facts");
+  assert.ok(t.apply&&words(t.apply)<=60,id+" apply");
+ }
+ const html=fs.readFileSync("index.html","utf8"),sw=fs.readFileSync("sw.js","utf8");
+ assert.ok(html.indexOf("guided-thinking-data.js?v=104")>0&&html.indexOf("guided-thinking-data.js?v=104")<html.indexOf("case-practice-view.js?v=104"));
+ assert.ok(sw.includes("./guided-thinking-data.js?v=104"));
 });

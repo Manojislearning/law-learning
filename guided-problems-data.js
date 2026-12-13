@@ -201,7 +201,7 @@ contract:[
    conclusion:"Hence the contract is void by frustration, and Mohan can recover his advance under s.65."},
   check:["I named s.56 and frustration.","I checked 'after the contract' and 'no fault'.","I added s.65 for the advance.","I named a case."]},
 
- {id:"g-ctr-fruit",unit:3,sessions:["2025-06", "2025-02", "2023-10", "2023-04"],
+ {id:"g-ctr-fruit",unit:3,kslu:4,sessions:["2025-06", "2025-02", "2023-10", "2023-04"],
   facts:"A fruit seller leaves a bag of mangoes at B's house by mistake. B knows he did not order them, but eats them anyway. The seller asks for payment.",
   ask:"Must B pay?",
   units:u(CTR_UNITS,[2,0,1]),unitA:0,unitWhy:"Quasi-contracts (ss.68–72) — Units III–IV.",
@@ -227,7 +227,7 @@ contract:[
    conclusion:"Hence the shop cannot recover the price, but may recover the laptop through restitution."},
   check:["I said a minor's agreement is void.","I said there is no estoppel against a minor.","I mentioned restitution.","I named Mohori Bibee."]},
 
- {id:"g-ctr-necessaries",unit:3,sessions:["2026-01", "2025-02"],
+ {id:"g-ctr-necessaries",unit:3,kslu:4,sessions:["2026-01", "2025-02"],
   facts:"A shopkeeper supplies food and clothes to the wife and children of Gopal, a person of unsound mind. Gopal owns some property. The shopkeeper asks to be paid.",
   ask:"Can the shopkeeper recover the price?",
   units:u(CTR_UNITS,[2,1,0]),unitA:0,unitWhy:"s.68 sits in the quasi-contract chapter — Units III–IV — though it links to capacity (Unit II).",

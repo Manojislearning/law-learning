@@ -25,6 +25,13 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    assert.match(await pr.locator("h2").first().innerText(),/Read the problem/);
    const steps=pr.locator(".cp-gp-step");
    assert.equal(await steps.count(),4);
+   /* v104: "Show me how to think" reveals the 7-step walkthrough at the top. */
+   const think=pr.locator(".cp-gp-think").first();
+   assert.equal(await think.isVisible(),false);
+   await pr.getByRole("button",{name:/Show me how to think/}).tap();
+   assert.equal(await think.isVisible(),true);
+   assert.equal(await think.locator(".cp-gp-steps > li").count(),7);
+   assert.match(await think.innerText(),/Read the last line first[\s\S]*Give a clear verdict/);
    assert.equal(await steps.nth(1).isVisible(),false,"turning point hidden until the unit is spotted");
    /* A wrong unit does not unlock the next step. */
    const wrongUnit=q.units.find((_,i)=>i!==q.unitA);
@@ -60,6 +67,17 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    assert.equal(await model.isVisible(),true);
    assert.match(await model.innerText(),/Conclusion/);
    assert.ok((await model.locator(".cp-rubric label").count())>=4);
+   /* Recap box: lesson notes, scroll link and KSLU syllabus unit. */
+   const recap=model.locator(".cp-gp-recap");
+   const notes=recap.locator("details").first();
+   assert.match(await notes.locator("summary").innerText(),/Lesson notes:/);
+   await notes.locator("summary").tap();
+   assert.ok((await notes.locator("li").count())>=3,"lesson notes listed");
+   const syl=recap.locator("details").nth(1);
+   assert.match(await syl.locator("summary").innerText(),/KSLU syllabus: Unit II/);
+   await recap.getByRole("button",{name:/Open the scroll at/}).tap();
+   await page.getByRole("button",{name:"Close scroll"}).tap();
+   assert.equal(await model.isVisible(),true,"back on the answer after the scroll");
    assert.equal(await page.evaluate(()=>!!window.LawGuidedStore.done()["g-con-airhostess"]),true,"progress saved by ID");
    assert.equal(await page.evaluate(()=>Object.keys(localStorage).some(k=>{const v=localStorage.getItem(k)||"";return v.includes("two retirement rules")||v.includes("pregnancy rule arbitrary");})),false,"essay text never stored");
    /* No sideways scrolling. */
@@ -109,6 +127,6 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    assert.deepEqual(errors,[]);
    await ctx.close();
   }
-  console.log("Guided problems mobile checks passed at 320 and 390px: steps unlock in order, scroll recap returns with the answer intact, IDs only are saved; Torts, Family Law and BNS guided problems open their scrolls");
+  console.log("Guided problems mobile checks passed at 320 and 390px: steps unlock in order, scroll recap returns with the answer intact, IDs only are saved; think walkthrough and recap links work; Torts, Family Law and BNS guided problems open their scrolls");
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exit(1);});
