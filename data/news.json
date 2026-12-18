@@ -1,7 +1,18 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-17T22:16:17Z",
+  "generatedAt": "2026-12-18T05:38:34Z",
   "items": [
+    {
+      "id": "5de44700e101cda0",
+      "title": "Allahabad High Court stays ₹703.66 crore GST demand against Paytm's First Games",
+      "url": "https://legal.economictimes.indiatimes.com/news/litigation/allahabad-high-court-stays-703-66-crore-gst-demand-against-paytms-first-games/136838301",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-18T03:14:37Z",
+      "category": "Latest",
+      "priority": 1,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136838301,imgsize-39116,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/allahabad-high-court-stays-703-66-crore-gst-demand-against-paytms-first-games.jpg",
+      "brief": "Paytm disclosed the development in a regulatory filing dated December 17, stating that First Games had informed it that the High Court had granted…"
+    },
     {
       "id": "477cee5a56d2820e",
       "title": "AI adoption, board access reshape chief legal officers' role, Survey finds",
@@ -91,17 +102,6 @@
       "brief": "The case that outlasted the original litigants was resolved on Saturday after both sides submitted a compromise agreement before the National Lok Adalat."
     },
     {
-      "id": "c0606041f4d5ad57",
-      "title": "Manipur HC judge stresses need for technology-enabled, future-ready judiciary",
-      "url": "https://legal.economictimes.indiatimes.com/news/litigation/manipur-hc-judge-stresses-need-for-technology-enabled-future-ready-judiciary/136706313",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-13T17:09:27Z",
-      "category": "Latest",
-      "priority": 1,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136706313,imgsize-111711,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/manipur-hc-judge-stresses-need-for-technology-enabled-future-ready-judiciary.jpg",
-      "brief": "Manipur High Court judge Justice A. Bimol Singh on Sunday stressed the need to build a technologically empowered, legally informed and constitutionally anchored judiciary…"
-    },
-    {
       "id": "76164aaf64ea2bd8",
       "title": "CJI inaugurates Nyaya Sadan, calls for fair and responsible state litigation",
       "url": "https://legal.economictimes.indiatimes.com/news/law-policy/cji-inaugurates-nyaya-sadan-calls-for-fair-and-responsible-state-litigation/136706280",
@@ -111,17 +111,6 @@
       "priority": 0,
       "image": "https://etimg.etb2bimg.com/thumb/msid-136706280,imgsize-119781,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/cji-inaugurates-nyaya-sadan-calls-for-fair-and-responsible-state-litigation.jpg",
       "brief": "Chief Justice of India (CJI) Surya Kant on Sunday called upon the Odisha government to adopt a fair and responsible approach to litigation, saying…"
-    },
-    {
-      "id": "7ddb8fde8d2a987d",
-      "title": "Liberty granted by Supreme Court to reapproach NCLAT cannot extend IBC appeal limitation period",
-      "url": "https://legal.economictimes.indiatimes.com/news/litigation/liberty-granted-by-supreme-court-to-reapproach-nclat-cannot-extend-ibc-appeal-limitation-period/136706132",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-13T17:04:26Z",
-      "category": "Supreme Court",
-      "priority": 1,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136706132,imgsize-207338,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/liberty-granted-by-supreme-court-to-reapproach-nclat-cannot-extend-ibc-appeal-limitation-period.jpg",
-      "brief": "While dismissing a plea by Sumiran Foods Pvt Ltd and its five directors to restore their time-barred appeal, a two-member Principal Bench of NCLAT…"
     },
     {
       "id": "fa629d599b3b7ac8",
@@ -155,17 +144,6 @@
       "priority": 0,
       "image": "https://etimg.etb2bimg.com/thumb/msid-136621914,imgsize-91194,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/west-bengals-ease-of-doing-business-push-puts-land-rights-investor-certainty-in-focus.jpg",
       "brief": "The West Bengal Legislative Assembly has passed a series of Bills aimed at reducing regulatory hurdles for businesses"
-    },
-    {
-      "id": "fa4bb0730a7d07e6",
-      "title": "AI is top challenge for law firms in 2027, new report says​",
-      "url": "https://legal.economictimes.indiatimes.com/news/international/ai-is-top-challenge-for-law-firms-in-2027-new-report-says/136641617",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-11T03:25:35Z",
-      "category": "Latest",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136641617,imgsize-57324,width-1200,height=627,overlay-etlegal,resizemode-75/international/ai-is-top-challenge-for-law-firms-in-2027-new-report-says.jpg",
-      "brief": "One of the biggest impacts could be to so-called attorney leverage - the ratio of junior lawyers to more experienced timekeepers and partners."
     }
   ]
 }
