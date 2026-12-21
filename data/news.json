@@ -1,7 +1,18 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-20T21:46:33Z",
+  "generatedAt": "2026-12-21T05:55:17Z",
   "items": [
+    {
+      "id": "80db23f572dafa83",
+      "title": "Winter Session of Parliament to commence today; GST Bills, trade pacts likely to dominate proceedings",
+      "url": "https://legal.economictimes.indiatimes.com/news/law-policy/winter-session-of-parliament-to-commence-today-gst-bills-trade-pacts-likely-to-dominate-proceedings/136909235",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-21T03:03:46Z",
+      "category": "Legislation",
+      "priority": 1,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136909235,imgsize-481430,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/winter-session-of-parliament-to-commence-today-gst-bills-trade-pacts-likely-to-dominate-proceedings.jpg",
+      "brief": "The Winter Session of Parliament will commence on Monday and continue until December 30, with the government and Opposition set for a potentially stormy…"
+    },
     {
       "id": "9419973fcf7d4318",
       "title": "Karur Vysya Bank wins appeal against Rs 160 crore income tax demand",
@@ -23,17 +34,6 @@
       "priority": 0,
       "image": "https://etimg.etb2bimg.com/thumb/msid-136867209,imgsize-1922795,width-1200,height=627,overlay-etlegal,resizemode-75/international/us-court-seeks-original-expert-reports-in-openai-copyright-case.jpg",
       "brief": "In an order dated December 18, US District Judge Sidney H Stein of the Southern District of New York said the court was unable…"
-    },
-    {
-      "id": "359301b096f0e0da",
-      "title": "Apple asks US court to dismiss OpenAI's counterclaims in escalating trade secrets dispute",
-      "url": "https://legal.economictimes.indiatimes.com/news/international/apple-asks-us-court-to-dismiss-openais-counterclaims-in-escalating-trade-secrets-dispute/136867071",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-19T02:17:31Z",
-      "category": "Latest",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136867071,imgsize-490416,width-1200,height=627,overlay-etlegal,resizemode-75/international/apple-asks-us-court-to-dismiss-openais-counterclaims-in-escalating-trade-secrets-dispute.jpg",
-      "brief": "Apple says OpenAI has failed to substantiate allegations of trade secret misappropriation, supplier contract interference and employee privacy violations; seeks dismissal without leave to…"
     },
     {
       "id": "5de44700e101cda0",
@@ -78,6 +78,17 @@
       "priority": 0,
       "image": "https://etimg.etb2bimg.com/thumb/msid-136736984,imgsize-118572,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/delhi-govt-sets-deadline-for-99-public-services-under-time-bound-delivery-act.jpg",
       "brief": "According to the notification, the deadlines for these services vary from one to 82 days, with the government directive also specifying the designated officer…"
+    },
+    {
+      "id": "8f82cad7dfde5291",
+      "title": "Law firms must move beyond domestic markets to stay competitive",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/law-firms-must-move-beyond-domestic-markets-to-stay-competitive/136728593",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-14T12:46:12Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136728593,imgsize-2286762,width-1200,height=627,overlay-etlegal,resizemode-75/international/law-firms-must-move-beyond-domestic-markets-to-stay-competitive.jpg",
+      "brief": "The cross-border merger specialist, who advised on the Ashurst–Perkins Coie combination, says the retreat from international markets, lack of strategic vision and failure to…"
     },
     {
       "id": "916bbb37d4e0be33",
