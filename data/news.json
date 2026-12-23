@@ -1,7 +1,73 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-23T14:04:16Z",
+  "generatedAt": "2026-12-23T23:16:13Z",
   "items": [
+    {
+      "id": "c17e02451c3a89f3",
+      "title": "GST law changes to reduce disputes, arrest power removal to earn taxpayer trust: Sitharaman in LS",
+      "url": "https://legal.economictimes.indiatimes.com/news/law-policy/gst-law-changes-to-reduce-disputes-arrest-power-removal-to-earn-taxpayer-trust-sitharaman-in-ls/136989006",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-23T15:25:16Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136989006,imgsize-310037,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/gst-law-changes-to-reduce-disputes-arrest-power-removal-to-earn-taxpayer-trust-sitharaman-in-ls.jpg",
+      "brief": "The changes in law will reduce dispute; bring certainty in process, and ensure ease of doing business, she added."
+    },
+    {
+      "id": "6fddee32a1dae3aa",
+      "title": "IIFL Finance says court stays proceedings over US$1 billion penalty",
+      "url": "https://legal.economictimes.indiatimes.com/news/corporate-business/iifl-finance-says-court-stays-proceedings-over-us1-billion-penalty/136988964",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-23T15:23:31Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136988964,imgsize-3200376,width-1200,height=627,overlay-etlegal,resizemode-75/corporate-business/iifl-finance-says-court-stays-proceedings-over-us1-billion-penalty.jpg",
+      "brief": "IIFL Finance said on Wednesday that an Indian court has stayed proceedings over a proposed 92.92 billion rupee ($1 billion) penalty against the company."
+    },
+    {
+      "id": "60016b7236d14d1b",
+      "title": "AI copyright battles head into 2027 with key court rulings looming",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/ai-copyright-battles-head-into-2027-with-key-court-rulings-looming/136988888",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-23T15:21:34Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136988888,imgsize-2107813,width-1200,height=627,overlay-etlegal,resizemode-75/international/ai-copyright-battles-head-into-2027-with-key-court-rulings-looming.jpg",
+      "brief": "The cases largely turn on one question: Does using copyrighted material to train AI systems qualify as fair use?"
+    },
+    {
+      "id": "d12ea84c11f96547",
+      "title": "Bollywood actor Madhuri Dixit urges Delhi HC to protect personality rights",
+      "url": "https://legal.economictimes.indiatimes.com/news/litigation/bollywood-actor-madhuri-dixit-urges-delhi-hc-to-protect-personality-rights/136988847",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-23T15:19:31Z",
+      "category": "Latest",
+      "priority": 1,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136988847,imgsize-338100,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/bollywood-actor-madhuri-dixit-urges-delhi-hc-to-protect-personality-rights.jpg",
+      "brief": "Justice Vikas Mahajan, before whom the matter came up for hearing, listed it for January 7 as the counsel for META Platforms submitted that…"
+    },
+    {
+      "id": "a0495b1acd38983e",
+      "title": "Meta smart glasses could face Dutch ban over privacy backlash",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/meta-smart-glasses-could-face-dutch-ban-over-privacy-backlash/136988763",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-23T15:16:28Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136988763,imgsize-2400501,width-1200,height=627,overlay-etlegal,resizemode-75/international/meta-smart-glasses-could-face-dutch-ban-over-privacy-backlash.jpg",
+      "brief": "Meta will learn on Thursday if it can continue to sell its smart glasses in the Netherlands, where it faces a challenge from digital…"
+    },
+    {
+      "id": "f3017815bc5cf425",
+      "title": "Ex-Reliance Anil Ambani Group MD's arrest in PMLA case illegal, says Delhi court",
+      "url": "https://legal.economictimes.indiatimes.com/news/litigation/ex-reliance-anil-ambani-group-mds-arrest-in-pmla-case-illegal-says-delhi-court/136988702",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-23T15:15:14Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-136988702,imgsize-39574,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/ex-reliance-anil-ambani-group-mds-arrest-in-pmla-case-illegal-says-delhi-court.jpg",
+      "brief": "Section 48 of the Bharatiya Nagarik Suraksha Sanhita (BNSS) requires the arresting officer to inform a relative, friend or nominated person about the arrest."
+    },
     {
       "id": "84886e5f613cc154",
       "title": "Economic Laws Practice signs pact with South Korea’s Barun Law for cross-border legal services",
