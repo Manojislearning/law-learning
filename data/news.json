@@ -1,7 +1,40 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-24T18:58:10Z",
+  "generatedAt": "2026-12-25T06:30:14Z",
   "items": [
+    {
+      "id": "c6e19ba38202abb3",
+      "title": "FTX lawyer denies AI use, says co-counsel prepared disputed court filing",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/ftx-lawyer-denies-ai-use-says-co-counsel-prepared-disputed-court-filing/137031486",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-25T03:01:29Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137031486,imgsize-11148,width-1200,height=627,overlay-etlegal,resizemode-75/international/ftx-lawyer-denies-ai-use-says-co-counsel-prepared-disputed-court-filing.jpg",
+      "brief": "The certification was submitted in response to the court's December 7 order granting preliminary approval of the settlement in Lucky D. et al. v.…"
+    },
+    {
+      "id": "0227edf0d38a86a3",
+      "title": "Lawyer admits using AI-generated citations in FTX litigation",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/lawyer-admits-using-ai-generated-citations-in-ftx-litigation/137031402",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-25T02:55:18Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137031402,imgsize-11148,width-1200,height=627,overlay-etlegal,resizemode-75/international/lawyer-admits-using-ai-generated-citations-in-ftx-litigation.jpg",
+      "brief": "The filing identified five incorrect citations. Two could not be verified, while three referred to genuine judicial decisions that did not support the legal…"
+    },
+    {
+      "id": "a100cf9f7d6a7877",
+      "title": "Lok Sabha passes three GST amendment bills to ease compliance, reduce litigation as India expands global market access",
+      "url": "https://legal.economictimes.indiatimes.com/news/law-policy/lok-sabha-passes-three-gst-amendment-bills-to-ease-compliance-reduce-litigation-as-india-expands-global-market-access/137031224",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-25T02:45:48Z",
+      "category": "Legislation",
+      "priority": 1,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137031224,imgsize-347138,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/lok-sabha-passes-three-gst-amendment-bills-to-ease-compliance-reduce-litigation-as-india-expands-global-market-access.jpg",
+      "brief": "Amid India's expanding global market access through recent trade agreements with Canada, the United States and the European Union, the Lok Sabha on Thursday…"
+    },
     {
       "id": "c17e02451c3a89f3",
       "title": "GST law changes to reduce disputes, arrest power removal to earn taxpayer trust: Sitharaman in LS",
@@ -100,28 +133,6 @@
       "priority": 1,
       "image": "https://etimg.etb2bimg.com/thumb/msid-136838301,imgsize-39116,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/allahabad-high-court-stays-703-66-crore-gst-demand-against-paytms-first-games.jpg",
       "brief": "Paytm disclosed the development in a regulatory filing dated December 17, stating that First Games had informed it that the High Court had granted…"
-    },
-    {
-      "id": "76164aaf64ea2bd8",
-      "title": "CJI inaugurates Nyaya Sadan, calls for fair and responsible state litigation",
-      "url": "https://legal.economictimes.indiatimes.com/news/law-policy/cji-inaugurates-nyaya-sadan-calls-for-fair-and-responsible-state-litigation/136706280",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-13T17:07:51Z",
-      "category": "Supreme Court",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136706280,imgsize-119781,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/cji-inaugurates-nyaya-sadan-calls-for-fair-and-responsible-state-litigation.jpg",
-      "brief": "Chief Justice of India (CJI) Surya Kant on Sunday called upon the Odisha government to adopt a fair and responsible approach to litigation, saying…"
-    },
-    {
-      "id": "fa629d599b3b7ac8",
-      "title": "AI cannot replace human judgment and integrity in legal profession: CJI",
-      "url": "https://legal.economictimes.indiatimes.com/news/law-policy/ai-cannot-replace-human-judgment-and-integrity-in-legal-profession-cji/136683683",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-12T15:09:29Z",
-      "category": "Supreme Court",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136683683,imgsize-110542,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/ai-cannot-replace-human-judgment-and-integrity-in-legal-profession-cji.jpg",
-      "brief": "Virtually addressing the inaugural session of a two-day national conference titled 'Artificial Intelligence in Litigation: Issues and Challenges', jointly organised by the Supreme Court…"
     }
   ]
 }
