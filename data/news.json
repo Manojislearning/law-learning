@@ -1,7 +1,29 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-25T18:51:28Z",
+  "generatedAt": "2026-12-26T06:16:17Z",
   "items": [
+    {
+      "id": "27f5258a15c5565f",
+      "title": "Meta's Muse raises questions over data privacy, user consent and accountability",
+      "url": "https://legal.economictimes.indiatimes.com/news/corporate-business/metas-muse-raises-questions-over-data-privacy-user-consent-and-accountability/137053795",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-26T05:00:56Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137053795,imgsize-14776,width-1200,height=627,overlay-etlegal,resizemode-75/corporate-business/metas-muse-raises-questions-over-data-privacy-user-consent-and-accountability.jpg",
+      "brief": "Lawyers say India has no mandatory pre-launch clearance framework for general-purpose AI agents, but warn that consent to connect applications cannot be treated as…"
+    },
+    {
+      "id": "35b29c71720d21fa",
+      "title": "Apple, OpenAI clash over scope of trade secret discovery in California court",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/apple-openai-clash-over-scope-of-trade-secret-discovery-in-california-court/137053362",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-26T04:18:13Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137053362,imgsize-490416,width-1200,height=627,overlay-etlegal,resizemode-75/international/apple-openai-clash-over-scope-of-trade-secret-discovery-in-california-court.jpg",
+      "brief": "In a joint position statement filed on December 23, 2026, before the US District Court for the Northern District of California, Apple alleged that…"
+    },
     {
       "id": "c6e19ba38202abb3",
       "title": "FTX lawyer denies AI use, says co-counsel prepared disputed court filing",
