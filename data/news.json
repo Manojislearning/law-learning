@@ -1,7 +1,18 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-26T22:05:53Z",
+  "generatedAt": "2026-12-27T06:02:52Z",
   "items": [
+    {
+      "id": "fce1febd397bfa3d",
+      "title": "Law firms embrace AI-powered shared workspaces for client collaboration",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/law-firms-embrace-ai-powered-shared-workspaces-for-client-collaboration/137074389",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-27T03:31:08Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137074389,imgsize-41752,width-1200,height=627,overlay-etlegal,resizemode-75/international/law-firms-embrace-ai-powered-shared-workspaces-for-client-collaboration.jpg",
+      "brief": "Harvey's Gabe Pereyra says over 3,000 organisations have created 45,000 collaborative spaces, with the platform targeting complex multi-party professional services assignments"
+    },
     {
       "id": "27f5258a15c5565f",
       "title": "Meta's Muse raises questions over data privacy, user consent and accountability",
