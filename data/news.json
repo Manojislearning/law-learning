@@ -1,7 +1,18 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-27T13:40:03Z",
+  "generatedAt": "2026-12-27T22:28:49Z",
   "items": [
+    {
+      "id": "3d5f062f0ff14d51",
+      "title": "Supreme Court's significant judgments and interventions in 2026",
+      "url": "https://legal.economictimes.indiatimes.com/news/litigation/supreme-courts-significant-judgments-and-interventions-in-2026/137086012",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-27T15:58:29Z",
+      "category": "Supreme Court",
+      "priority": 1,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137086012,imgsize-9778476,width-1200,height=627,overlay-etlegal,resizemode-75/litigation/supreme-courts-significant-judgments-and-interventions-in-2026.jpg",
+      "brief": "From electoral reforms and the use of Artificial Intelligence (AI) in judicial proceedings to religious freedom, gender equality, public health, and constitutional safeguards, the…"
+    },
     {
       "id": "fce1febd397bfa3d",
       "title": "Law firms embrace AI-powered shared workspaces for client collaboration",
@@ -45,17 +56,6 @@
       "priority": 0,
       "image": "https://etimg.etb2bimg.com/thumb/msid-137031486,imgsize-11148,width-1200,height=627,overlay-etlegal,resizemode-75/international/ftx-lawyer-denies-ai-use-says-co-counsel-prepared-disputed-court-filing.jpg",
       "brief": "The certification was submitted in response to the court's December 7 order granting preliminary approval of the settlement in Lucky D. et al. v.…"
-    },
-    {
-      "id": "0227edf0d38a86a3",
-      "title": "Lawyer admits using AI-generated citations in FTX litigation",
-      "url": "https://legal.economictimes.indiatimes.com/news/international/lawyer-admits-using-ai-generated-citations-in-ftx-litigation/137031402",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-25T02:55:18Z",
-      "category": "Latest",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-137031402,imgsize-11148,width-1200,height=627,overlay-etlegal,resizemode-75/international/lawyer-admits-using-ai-generated-citations-in-ftx-litigation.jpg",
-      "brief": "The filing identified five incorrect citations. Two could not be verified, while three referred to genuine judicial decisions that did not support the legal…"
     },
     {
       "id": "a100cf9f7d6a7877",
@@ -133,28 +133,6 @@
       "priority": 0,
       "image": "https://etimg.etb2bimg.com/thumb/msid-136973767,imgsize-59905,width-1200,height=627,overlay-etlegal,resizemode-75/corporate-business/economic-laws-practice-signs-pact-with-south-koreas-barun-law-for-cross-border-legal-services.jpg",
       "brief": "ELP is headquartered in Mumbai and has more than 300 professionals across seven offices in India. Established in 2001, the firm has practices spanning…"
-    },
-    {
-      "id": "e6c02b4d1318003c",
-      "title": "Tata Technologies receives ₹184.12 crore income tax demand for FY25, plans rectification and appeal",
-      "url": "https://legal.economictimes.indiatimes.com/news/corporate-business/tata-technologies-receives-184-12-crore-income-tax-demand-for-fy25-plans-rectification-and-appeal/136967693",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-23T02:57:32Z",
-      "category": "Latest",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136967693,imgsize-25544,width-1200,height=627,overlay-etlegal,resizemode-75/corporate-business/tata-technologies-receives-184-12-crore-income-tax-demand-for-fy25-plans-rectification-and-appeal.jpg",
-      "brief": "\"There is no immediate impact on the financials, operations or other activities of the Company on account of the said notice,\" the company said…"
-    },
-    {
-      "id": "80db23f572dafa83",
-      "title": "Winter Session of Parliament to commence today; GST Bills, trade pacts likely to dominate proceedings",
-      "url": "https://legal.economictimes.indiatimes.com/news/law-policy/winter-session-of-parliament-to-commence-today-gst-bills-trade-pacts-likely-to-dominate-proceedings/136909235",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-21T03:03:46Z",
-      "category": "Legislation",
-      "priority": 1,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136909235,imgsize-481430,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/winter-session-of-parliament-to-commence-today-gst-bills-trade-pacts-likely-to-dominate-proceedings.jpg",
-      "brief": "The Winter Session of Parliament will commence on Monday and continue until December 30, with the government and Opposition set for a potentially stormy…"
     },
     {
       "id": "5de44700e101cda0",
