@@ -1,7 +1,18 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-29T07:25:46Z",
+  "generatedAt": "2026-12-29T20:11:11Z",
   "items": [
+    {
+      "id": "ff39a2d47b77c693",
+      "title": "Moderna wins US appeal, avoids $1.3 billion payment in Arbutus patent settlement",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/moderna-wins-us-appeal-avoids-1-3-billion-payment-in-arbutus-patent-settlement/137151108",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-29T19:10:27Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137151108,imgsize-39574,width-1200,height=627,overlay-etlegal,resizemode-75/international/moderna-wins-us-appeal-avoids-1-3-billion-payment-in-arbutus-patent-settlement.jpg",
+      "brief": "The companies accused Moderna of using their lipid nanoparticle technology in its vaccines to transport messenger RNA into the human body."
+    },
     {
       "id": "0f4dbc6c92995213",
       "title": "Former OpenAI, Anthropic researchers detail effort to lower safety standards, court documents show",
@@ -122,17 +133,6 @@
       "priority": 1,
       "image": "https://etimg.etb2bimg.com/thumb/msid-137031224,imgsize-347138,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/lok-sabha-passes-three-gst-amendment-bills-to-ease-compliance-reduce-litigation-as-india-expands-global-market-access.jpg",
       "brief": "Amid India's expanding global market access through recent trade agreements with Canada, the United States and the European Union, the Lok Sabha on Thursday…"
-    },
-    {
-      "id": "60016b7236d14d1b",
-      "title": "AI copyright battles head into 2027 with key court rulings looming",
-      "url": "https://legal.economictimes.indiatimes.com/news/international/ai-copyright-battles-head-into-2027-with-key-court-rulings-looming/136988888",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-23T15:21:34Z",
-      "category": "Latest",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-136988888,imgsize-2107813,width-1200,height=627,overlay-etlegal,resizemode-75/international/ai-copyright-battles-head-into-2027-with-key-court-rulings-looming.jpg",
-      "brief": "The cases largely turn on one question: Does using copyrighted material to train AI systems qualify as fair use?"
     },
     {
       "id": "d12ea84c11f96547",
