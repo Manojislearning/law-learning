@@ -1,7 +1,18 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-29T20:11:11Z",
+  "generatedAt": "2026-12-30T06:51:55Z",
   "items": [
+    {
+      "id": "e9fce8374b1df5fb",
+      "title": "New York City backs Uber in insurance fraud case against law firms",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/new-york-city-backs-uber-in-insurance-fraud-case-against-law-firms/137159710",
+      "source": "ET LegalWorld",
+      "publishedAt": "2026-12-30T05:44:38Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137159710,imgsize-769355,width-1200,height=627,overlay-etlegal,resizemode-75/international/new-york-city-backs-uber-in-insurance-fraud-case-against-law-firms.jpg",
+      "brief": "New York City has sought to back Uber’s appeal against a lower court ruling dismissing its RICO claims over an alleged personal injury insurance…"
+    },
     {
       "id": "ff39a2d47b77c693",
       "title": "Moderna wins US appeal, avoids $1.3 billion payment in Arbutus patent settlement",
@@ -12,17 +23,6 @@
       "priority": 0,
       "image": "https://etimg.etb2bimg.com/thumb/msid-137151108,imgsize-39574,width-1200,height=627,overlay-etlegal,resizemode-75/international/moderna-wins-us-appeal-avoids-1-3-billion-payment-in-arbutus-patent-settlement.jpg",
       "brief": "The companies accused Moderna of using their lipid nanoparticle technology in its vaccines to transport messenger RNA into the human body."
-    },
-    {
-      "id": "0f4dbc6c92995213",
-      "title": "Former OpenAI, Anthropic researchers detail effort to lower safety standards, court documents show",
-      "url": "https://legal.economictimes.indiatimes.com/news/international/former-openai-anthropic-researchers-detail-effort-to-lower-safety-standards-court-documents-show/137117725",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-28T17:08:07Z",
-      "category": "Latest",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-137117725,imgsize-1647087,width-1200,height=627,overlay-etlegal,resizemode-75/international/former-openai-anthropic-researchers-detail-effort-to-lower-safety-standards-court-documents-show.jpg",
-      "brief": "That changed this month when a coalition of state attorneys general publicly filed a collection of sworn declarations that offered significantly more detail about…"
     },
     {
       "id": "d18c46c43e4db147",
@@ -100,17 +100,6 @@
       "priority": 0,
       "image": "https://etimg.etb2bimg.com/thumb/msid-137053795,imgsize-14776,width-1200,height=627,overlay-etlegal,resizemode-75/corporate-business/metas-muse-raises-questions-over-data-privacy-user-consent-and-accountability.jpg",
       "brief": "Lawyers say India has no mandatory pre-launch clearance framework for general-purpose AI agents, but warn that consent to connect applications cannot be treated as…"
-    },
-    {
-      "id": "35b29c71720d21fa",
-      "title": "Apple, OpenAI clash over scope of trade secret discovery in California court",
-      "url": "https://legal.economictimes.indiatimes.com/news/international/apple-openai-clash-over-scope-of-trade-secret-discovery-in-california-court/137053362",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-26T04:18:13Z",
-      "category": "Latest",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-137053362,imgsize-490416,width-1200,height=627,overlay-etlegal,resizemode-75/international/apple-openai-clash-over-scope-of-trade-secret-discovery-in-california-court.jpg",
-      "brief": "In a joint position statement filed on December 23, 2026, before the US District Court for the Northern District of California, Apple alleged that…"
     },
     {
       "id": "c6e19ba38202abb3",
