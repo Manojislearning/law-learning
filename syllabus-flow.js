@@ -26,6 +26,19 @@ if(location.hash==="#syllabus"&&["contract1-unit1","contract1-unit2","contract1-
 /* A direct link can open the source dashboard without five menu taps. */
 if(location.hash==="#syllabus"&&new URLSearchParams(location.search).get("sources")==="1")statePath=[{level:"source",value:true}];
 var otherSemesters={"2":["Constitutional Law – II","Contract – II","Labour Law – I","Property Law","Family Law – II: Mohammedan Law & Indian Succession Act","Kanoonu Kannada / Kannada Kali"],"3":["Jurisprudence","Labour Law – I","Law of Taxation","Criminal Law – II: Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023"],"4":["Public International Law","Optional I: Human Rights Law and Practice / Insurance Law","Optional II: Banking Law / Right to Information","Clinical I: Professional Ethics and Professional Accounting System","Clinical II: Alternative Dispute Resolution Systems"],"5":["Company Law","Civil Procedure Code and Limitation Act","Optional III: Intellectual Property Rights I / Penology & Victimology","Optional IV: Interpretation of Statutes and Principles of Legislation / Competition Law","Clinical III: Drafting, Pleading and Conveyance"],"6":["Bharatiya Sakshya Adhiniyam (BSA), 2023","Environmental Law","Optional V: Intellectual Property Rights II / White Collar Crimes","Optional VI: Land Law / Law relating to International Trade Economics","Clinical IV: Moot Court Exercise and Internship"]};
+/* Contract Act sections to know by number. Each row: section, name, simple meaning, story or case. */
+var contractSections=[
+ ["Section 2(h)","What a contract is","An agreement enforceable by law is a contract.","Learn this line word for word."],
+ ["Section 10","Essentials of a valid contract","Free consent, competent parties, lawful consideration, lawful object, and not declared void.","Mohori Bibee: a minor is not competent."],
+ ["Section 13","Consent","Both sides agree on the same thing in the same sense.","Same thing, same sense."],
+ ["Section 14","Free consent","Consent not caused by coercion, undue influence, fraud, misrepresentation or mistake.","Five things spoil consent."],
+ ["Section 15","Coercion","Getting consent by doing or threatening an act forbidden by the penal law, or by unlawfully holding property.","\u201cSign, or I will beat you.\u201d"],
+ ["Section 56","Frustration","A contract becomes void when performing it later becomes impossible or unlawful.","Taylor v Caldwell: the burnt music hall. Also Satyabrata Ghose v Mugneeram Bangur: the Calcutta land"],
+ ["Section 65","Return of advance","When a contract becomes void, or is found to be void, the benefit received must be returned.","The hall burns down, so the advance comes back."],
+ ["Section 70","Quasi contract: benefit taken","You lawfully do something for a person, not as a gift, and they enjoy the benefit. They must pay.","State of West Bengal v B.K. Mondal: the shed built for the government."],
+ ["Section 72","Quasi contract: mistake","Money paid or goods delivered by mistake or under coercion must be returned.","The neighbour\u2019s parcel left at your door."],
+ ["Section 73","Damages","Pay for loss that follows naturally from the breach, or that both sides knew was likely. Not remote loss.","Hadley v Baxendale: the broken mill shaft."]
+];
 var topicsCache=[];
 var courseIndex=0,unitIndex=0,topicIndex=0;
 function E(box,tag,text,cls){
@@ -197,6 +210,13 @@ function render(){
   currentCourses(sem).forEach(function(name,i){
    B(c,name,sem===1?"5 units available":"Subject outline · unit details pending",function(){push("subject",i);});
   });
+ }else if(active("sections")!==null&&sem===1&&subject===1){
+  var sl=screen("Sections to remember",currentCourses(1)[1],contractSections.length+" sections of the Indian Contract Act, 1872. Write the number with the rule in your exam.");
+  contractSections.forEach(function(row){
+   var card=E(sl,"div",undefined,"sf-info");
+   E(card,"p",row[0],"sf-eyebrow");E(card,"h3",row[1]);E(card,"p",row[2]);
+   var hook=E(card,"p");E(hook,"strong","Remember: ");hook.appendChild(document.createTextNode(row[3]));
+  });
  }else if(unit===null){
   var currentName=currentCourses(sem)[subject],d=screen(currentName,"Semester "+sem,"Select a unit to learn.");
   if(sem===1){
@@ -205,6 +225,7 @@ function render(){
     var meta=window.LawContentLedger&&window.LawContentLedger.getUnit(subject,i);
     B(d,u.unit+" — "+u.title,meta&&meta.outlineAudit?"Published outline compared · scheme pending":"Learn topics →",function(){push("unit",i);});
    });
+   if(subject===1)B(d,"Sections to remember",contractSections.length+" key Contract Act sections \u00b7 simple meanings \u2192",function(){push("sections",true);});
    if(subject===0){
     B(d,"Constitutional Law Case Practice","15 original problems · rights, citizenship and remedies · written IRAC →",function(){
      if(window.LawCasePracticeUI)window.LawCasePracticeUI.open("constitution");
