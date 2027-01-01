@@ -8,7 +8,7 @@ var sourceStyle=document.createElement("style");
 sourceStyle.textContent='.sf-sources{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0}.sf-sources summary{font-size:.83rem;font-weight:750;padding:13px;cursor:pointer}.sf-sources-body{border-top:1px solid var(--line);padding:11px 14px}.sf-sources-body p{color:var(--muted);font-size:.8rem;line-height:1.6}.sf-sources-body a{display:block;font-size:.83rem;line-height:1.5;color:#265b90;text-decoration:underline;margin:10px 0}.sf-source-warning{border-left:3px solid #ad6324;background:#fff5e8;color:#70440d;border-radius:0 9px 9px 0;padding:12px;font-size:.81rem;line-height:1.5;margin:12px 0}';
 document.head.appendChild(sourceStyle);
 var dashboardStyle=document.createElement("style");
-dashboardStyle.textContent='.sf-source-entry{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.sf-source-entry .sf-choice{margin-top:8px}.sf-source-link{display:block;font-size:.9rem;line-height:1.5;font-weight:650;margin:13px 0;color:#275a8a;text-decoration:underline}.sf-source-small{font-size:.8rem!important;color:var(--muted)}';
+dashboardStyle.textContent='.sf-act{font-size:1.15rem;margin:24px 0 10px}.sf-source-entry{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.sf-source-entry .sf-choice{margin-top:8px}.sf-source-link{display:block;font-size:.9rem;line-height:1.5;font-weight:650;margin:13px 0;color:#275a8a;text-decoration:underline}.sf-source-small{font-size:.8rem!important;color:var(--muted)}';
 document.head.appendChild(dashboardStyle);
 var auditStyle=document.createElement("style");
 auditStyle.textContent='.sf-audit-proof{background:#fff;border:1px solid var(--line);border-left:3px solid #355878;border-radius:12px;padding:15px 17px;margin:13px 0;font-size:.87rem;line-height:1.6}.sf-audit-proof p{margin:9px 0}.sf-audit-proof .sf-audit-head{font-size:.87rem}.sf-audit-proof .sf-source-link{margin-top:12px}.sf-source-small{overflow-wrap:anywhere}';
@@ -26,7 +26,7 @@ if(location.hash==="#syllabus"&&["contract1-unit1","contract1-unit2","contract1-
 /* A direct link can open the source dashboard without five menu taps. */
 if(location.hash==="#syllabus"&&new URLSearchParams(location.search).get("sources")==="1")statePath=[{level:"source",value:true}];
 var otherSemesters={"2":["Constitutional Law – II","Contract – II","Labour Law – I","Property Law","Family Law – II: Mohammedan Law & Indian Succession Act","Kanoonu Kannada / Kannada Kali"],"3":["Jurisprudence","Labour Law – I","Law of Taxation","Criminal Law – II: Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023"],"4":["Public International Law","Optional I: Human Rights Law and Practice / Insurance Law","Optional II: Banking Law / Right to Information","Clinical I: Professional Ethics and Professional Accounting System","Clinical II: Alternative Dispute Resolution Systems"],"5":["Company Law","Civil Procedure Code and Limitation Act","Optional III: Intellectual Property Rights I / Penology & Victimology","Optional IV: Interpretation of Statutes and Principles of Legislation / Competition Law","Clinical III: Drafting, Pleading and Conveyance"],"6":["Bharatiya Sakshya Adhiniyam (BSA), 2023","Environmental Law","Optional V: Intellectual Property Rights II / White Collar Crimes","Optional VI: Land Law / Law relating to International Trade Economics","Clinical IV: Moot Court Exercise and Internship"]};
-/* Contract Act sections to know by number. Each row: section, name, simple meaning, story or case. */
+/* Contract–I sections to know by number, grouped by Act. Each row: section, name, simple meaning, story or case. */
 var contractSections=[
  ["Section 2(h)","What a contract is","An agreement enforceable by law is a contract.","Learn this line word for word."],
  ["Section 10","Essentials of a valid contract","Free consent, competent parties, lawful consideration, lawful object, and not declared void.","Mohori Bibee: a minor is not competent."],
@@ -39,6 +39,19 @@ var contractSections=[
  ["Section 72","Quasi contract: mistake","Money paid or goods delivered by mistake or under coercion must be returned.","The neighbour\u2019s parcel left at your door."],
  ["Section 73","Damages","Pay for loss that follows naturally from the breach, or that both sides knew was likely. Not remote loss.","Hadley v Baxendale: the broken mill shaft."]
 ];
+/* Specific Relief Act, 1963, as amended in 2018. */
+var specificReliefSections=[
+ ["Section 10","Specific performance","The court makes the person do what the contract promised, subject to sections 11(2), 14 and 16.","Not money. \u201cDo what you promised.\u201d"],
+ ["Section 14","Contracts the court will not enforce","For example, work needing personal skill, work the court cannot keep supervising, or a contract that can be ended at any time.","A court cannot force a painter to paint."],
+ ["Section 16","Who cannot get specific performance","For example, a person who broke the contract, or who cannot prove they were ready and willing to do their part.","Ready and willing."],
+ ["Section 37","Temporary and perpetual injunctions","Temporary: for a fixed time or until the court\u2019s next order. Perpetual: given in the final decree after hearing the case.","Temporary = for now. Perpetual = for good."],
+ ["Section 38","When a perpetual injunction is given","To stop a person from breaking a duty they owe to the plaintiff.","The court says, \u201cStop.\u201d"],
+ ["Section 39","Mandatory injunction","The court orders a person to do an act needed to undo or prevent the breach of a duty.","The court says, \u201cDo it.\u201d Like removing a wall that blocks your way."],
+ ["Section 41","When an injunction is refused","For example, when another remedy works equally well, or when the plaintiff\u2019s own conduct is unfair.","Come to court with clean hands."],
+ ["Section 42","Promise not to do something","The court can stop a person from breaking a promise not to do something, even if it cannot force the main work. The plaintiff must have done their own part.","Lumley v Wagner (1852): the singer who was stopped."]
+];
+var sectionGroups=[["Indian Contract Act, 1872",contractSections],["Specific Relief Act, 1963",specificReliefSections]];
+var sectionTotal=contractSections.length+specificReliefSections.length;
 var topicsCache=[];
 var courseIndex=0,unitIndex=0,topicIndex=0;
 function E(box,tag,text,cls){
@@ -211,12 +224,12 @@ function render(){
    B(c,name,sem===1?"5 units available":"Subject outline · unit details pending",function(){push("subject",i);});
   });
  }else if(active("sections")!==null&&sem===1&&subject===1){
-  var sl=screen("Sections to remember",currentCourses(1)[1],contractSections.length+" sections of the Indian Contract Act, 1872. Write the number with the rule in your exam.");
-  contractSections.forEach(function(row){
+  var sl=screen("Sections to remember",currentCourses(1)[1],sectionTotal+" sections from two Acts. In your exam, write the section number and the name of the Act.");
+  sectionGroups.forEach(function(group){E(sl,"h3",group[0],"sf-act");group[1].forEach(function(row){
    var card=E(sl,"div",undefined,"sf-info");
    E(card,"p",row[0],"sf-eyebrow");E(card,"h3",row[1]);E(card,"p",row[2]);
    var hook=E(card,"p");E(hook,"strong","Remember: ");hook.appendChild(document.createTextNode(row[3]));
-  });
+  });});
  }else if(unit===null){
   var currentName=currentCourses(sem)[subject],d=screen(currentName,"Semester "+sem,"Select a unit to learn.");
   if(sem===1){
@@ -225,7 +238,7 @@ function render(){
     var meta=window.LawContentLedger&&window.LawContentLedger.getUnit(subject,i);
     B(d,u.unit+" — "+u.title,meta&&meta.outlineAudit?"Published outline compared · scheme pending":"Learn topics →",function(){push("unit",i);});
    });
-   if(subject===1)B(d,"Sections to remember",contractSections.length+" key Contract Act sections \u00b7 simple meanings \u2192",function(){push("sections",true);});
+   if(subject===1)B(d,"Sections to remember",sectionTotal+" key sections \u00b7 simple meanings \u2192",function(){push("sections",true);});
    if(subject===0){
     B(d,"Constitutional Law Case Practice","15 original problems · rights, citizenship and remedies · written IRAC →",function(){
      if(window.LawCasePracticeUI)window.LawCasePracticeUI.open("constitution");
