@@ -243,6 +243,18 @@ add({id:"bwssb",name:"Bangalore Water Supply v A. Rajappa",also:["Bangalore Wate
  held:"Any organised activity with employer–employee cooperation to make goods or services for people is an industry, even without profit. The 'triple test' was laid down.",
  rule:"Wide meaning of industry; hospitals, clubs and many public services are included (sovereign functions excluded).",
  exam:"In Bangalore Water Supply v A. Rajappa (1978), a seven-judge bench gave 'industry' a wide meaning through the triple test: systematic activity, employer–employee cooperation, and production of goods or services."});
+add({id:"bkmondal",name:"State of West Bengal v B.K. Mondal & Sons",also:["State of West Bengal v. B.K. Mondal & Sons","State of West Bengal v B.K. Mondal"],cite:"AIR 1962 SC 779",court:"Supreme Court of India",year:1961,subject:"contract",
+ facts:"In 1944, government supply officers asked a building firm to build storage sheds, a road and some rooms. The government accepted and used them but did not pay. The officers were not authorised to make the contract in the form the law required.",
+ issue:"Must the State pay when there is no valid contract?",
+ held:"Yes. The firm did the work lawfully and not as a gift, and the State accepted and enjoyed the benefit. Section 70 applied, and the State's appeal was dismissed.",
+ rule:"Section 70: a person who enjoys the benefit of a lawful, non-gratuitous act must pay for it, even without a contract.",
+ exam:"In State of West Bengal v B.K. Mondal & Sons (AIR 1962 SC 779), the State had to pay under Section 70 for sheds it had accepted and used, although there was no valid contract."});
+add({id:"lumleywagner",name:"Lumley v Wagner",also:["Lumley v. Wagner"],cite:"(1852) 1 De GM & G 604",court:"Court of Chancery, England",year:1852,subject:"contract",
+ facts:"The opera singer Johanna Wagner agreed to sing at Lumley's theatre for three months and not to sing anywhere else in that time. She then agreed to sing for a rival theatre for more money.",
+ issue:"Can the court stop her from singing elsewhere when it cannot force her to sing for Lumley?",
+ held:"Yes. The court could not compel her to sing, but it granted an injunction to stop her breaking her promise not to sing elsewhere.",
+ rule:"A negative promise can be enforced by injunction even if the main promise cannot be specifically enforced (Section 42, Specific Relief Act, 1963).",
+ exam:"In Lumley v Wagner (1852), an injunction stopped a singer from performing at a rival theatre, though the court could not force her to sing for the plaintiff. Section 42 of the Specific Relief Act, 1963 follows this rule."});
 add({id:"lumley",name:"Lumley v Gye",also:["Lumley v. Gye"],cite:"(1853) 2 E & B 216",court:"Court of Queen's Bench, England",year:1853,subject:"torts",
  facts:"Lumley, a London theatre manager, had a contract with the opera singer Johanna Wagner to sing only at his theatre for a season. Gye, a rival manager, persuaded her to break it and sing for him.",
  issue:"Can a person who was not a party to a contract be sued for persuading another to break it?",

@@ -1,4 +1,4 @@
-/* Case Stories v91 — Contract (Indian Contract Act, 1872), 20 cases told as stories.
+/* Case Stories v91 — Contract (Indian Contract Act, 1872, and specific relief), 22 cases told as stories.
    Facts follow contract-path-data.js and the Case Book. Not legal advice.
    Keys: "case-<Case Book id>" where the case is in the Case Book; otherwise "case-ctr-<slug>". */
 (function(root){
@@ -399,5 +399,52 @@ C("fatehchand","Fateh Chand v Balkishan Das",1963,"Supreme Court of India",[
   yes:"Correct.",no:"Not quite. Only reasonable compensation up to it."},
  {k:"exam",h:"Use it in your exam",line:"In Fateh Chand v Balkishan Das, the Supreme Court held that only the earnest money could be forfeited; for the balance, s.74 allows only reasonable compensation up to the stipulated amount, and Indian law does not distinguish between penalty and liquidated damages.",tip:"Main case on s.74."},
  {k:"end",h:"Remember",line:"Named sum = ceiling; court gives what is reasonable."}
+]);
+
+C("bkmondal","State of West Bengal v B.K. Mondal & Sons",1961,"Supreme Court of India",[
+ {k:"casehead",name:"State of West Bengal v B.K. Mondal & Sons",year:"1961 (AIR 1962 SC 779)",court:"Supreme Court of India",subject:"Contract — Quasi-contract, Section 70",p:"No valid contract. Must the government still pay?"},
+ {k:"story",e:"🏗️",tag:"Scene 1 · Bengal, April 1944",h:"The officers ask for work",lines:[
+  "B.K. Mondal & Sons is a building firm.",
+  "Government supply officers ask it to build storage sheds, a road and some rooms.",
+  "The firm builds everything."]},
+ {k:"story",e:"📦",tag:"Scene 2",h:"The government uses it",lines:[
+  "The government accepts the sheds and uses them.",
+  "The firm sends its bills.",
+  "The bills are not paid."]},
+ {k:"story",e:"📜",tag:"Scene 3",h:"The government's excuse",lines:[
+  "A government contract had to be made in a special written form, by an authorised officer.",
+  "These officers were not authorised.",
+  "So the government says: no valid contract, no payment."]},
+ {k:"think",q:"There is no valid contract. Should the firm still be paid?",a:"Yes. The firm did lawful work, not as a gift, and the government accepted and used it. Section 70 makes it pay. This is a quasi-contract."},
+ {k:"big",e:"⚖️",h:"The decision",p:["The government had to pay.","Not because of a contract, but because of Section 70."]},
+ {k:"reveal",h:"Three conditions of Section 70",hint:"Tap each",items:[
+  ["1. Lawful act","A person lawfully does something for another, or delivers something to them."],
+  ["2. Not a gift","The person did not mean to do it for free."],
+  ["3. Benefit enjoyed","The other person accepts it and enjoys the benefit."]]},
+ {k:"check",q:"Why did the government have to pay?",o:["It accepted and used work that was not a gift","There was a valid written contract"],a:0,
+  yes:"Correct. That is Section 70.",no:"Not quite. There was no valid contract. It paid because it enjoyed the benefit."},
+ {k:"exam",h:"Use it in your exam",line:"In State of West Bengal v B.K. Mondal & Sons, a firm built sheds at the request of unauthorised officers. There was no valid contract, but the State had accepted and used the work, so it had to pay compensation under s.70 of the Indian Contract Act.",tip:"Main case on s.70."},
+ {k:"end",h:"Remember",line:"You used the shed, so you pay for the shed."}
+]);
+
+C("lumleywagner","Lumley v Wagner",1852,"Court of Chancery, England",[
+ {k:"casehead",name:"Lumley v Wagner",year:"1852 ((1852) 1 De GM & G 604)",court:"Court of Chancery, England",subject:"Specific relief — Injunction, negative promise",p:"The singer who was stopped."},
+ {k:"story",e:"🎭",tag:"Scene 1 · London, 1852",h:"The singer's promise",lines:[
+  "Johanna Wagner is a famous opera singer.",
+  "She agrees to sing at Lumley's theatre for three months.",
+  "She also promises not to sing anywhere else in that time."]},
+ {k:"story",e:"💰",tag:"Scene 2",h:"A better offer",lines:[
+  "Gye, who runs a rival theatre, offers her more money.",
+  "She agrees to sing for him instead.",
+  "Lumley goes to court."]},
+ {k:"think",q:"Can the court force her to sing for Lumley? Can it stop her singing for Gye?",a:"It cannot force her to sing, because singing is personal work. But it can stop her from singing for Gye, because she promised not to sing elsewhere."},
+ {k:"big",e:"⚖️",h:"The decision",p:["Injunction granted.","She could not sing at the rival theatre during that time."]},
+ {k:"compare",h:"Two promises, two answers",cols:["Her promise","What the court did"],rows:[
+  ["I will sing for Lumley","Could not force it"],
+  ["I will not sing elsewhere","Enforced it by injunction"]]},
+ {k:"check",q:"What did the court order?",o:["Do not sing at the rival theatre","Sing at Lumley's theatre"],a:0,
+  yes:"Correct. An injunction to keep the negative promise.",no:"Not quite. A court cannot force a person to sing. It only stopped her singing elsewhere."},
+ {k:"exam",h:"Use it in your exam",line:"In Lumley v Wagner, a singer promised to sing only at the plaintiff's theatre. The court could not compel her to sing, but granted an injunction to stop her singing elsewhere. Section 42 of the Specific Relief Act, 1963 follows this rule on negative promises.",tip:"Do not mix it with Lumley v Gye: there Lumley sued the rival manager in tort."},
+ {k:"end",h:"Remember",line:"The court can't make you sing, but it can stop you singing elsewhere."}
 ]);
 })(window);

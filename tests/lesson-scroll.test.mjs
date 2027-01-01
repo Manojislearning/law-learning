@@ -48,7 +48,7 @@ test("every case named in all five paths has a case story",()=>{
  assert.equal(stories.filter(([,L])=>L.subject==="Law of Torts").length,30,"30 Torts case stories");
  assert.equal(stories.filter(([,L])=>L.subject==="Criminal Law (BNS)").length,bnsData.cases.length,"a story for every BNS Path case");
  assert.equal(stories.filter(([,L])=>L.subject==="Constitution").length,conData.cases.length,"a story for every Constitution Path case");
- assert.equal(stories.filter(([,L])=>L.subject==="Contract").length,20,"20 Contract case stories");
+ assert.equal(stories.filter(([,L])=>L.subject==="Contract").length,22,"22 Contract case stories");
  const ctrStoryNames=stories.filter(([,L])=>L.subject==="Contract").map(([,L])=>L.title);
  for(const c of ctrData.cases)assert.ok(ctrStoryNames.some(n=>c.match.some(m=>n.includes(m))),"Contract Path case has a story: "+c.name);
  const famStories=stories.filter(([,L])=>L.subject==="Family Law (Hindu Law)").map(([,L])=>L.title);
