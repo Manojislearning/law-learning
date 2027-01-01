@@ -26,6 +26,45 @@ if(location.hash==="#syllabus"&&["contract1-unit1","contract1-unit2","contract1-
 /* A direct link can open the source dashboard without five menu taps. */
 if(location.hash==="#syllabus"&&new URLSearchParams(location.search).get("sources")==="1")statePath=[{level:"source",value:true}];
 var otherSemesters={"2":["Constitutional Law – II","Contract – II","Labour Law – I","Property Law","Family Law – II: Mohammedan Law & Indian Succession Act","Kanoonu Kannada / Kannada Kali"],"3":["Jurisprudence","Labour Law – I","Law of Taxation","Criminal Law – II: Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023"],"4":["Public International Law","Optional I: Human Rights Law and Practice / Insurance Law","Optional II: Banking Law / Right to Information","Clinical I: Professional Ethics and Professional Accounting System","Clinical II: Alternative Dispute Resolution Systems"],"5":["Company Law","Civil Procedure Code and Limitation Act","Optional III: Intellectual Property Rights I / Penology & Victimology","Optional IV: Interpretation of Statutes and Principles of Legislation / Competition Law","Clinical III: Drafting, Pleading and Conveyance"],"6":["Bharatiya Sakshya Adhiniyam (BSA), 2023","Environmental Law","Optional V: Intellectual Property Rights II / White Collar Crimes","Optional VI: Land Law / Law relating to International Trade Economics","Clinical IV: Moot Court Exercise and Internship"]};
+/* Case story scrolls by subject, then unit (ids are LESSON_SCROLLS keys without "case-").
+   A case that matters in two units is listed in both. Every new case story should be added here. */
+var caseUnits=[
+ [
+  ["kesavananda"],
+  ["con-ajayhasia","con-bhikaji","con-golaknath","kesavananda","con-minerva","anwarali","con-dalmia","royappa","maneka","con-nargesh","navtej","con-josephshine","shayara","con-veeraswamy"],
+  ["champakam","con-indra","shreya"],
+  ["con-selvi","maneka","puttaswamy","con-shirurmutt","con-sabarimala"],
+  ["con-tmapai","con-admjabalpur","con-vidyadevi","champakam","con-minerva"]
+ ],
+ [
+  ["carlill","lalman","harvey","boots","hydewrench","adamslindsell","byrnevantienhoven","felthouse","bhagwandas","chinnaya","ctr-durga","ctr-tweddle"],
+  ["mohori","ctr-chikham","ctr-derry"],
+  ["taylor","satyabrata","ctr-hochster"],
+  ["hadley","fatehchand"],
+  []
+ ],
+ [
+  ["ashby","gloucester","bhimsingh","bradford"],
+  ["hall","smithbaker","haynes","nichols","stanley","vaughan","century","limpus","lloyd","vidyawati","kasturilal","rudulsah","nilabati"],
+  ["donoghue","byrne","subhagwanti","polemis","wagonmound","rylands","mcmehta"],
+  ["stephens","bird","meering","lumley","quinn"],
+  ["ima"]
+ ],
+ [
+  ["fam-yagna"],
+  ["sarla","fam-seema","sarojrani","fam-dastane","amardeep","shilpa"],
+  ["vineeta"],
+  ["vineeta","fam-tulasamma"],
+  ["githa"]
+ ],
+ [
+  ["bns-mayer","bns-chirangi","bns-khora","bns-sitaram","bns-dudley","bns-mnaghten","bns-kanbi","bns-ulla","bns-tunda","bns-yogendra","bns-jamesmartin","bns-bhimdeo"],
+  ["bns-sanju","bns-abhayanand","bns-arnesh"],
+  ["bns-govinda","bns-nanavati","bns-varadarajan"],
+  ["bns-kedarnath","bns-mohdibrahim"],
+  ["bns-pyarelal","bns-pratibharani","bns-subramanian"]
+ ]
+];
 /* Contract–I sections to know by number, grouped by Act. Each row: section, name, simple meaning, story or case. */
 var contractSections=[
  ["Section 2(h)","What a contract is","An agreement enforceable by law is a contract.","Learn this line word for word."],
@@ -171,6 +210,32 @@ function sourceUnitPage(subject,unitIndex){
   direction="forward";render();
  });
 }
+function caseCount(lists){var ids={};lists.forEach(function(list){list.forEach(function(id){ids[id]=true;});});return Object.keys(ids).length;}
+function countLabel(n){return n+(n===1?" case":" cases")+" told as short stories \u2192";}
+/* The list stays where it is while a story is open, so closing returns to the same place. */
+function caseButtons(box,ids){
+ var data=window.LESSON_SCROLLS||{},rows={};
+ function caption(id){var L=data["case-"+id],S=window.LessonScroll;return (S&&S.seen("case-"+id)?"\u2713 Read \u00b7 ":"")+(L.year?L.year+" \u00b7 ":"")+"Read the story \u2192";}
+ function refresh(){Object.keys(rows).forEach(function(id){rows[id].textContent=caption(id);});}
+ function play(list,at){
+  var S=window.LessonScroll,id=list[at],next=list[at+1];if(!S)return;
+  S.open("case-"+id,{onClose:refresh,doneLabel:next?"Next: "+data["case-"+next].title+" \u2192":"Done \u2713",onDone:function(){refresh();if(next)setTimeout(function(){play(list,at+1);},0);}});
+ }
+ var list=ids.filter(function(id){return data["case-"+id];});
+ list.forEach(function(id,i){rows[id]=B(box,data["case-"+id].title,caption(id),function(){play(list,i);}).querySelector("small");});
+}
+function caseStoriesPage(subject,unit){
+ var course=KSLU_FIRST_SEMESTER.courses[subject],lists=caseUnits[subject];
+ if(unit!==null){
+  var one=screen("Case stories",course.name+" \u00b7 "+course.units[unit].unit,course.units[unit].title+". Tap a case to read its story.");
+  caseButtons(one,lists[unit]);return;
+ }
+ var all=screen("Case stories",course.name,caseCount(lists)+" cases, grouped by unit. Tap a case to read its story.");
+ course.units.forEach(function(u,i){
+  E(all,"h3",u.unit+" \u2014 "+u.title,"sf-act");
+  if(lists[i].length)caseButtons(all,lists[i]);else E(all,"p","No case stories for this unit yet.","sf-sub");
+ });
+}
 function render(){
  host.replaceChildren();
  var year=active("year"),sem=active("semester"),subject=active("subject"),unit=active("unit"),topic=active("topic");
@@ -223,6 +288,8 @@ function render(){
   currentCourses(sem).forEach(function(name,i){
    B(c,name,sem===1?"5 units available":"Subject outline · unit details pending",function(){push("subject",i);});
   });
+ }else if(active("cases")!==null&&sem===1&&caseUnits[subject]){
+  caseStoriesPage(subject,unit);
  }else if(active("sections")!==null&&sem===1&&subject===1){
   var sl=screen("Sections to remember",currentCourses(1)[1],sectionTotal+" sections from two Acts. In your exam, write the section number and the name of the Act.");
   sectionGroups.forEach(function(group){E(sl,"h3",group[0],"sf-act");group[1].forEach(function(row){
@@ -238,6 +305,7 @@ function render(){
     var meta=window.LawContentLedger&&window.LawContentLedger.getUnit(subject,i);
     B(d,u.unit+" — "+u.title,meta&&meta.outlineAudit?"Published outline compared · scheme pending":"Learn topics →",function(){push("unit",i);});
    });
+   if(caseUnits[subject])B(d,"Case stories",countLabel(caseCount(caseUnits[subject])),function(){push("cases",true);});
    if(subject===1)B(d,"Sections to remember",sectionTotal+" key sections \u00b7 simple meanings \u2192",function(){push("sections",true);});
    if(subject===0){
     B(d,"Constitutional Law Case Practice","15 original problems · rights, citizenship and remedies · written IRAC →",function(){
@@ -270,6 +338,7 @@ function render(){
   var e=screen(u.title,course.name+" · "+u.unit,"Choose one core topic.");
   var notesFolder=sem===1?["Constitutional-Law-I","Contract-I","Law-of-Torts","Family-Law-I---Hindu-Law","Criminal-Law-I---BNS-2023","English-For-Kannada-Medium"][subject]:null;
   if(notesFolder&&window.LawNotes)B(e,"Read your notes for this unit","Law Notes · "+u.unit+" →",function(){window.LawNotes.openUnit(notesFolder,unit+1);});
+  if(sem===1&&caseUnits[subject]&&caseUnits[subject][unit].length)B(e,"Case stories for this unit",countLabel(caseUnits[subject][unit].length),function(){push("cases",true);});
   if(sem===1&&subject===3){
     B(e,"Hindu Law Case Practice","15 problems · independent legal reasoning and self-check →",function(){
      if(window.LawCasePracticeUI)window.LawCasePracticeUI.open("hindu");
