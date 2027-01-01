@@ -1,7 +1,51 @@
 {
   "schema": 1,
-  "generatedAt": "2027-01-01T07:17:44Z",
+  "generatedAt": "2027-01-01T20:06:11Z",
   "items": [
+    {
+      "id": "cadcb70b91671b81",
+      "title": "China calls for strict controls on AI to curb 'extreme risks' in new draft law",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/china-calls-for-strict-controls-on-ai-to-curb-extreme-risks-in-new-draft-law/137227082",
+      "source": "ET LegalWorld",
+      "publishedAt": "2027-01-01T14:29:31Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137227082,imgsize-2369202,width-1200,height=627,overlay-etlegal,resizemode-75/international/china-calls-for-strict-controls-on-ai-to-curb-extreme-risks-in-new-draft-law.jpg",
+      "brief": "\"This Law is enacted to ensure that artificial intelligence (AI) remains human-centric, oriented toward the good, and is beneficial to humanity,\" according to Article…"
+    },
+    {
+      "id": "27d5dca578c960d9",
+      "title": "China court declares main Evergrande property unit bankrupt",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/china-court-declares-main-evergrande-property-unit-bankrupt/137227002",
+      "source": "ET LegalWorld",
+      "publishedAt": "2027-01-01T14:23:10Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137227002,imgsize-340908,width-1200,height=627,overlay-etlegal,resizemode-75/international/china-court-declares-main-evergrande-property-unit-bankrupt.jpg",
+      "brief": "A Chinese court has declared bankrupt the main property unit of Evergrande Group, a significant though widely expected development for the firm that became…"
+    },
+    {
+      "id": "f08f46b6298fd9a1",
+      "title": "New York's AI safety law takes effect, requiring developers to report critical incidents within 72 hours",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/new-yorks-ai-safety-law-takes-effect-requiring-developers-to-report-critical-incidents-within-72-hours/137226928",
+      "source": "ET LegalWorld",
+      "publishedAt": "2027-01-01T14:16:50Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137226928,imgsize-113974,width-1200,height=627,overlay-etlegal,resizemode-75/international/new-yorks-ai-safety-law-takes-effect-requiring-developers-to-report-critical-incidents-within-72-hours.jpg",
+      "brief": "Frontier artificial intelligence developers operating in New York are now required to report critical safety incidents to a state agency within 72 hours"
+    },
+    {
+      "id": "4e5d2de74a4bfcc8",
+      "title": "Weil, Gotshal & Manges enters dissolution, ceases legal services from January 1",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/weil-gotshal-manges-enters-dissolution-ceases-legal-services-from-january-1/137226413",
+      "source": "ET LegalWorld",
+      "publishedAt": "2027-01-01T14:01:18Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137226413,imgsize-84173,width-1200,height=627,overlay-etlegal,resizemode-75/international/weil-gotshal-manges-enters-dissolution-ceases-legal-services-from-january-1.jpg",
+      "brief": "The development follows the firm's November 13, 2026 announcement that its partnership had approved a plan of liquidation and would begin an orderly wind-down…"
+    },
     {
       "id": "cc427006e0f0c7d8",
       "title": "Illinois Supreme Court panel names ‘human skills’ 2026 Word of the Year",
@@ -58,17 +102,6 @@
       "brief": "It also said the average time for processing voluntary strike-off applications of companies and LLPs has reduced to less than 50 days this year.…"
     },
     {
-      "id": "6c2393bf154d0998",
-      "title": "Expert Take: Global Arbitration Hub or Cause for Concern? Tata Power–Kleros Case Tests Confidence in Singapore’s Arbitration System",
-      "url": "https://legal.economictimes.indiatimes.com/news/opinions/expert-take-global-arbitration-hub-or-cause-for-concern-tata-powerkleros-case-tests-confidence-in-singapores-arbitration-system/137177019",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-30T16:38:42Z",
-      "category": "Latest",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-137177019,imgsize-730188,width-1200,height=627,overlay-etlegal,resizemode-75/opinions/expert-take-global-arbitration-hub-or-cause-for-concern-tata-powerkleros-case-tests-confidence-in-singapores-arbitration-system.jpg",
-      "brief": "Tushad Cooper, Senior Advocate, Bombay High Court writes, \"International arbitration has evolved considerably over the decades. Its continued success will depend on its ability…"
-    },
-    {
       "id": "3341961e31d7671b",
       "title": "Meghwal highlights series of legal and judicial reforms undertaken in 2026",
       "url": "https://legal.economictimes.indiatimes.com/news/law-policy/meghwal-highlights-series-of-legal-and-judicial-reforms-undertaken-in-2026/137174948",
@@ -78,17 +111,6 @@
       "priority": 0,
       "image": "https://etimg.etb2bimg.com/thumb/msid-137174948,imgsize-264985,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/meghwal-highlights-series-of-legal-and-judicial-reforms-undertaken-in-2026.jpg",
       "brief": "In a year-end review of the ministry's initiatives, Meghwal said the government had focused on making justice delivery faster and more accessible through institutional…"
-    },
-    {
-      "id": "846611d10b6196e7",
-      "title": "Swiss bank Julius Baer settles Madoff-linked legal dispute",
-      "url": "https://legal.economictimes.indiatimes.com/news/international/swiss-bank-julius-baer-settles-madoff-linked-legal-dispute/137174899",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-30T14:57:13Z",
-      "category": "Latest",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-137174899,imgsize-9382393,width-1200,height=627,overlay-etlegal,resizemode-75/international/swiss-bank-julius-baer-settles-madoff-linked-legal-dispute.jpg",
-      "brief": "Swiss private bank Julius Baer has settled a legal dispute dating back more than 15 years over fraudster Bernard Madoff's Ponzi scheme, allowing clients…"
     },
     {
       "id": "6f7c17f6d543c06f",
