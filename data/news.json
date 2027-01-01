@@ -1,7 +1,62 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T19:59:35Z",
+  "generatedAt": "2027-01-01T07:17:44Z",
   "items": [
+    {
+      "id": "cc427006e0f0c7d8",
+      "title": "Illinois Supreme Court panel names ‘human skills’ 2026 Word of the Year",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/illinois-supreme-court-panel-names-human-skills-2026-word-of-the-year/137215298",
+      "source": "ET LegalWorld",
+      "publishedAt": "2027-01-01T04:07:31Z",
+      "category": "Supreme Court",
+      "priority": 1,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137215298,imgsize-1174212,width-1200,height=627,overlay-etlegal,resizemode-75/international/illinois-supreme-court-panel-names-human-skills-2026-word-of-the-year.jpg",
+      "brief": "The Illinois Supreme Court Commission on Professionalism has named ‘human skills’ its 2026 Word of the Year, underscoring the importance of human capabilities as…"
+    },
+    {
+      "id": "61a7b3efdac6d22a",
+      "title": "US judge rejects Newsmax bid to halt Fox integration with Roku",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/us-judge-rejects-newsmax-bid-to-halt-fox-integration-with-roku/137215169",
+      "source": "ET LegalWorld",
+      "publishedAt": "2027-01-01T03:52:31Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137215169,imgsize-1864015,width-1200,height=627,overlay-etlegal,resizemode-75/international/us-judge-rejects-newsmax-bid-to-halt-fox-integration-with-roku.jpg",
+      "brief": "US District Judge P. Casey Pitts in San Jose, California on Friday denied Newsmax's request for a temporary restraining order in the case. Fox…"
+    },
+    {
+      "id": "27beb2ad7a670e5a",
+      "title": "Chief Justice Roberts urges 'mutual respect' among branches of US government",
+      "url": "https://legal.economictimes.indiatimes.com/news/international/chief-justice-roberts-urges-mutual-respect-among-branches-of-us-government/137215147",
+      "source": "ET LegalWorld",
+      "publishedAt": "2027-01-01T03:49:59Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137215147,imgsize-3456925,width-1200,height=627,overlay-etlegal,resizemode-75/international/chief-justice-roberts-urges-mutual-respect-among-branches-of-us-government.jpg",
+      "brief": "\"Just as the courts must respect the constitutional prerogatives of the President and Congress, the judiciary deserves respect for performing its sometimes challenging, always…"
+    },
+    {
+      "id": "2a9ba04a759828b4",
+      "title": "New law in 2027 to hardwire online safety, make platforms legally accountable for digital harms: Vaishnaw",
+      "url": "https://legal.economictimes.indiatimes.com/news/law-policy/new-law-in-2027-to-hardwire-online-safety-make-platforms-legally-accountable-for-digital-harms-vaishnaw/137215131",
+      "source": "ET LegalWorld",
+      "publishedAt": "2027-01-01T03:48:03Z",
+      "category": "Legislation",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137215131,imgsize-1849243,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/new-law-in-2027-to-hardwire-online-safety-make-platforms-legally-accountable-for-digital-harms-vaishnaw.jpg",
+      "brief": "He said the legislation will also require platforms to remove sexual images of women and children \"immediately\", instead of the two hours they currently…"
+    },
+    {
+      "id": "61bd2b043c76d5d4",
+      "title": "Average time for fast-track merger approvals cut to 37 days under companies law: Govt",
+      "url": "https://legal.economictimes.indiatimes.com/news/corporate-business/average-time-for-fast-track-merger-approvals-cut-to-37-days-under-companies-law-govt/137214887",
+      "source": "ET LegalWorld",
+      "publishedAt": "2027-01-01T03:26:26Z",
+      "category": "Latest",
+      "priority": 0,
+      "image": "https://etimg.etb2bimg.com/thumb/msid-137214887,imgsize-457660,width-1200,height=627,overlay-etlegal,resizemode-75/corporate-business/average-time-for-fast-track-merger-approvals-cut-to-37-days-under-companies-law-govt.jpg",
+      "brief": "It also said the average time for processing voluntary strike-off applications of companies and LLPs has reduced to less than 50 days this year.…"
+    },
     {
       "id": "6c2393bf154d0998",
       "title": "Expert Take: Global Arbitration Hub or Cause for Concern? Tata Power–Kleros Case Tests Confidence in Singapore’s Arbitration System",
@@ -122,28 +177,6 @@
       "priority": 0,
       "image": "https://etimg.etb2bimg.com/thumb/msid-137074389,imgsize-41752,width-1200,height=627,overlay-etlegal,resizemode-75/international/law-firms-embrace-ai-powered-shared-workspaces-for-client-collaboration.jpg",
       "brief": "Harvey's Gabe Pereyra says over 3,000 organisations have created 45,000 collaborative spaces, with the platform targeting complex multi-party professional services assignments"
-    },
-    {
-      "id": "27f5258a15c5565f",
-      "title": "Meta's Muse raises questions over data privacy, user consent and accountability",
-      "url": "https://legal.economictimes.indiatimes.com/news/corporate-business/metas-muse-raises-questions-over-data-privacy-user-consent-and-accountability/137053795",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-26T05:00:56Z",
-      "category": "Latest",
-      "priority": 0,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-137053795,imgsize-14776,width-1200,height=627,overlay-etlegal,resizemode-75/corporate-business/metas-muse-raises-questions-over-data-privacy-user-consent-and-accountability.jpg",
-      "brief": "Lawyers say India has no mandatory pre-launch clearance framework for general-purpose AI agents, but warn that consent to connect applications cannot be treated as…"
-    },
-    {
-      "id": "a100cf9f7d6a7877",
-      "title": "Lok Sabha passes three GST amendment bills to ease compliance, reduce litigation as India expands global market access",
-      "url": "https://legal.economictimes.indiatimes.com/news/law-policy/lok-sabha-passes-three-gst-amendment-bills-to-ease-compliance-reduce-litigation-as-india-expands-global-market-access/137031224",
-      "source": "ET LegalWorld",
-      "publishedAt": "2026-12-25T02:45:48Z",
-      "category": "Legislation",
-      "priority": 1,
-      "image": "https://etimg.etb2bimg.com/thumb/msid-137031224,imgsize-347138,width-1200,height=627,overlay-etlegal,resizemode-75/law-policy/lok-sabha-passes-three-gst-amendment-bills-to-ease-compliance-reduce-litigation-as-india-expands-global-market-access.jpg",
-      "brief": "Amid India's expanding global market access through recent trade agreements with Canada, the United States and the European Union, the Lok Sabha on Thursday…"
     },
     {
       "id": "d12ea84c11f96547",
