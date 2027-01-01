@@ -359,7 +359,7 @@ async function run(){
     assert.ok(bounds&&bounds.width>100&&bounds.height>=44&&bounds.x>=-1&&bounds.x+bounds.width<=width+1);
     await advanced.tap();
     assert.equal(await page.locator("#w-practice").isVisible(),true);
-    assert.ok((await page.locator("#w-level-position").innerText()).includes("115"));
+    assert.ok((await page.locator("#w-level-position").innerText()).includes("118"));
     assert.ok((await page.locator("#w-deck").innerText()).includes("Cogent"));
     assert.ok((await page.locator("#w-deck").innerText()).includes("Convincing because"));
     assert.equal(await page.locator("#w-game input[type=range]").count(),0);

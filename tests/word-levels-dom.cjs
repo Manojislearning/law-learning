@@ -33,7 +33,7 @@ function search(term){const input=d.getElementById("w-search");input.value=term;
  clickLevel("advanced");
  assert.equal(d.getElementById("w-chooser").hidden,true);
  assert.equal(d.getElementById("w-practice").hidden,false);
- assert.ok(val("#w-level-position").includes("115"));
+ assert.ok(val("#w-level-position").includes("118"));
  assert.ok(val("#w-deck").includes("Cogent"));
  assert.ok(val("#w-deck").includes("Convincing because"),"The first card should include a definition");
  assert.ok(search("Affidavit").includes("No matches"));

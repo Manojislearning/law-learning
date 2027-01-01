@@ -4,18 +4,18 @@ import {readFileSync} from "node:fs";
 import vm from "node:vm";
 const file=name=>readFileSync(new URL("../"+name,import.meta.url),"utf8");
 
-test("Two levels preserve all 415 legal word IDs and append 115 unique answer-writing words",()=>{
+test("Two levels preserve all 415 legal word IDs and append 118 unique answer-writing words",()=>{
   const ctx={window:{}};
   for(let i=1;i<=4;i++)vm.runInNewContext(file("exam-words-"+i+".js"),ctx);
   vm.runInNewContext(file("advanced-english-words.js"),ctx);
-  assert.equal(ctx.window.LAW_ADVANCED_ENGLISH_ROWS.length,115);
+  assert.equal(ctx.window.LAW_ADVANCED_ENGLISH_ROWS.length,118);
   const app=file("app.js"),cut=app.indexOf("const KSLU_FIRST_SEMESTER =");
   assert.ok(cut>0);
   const items=vm.runInNewContext(app.slice(0,cut)+"\nWORDS.map(w=>({term:w.term,category:w.category,example:w.examples?.[0],definition:w.definition}));",ctx,{timeout:3000});
-  assert.equal(items.length,530);
+  assert.equal(items.length,533);
   assert.equal(items.filter(w=>w.category!=="Advanced English").length,415);
   assert.deepEqual(Array.from(items).slice(0,3).map(w=>w.term),["Affidavit","Appeal","Bail"]);
-  assert.equal(items.filter(w=>w.category==="Advanced English").length,115);
+  assert.equal(items.filter(w=>w.category==="Advanced English").length,118);
   assert.deepEqual(Array.from(items).slice(415,419).map(w=>w.term),["Cogent","Tenable","Untenable","Plausible"]);
   const terms=items.map(w=>w.term.toLowerCase());
   assert.equal(new Set(terms).size,terms.length,"Duplicated spelling across levels");
