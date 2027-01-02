@@ -11,7 +11,12 @@ var doc=root.document;
 var CASES=[].concat(root.LAW_CASES_A||[],root.LAW_CASES_B||[]),WORDS=root.LAW_CASE_WORDS||{};
 if(!CASES.length)return;
 var BY_ID={};CASES.forEach(function(c){BY_ID[c.id]=c;});
-var SUBJECTS={contract:"Contract",torts:"Torts",constitution:"Constitution",family:"Family law",labour:"Labour law"};
+var SUBJECTS={contract:"Contract",torts:"Torts",constitution:"Constitution",family:"Family law",bns:"Criminal (BNS)",labour:"Labour law"};
+/* v109: case stories (scrolls) that have no Case Book entry are listed in Cases too; tapping opens the story. */
+function storySubject(t){t=String(t||"");return /BNS|Criminal/.test(t)?"bns":/Constitution/.test(t)?"constitution":/Contract/.test(t)?"contract":/Family|Hindu/.test(t)?"family":/Tort/.test(t)?"torts":"torts";}
+function stories(){var S=root.LESSON_SCROLLS||{},out=[];Object.keys(S).forEach(function(id){if(!/^case-/.test(id)||!S[id]||!Array.isArray(S[id].cards))return;var cid=S[id].caseId||id.slice(5);if(BY_ID[cid])return;var h=S[id].cards[0]||{};out.push({id:id,name:S[id].title,subject:storySubject(S[id].subject),year:parseInt(S[id].year,10)||0,text:String(h.p||"")+" "+String(h.subject||""),court:S[id].court||""});});return out;}
+function hasStory(c){var S=root.LESSON_SCROLLS||{};return !!(S["case-"+c.id]&&S["case-"+c.id].cards);}
+function playStory(id){if(root.LessonScroll&&root.LessonScroll.open)root.LessonScroll.open(id,{doneLabel:"Back to Cases"});}
 var FIELDS=["facts","issue","held","rule","exam"];
 var MARK=/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
 
@@ -170,7 +175,7 @@ function screen(){
  var w=el("div",undefined,"cb-page",host);
  el("p","Tap any case name anywhere in the app to open its summary. Blue words are difficult words — tap them for the meaning.","cb-lead",w);
  var tabs=el("div",undefined,"cb-tabs",w);tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Show");
- [["cases","Cases ("+CASES.length+")"],["words","Word list ("+Object.keys(WORDS).length+")"]].forEach(function(t){var b=btn(t[1],"cb-tab"+(state.tab===t[0]?" is-on":""),tabs,function(){state.tab=t[0];state.q="";screen();});b.setAttribute("aria-pressed",String(state.tab===t[0]));});
+ [["cases","Cases ("+(CASES.length+stories().length)+")"],["words","Word list ("+Object.keys(WORDS).length+")"]].forEach(function(t){var b=btn(t[1],"cb-tab"+(state.tab===t[0]?" is-on":""),tabs,function(){state.tab=t[0];state.q="";screen();});b.setAttribute("aria-pressed",String(state.tab===t[0]));});
  var f=el("form",undefined,"cb-search",w);f.setAttribute("role","search");
  var input=el("input",undefined,"",f);input.type="search";input.value=state.q;input.placeholder=state.tab==="cases"?"Search cases, facts or words…":"Search words…";input.setAttribute("aria-label","Search");
  input.addEventListener("input",function(){state.q=input.value;draw();});
@@ -187,8 +192,14 @@ function screen(){
   if(state.tab==="cases"){
    CASES.filter(function(c){return (state.subject==="all"||c.subject===state.subject)&&(!q||(c.name+" "+(c.also||[]).join(" ")+" "+FIELDS.map(function(x){return plain(c[x]);}).join(" ")).toLowerCase().indexOf(q)>=0);})
     .sort(function(a,b){return a.subject===b.subject?a.year-b.year:Object.keys(SUBJECTS).indexOf(a.subject)-Object.keys(SUBJECTS).indexOf(b.subject);})
-    .forEach(function(c){n++;var b=btn(undefined,"cb-row",list,openCase.bind(null,c.id));el("strong",c.name,"",b);el("small",SUBJECTS[c.subject]+" · "+c.year+" — "+plain(c.rule),"",b);});
-   count.textContent=n+(n===1?" case":" cases");
+    .forEach(function(c){n++;var b=btn(undefined,"cb-row",list,openCase.bind(null,c.id));el("strong",(hasStory(c)?"▶ ":"")+c.name,"",b);el("small",SUBJECTS[c.subject]+" · "+c.year+" — "+plain(c.rule),"",b);});
+   var st=stories().filter(function(c){return (state.subject==="all"||c.subject===state.subject)&&(!q||(c.name+" "+c.text+" "+c.court).toLowerCase().indexOf(q)>=0);})
+    .sort(function(a,b){return a.subject===b.subject?a.year-b.year:Object.keys(SUBJECTS).indexOf(a.subject)-Object.keys(SUBJECTS).indexOf(b.subject);});
+   if(st.length){
+    el("h3","Case stories ("+st.length+")","cb-group",list);
+    st.forEach(function(c){n++;var b=btn(undefined,"cb-row cb-story-row",list,playStory.bind(null,c.id));b.setAttribute("data-story",c.id);el("strong","▶ "+c.name,"",b);el("small",SUBJECTS[c.subject]+(c.year?" · "+c.year:"")+" — "+c.text.trim(),"",b);});
+   }
+   count.textContent=n+(n===1?" case":" cases")+" · ▶ = story";
   }else{
    Object.keys(WORDS).sort().filter(function(k){return !q||k.indexOf(q)>=0||WORDS[k].m.toLowerCase().indexOf(q)>=0;}).forEach(function(k){n++;var b=btn(undefined,"cb-row",list,openWord.bind(null,k));el("strong",k,"",b);el("small",(BACKLINKS[k]||[]).length+" cases · "+WORDS[k].m,"",b);});
    count.textContent=n+(n===1?" word":" words");

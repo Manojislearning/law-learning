@@ -26,7 +26,7 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    await page.locator('#learn-view [data-subject="torts"]').tap();
    const levels=page.locator("#learn-view .lv-level");
    assert.equal(await levels.count(),5);
-   assert.equal(await levels.nth(1).isDisabled(),true,"Unit II locked at first");
+   assert.equal(await levels.nth(4).isDisabled(),false,"all units open");
    await levels.nth(0).tap();
    await page.locator("#learn-view .lv-go").tap();
    /* First scroll opens; the last screen's button chains to the next scroll. */

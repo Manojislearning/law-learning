@@ -1,5 +1,5 @@
 /* Network-first application worker: keep user data in localStorage, never cache stale navigations. */
-const CACHE = "law-learning-v108";
+const CACHE = "law-learning-v109";
 const ASSETS = [
   "./",
   "./index.html",
@@ -27,7 +27,8 @@ const ASSETS = [
   "./legacy-study-ui.js?v=35",
   "./word-experience.js?v=62",
   "./word-levels-data.js?v=107",
-  "./word-levels.js?v=108",
+  "./confusing-pairs-data.js?v=109",
+  "./word-levels.js?v=109",
   "./content-ledger.js?v=46",
   "./contract-unit1-data.js?v=36",
   "./contract-unit2-data.js?v=37",
@@ -109,7 +110,7 @@ const ASSETS = [
   "./contract-path-data.js?v=101",
   "./family-path-data.js?v=101",
   "./law-path-game.js?v=101",
-  "./learn-view.js?v=108",
+  "./learn-view.js?v=109",
   "./torts-notes-view.js?v=108",
   "./law-notes.css?v=77",
   "./timelines-data.js?v=80",
@@ -127,8 +128,8 @@ const ASSETS = [
   "./cases-data.js?v=88",
   "./cases-data-2.js?v=81",
   "./case-words-data.js?v=88",
-  "./case-book.js?v=94",
-  "./case-book.css?v=81",
+  "./case-book.js?v=109",
+  "./case-book.css?v=109",
   "./data/law-notes.json",
   "./reader/markdown.mjs",
   "./reader/map.mjs",

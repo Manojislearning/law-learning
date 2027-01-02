@@ -1,6 +1,6 @@
 /* Learn v108 — one page for the KSLU Semester I syllabus.
    Subjects → units as levels (one below the other) → each level plays that unit's scrolls in order,
-   then a short 5-question quiz. 3 or more right clears the level and opens the next one.
+   then a short 5-question quiz. 3 or more right clears the level (v109: all units open).
    Uses LESSON_SCROLLS (via window.LessonScroll) and the quiz questions in the path data files.
    Saves only level results: law-learning-learn-v1 = {done:{"subject:unit":stars}}. Text-only rendering. */
 (function(root){
@@ -52,7 +52,7 @@ var LS=function(){return root.LessonScroll;};
 function lessons(s,i){var u=s.units[i];return lessonsOf(s.data(),u[2],u[3]);}
 function scrollIds(s,i){var ls=LS();return lessons(s,i).map(function(l){return l.id;}).filter(function(id){return ls&&ls.has&&ls.has(id);});}
 function key(s,i){return s.id+":"+i;}
-function open(s,i){return i===0||!!store.done[key(s,i-1)]||!!store.done[key(s,i)];}
+function open(){return true;} /* v109: every unit is open */
 function doneCount(s){var n=0;s.units.forEach(function(_,i){if(store.done[key(s,i)])n++;});return n;}
 
 var state={screen:"subjects",s:null,i:0,quiz:[],pos:0,right:0};
@@ -76,7 +76,7 @@ function subjects(){
 
 function units(s){
  state.screen="units";state.s=s;var w=clear();
- el("h2",s.name,"lv-title",w);el("p","Finish a level to open the next.","lv-sub",w);
+ el("h2",s.name,"lv-title",w);el("p","Start anywhere. Each unit is a level.","lv-sub",w);
  var list=el("div",undefined,"lv-list",w);
  s.units.forEach(function(u,i){
   var ok=open(s,i),got=store.done[key(s,i)]||0;
@@ -164,7 +164,7 @@ function finish(){
  var w=clear();
  el("div",stars(got),"lv-stars",w).setAttribute("aria-label",got+" of 3 stars");
  el("h2",n?r+" / "+n:"Level done","lv-title",w);
- el("p",pass?(i+1<s.units.length?"Level cleared. Next unit is open.":"Subject finished!"):"Get 3 right to clear it. Read the scrolls again, then retry.","lv-sub",w);
+ el("p",pass?(i+1<s.units.length?"Level cleared.":"Subject finished!"):"Get 3 right to clear it. Read the scrolls again, then retry.","lv-sub",w);
  var nav=el("div",undefined,"lv-nav lv-nav-col",w);
  if(pass&&i+1<s.units.length)btn("Next level →","lv-go",nav,function(){level(s,i+1);});
  btn("Try the quiz again","lv-back",nav,function(){quizStart(s,i);});

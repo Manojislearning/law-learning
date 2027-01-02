@@ -50,3 +50,4 @@ html.paper .cb-title,html.paper .cb-part h3,html.paper .cb-exam h3,html.paper .c
 html.paper .cb-row,html.paper .cb-tab:not(.is-on),html.paper .cb-search input{background-color:#fff}
 html.paper .case-link,html.paper .cb-word{font-weight:inherit!important}
 .cb-filter .tl-chip.is-on{background:#1b1b1b;border-color:#1b1b1b;color:#fff}
+.cb-group{margin:18px 2px 4px;font-size:.8rem;font-weight:850;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#5b6472)}

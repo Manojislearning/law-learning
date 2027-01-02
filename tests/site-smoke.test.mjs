@@ -75,7 +75,7 @@ test('Home has four main items: Learn, Cases, Notes, Games (v108)', () => {
     assert.ok(!home.includes('data-open="'+gone+'"'),gone+' must not be on Home');
   assert.ok(html.includes('id="learn-view"')&&html.includes('id="lawnotes-view"'));
   assert.ok(!html.includes('law-notes-view.js'),'Old Law Notes vault removed');
-  for(const f of ['./learn-view.js?v=108','./torts-notes-view.js?v=108','./app-core.js?v=108'])assert.ok(sw.includes(f)&&html.includes(f.slice(2)),f);
+  for(const f of ['./learn-view.js?v=109','./torts-notes-view.js?v=108','./app-core.js?v=108'])assert.ok(sw.includes(f)&&html.includes(f.slice(2)),f);
 });
 
 test('Static HTML has no duplicate element IDs', () => {
