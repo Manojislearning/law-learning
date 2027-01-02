@@ -258,7 +258,7 @@ function timeline(s,x){
 }
 
 /* v115: a unit is a page with tabs — Learn, Questions, Cases, Sections. */
-var TABS=[["learn","Learn"],["questions","Questions"],["cases","Cases"],["sections","Sections"]];
+var TABS=[["learn","Learn"],["questions","Questions"],["cases","Cases"],["sections","Sections"],["words","Words"]];
 function unitTopics(s,i){return examTopics(s).filter(function(t){return t.unit===i+1;});}
 function unitSections(s,i){var S=root.LAW_UNIT_SECTIONS;return S&&S[s.id+":"+i]||null;}
 function unitText(s,i){var S=root.LESSON_SCROLLS||{};return lessons(s,i).map(function(l){try{return JSON.stringify(l)+JSON.stringify(S[l.id]||{});}catch(e){return "";}}).join(" ");}
@@ -278,11 +278,11 @@ function level(s,i,tab){
  if(state.lastUnit!==s.id+":"+i){state.lastUnit=s.id+":"+i;if(!arguments[2])state.tab=tab="learn";}
  var w=clear(),u=s.units[i];
  el("p",s.name+" · "+u[0],"lv-kicker",w);el("h2",u[1],"lv-title",w);
- var counts={learn:1,questions:unitTopics(s,i).length,cases:unitCases(s,i).length,sections:(unitSections(s,i)||{rows:[]}).rows.length};
+ var counts={learn:1,questions:unitTopics(s,i).length,cases:unitCases(s,i).length,sections:(unitSections(s,i)||{rows:[]}).rows.length,words:unitWords(s,i).length};
  var bar=el("div",undefined,"lv-tabs",w);bar.setAttribute("role","tablist");
  TABS.forEach(function(t){if(!counts[t[0]])return;var b=btn(t[1],"lv-tab"+(t[0]===tab?" is-on":""),bar,function(){level(s,i,t[0]);});b.setAttribute("role","tab");b.setAttribute("aria-selected",t[0]===tab?"true":"false");b.setAttribute("data-tab",t[0]);});
  var body=el("div",undefined,"lv-tabbody",w);
- if(tab==="questions")tabQuestions(body,s,i);else if(tab==="cases")tabCases(body,s,i);else if(tab==="sections")tabSections(body,s,i);else tabLearn(body,s,i);
+ if(tab==="questions")tabQuestions(body,s,i);else if(tab==="cases")tabCases(body,s,i);else if(tab==="sections")tabSections(body,s,i);else if(tab==="words")tabWords(body,s,i);else tabLearn(body,s,i);
  top();var on=bar.querySelector(".is-on");if(on&&on.scrollIntoView)try{on.scrollIntoView({block:"nearest",inline:"center"});}catch(e){}
 }
 function tabLearn(w,s,i){
@@ -308,15 +308,97 @@ function tabQuestions(w,s,i){
  var list=el("div",undefined,"lv-list",w);
  unitTopics(s,i).forEach(function(t){topicCard(list,s,t);});
 }
+function caseRow(list,s,c){
+ var ls=LS(),book=root.LawCaseBook,F=root.LAW_CASE_FILMS||{};
+ var inBook=c.ref&&book&&book.cases&&book.cases.some(function(y){return y.id===c.ref;}),story=c.ref&&ls&&ls.has&&ls.has(c.ref);
+ var film=c.ref&&F[c.ref];
+ if(film){
+  var card=el("div",undefined,"lv-film-card",list);card.setAttribute("data-case-ref",c.ref);
+  el("strong",c.name,"lv-film-name",card);if(c.line)el("p",c.line,"lv-film-line",card);
+  var row=el("div",undefined,"lv-film-btns",card);
+  btn("🎬 Story","lv-film-btn",row,function(){filmStory(s,c.ref);}).setAttribute("data-film","story");
+  btn("📝 Revise","lv-film-btn",row,function(){filmRevise(s,c.ref);}).setAttribute("data-film","revise");
+  return;
+ }
+ var b=btn(undefined,"lv-tile lv-case",list,function(){openCaseRef(c.name,c.ref);});b.setAttribute("data-case-ref",c.ref||"");
+ el("span",story?"▶":inBook?"⚖️":"↗","lv-emoji lv-case-e",b).setAttribute("aria-hidden","true");
+ var t=el("span",undefined,"lv-text",b);el("strong",c.name,"",t);if(c.line)el("small",c.line,"",t);
+}
+function mustCases(s,i){
+ var M=root.LAW_UNIT_CASES&&root.LAW_UNIT_CASES[s.id+":"+i];if(!M)return null;
+ var all=unitCases(s,i),byRef={},byName={};all.forEach(function(c){if(c.ref)byRef[c.ref]=c;byName[bare(c.name)]=c;});
+ var book=root.LawCaseBook,S=root.LESSON_SCROLLS||{};
+ return M.map(function(r){var hit=(r[1]&&byRef[r[1]])||byName[bare(r[0])];var line=hit?hit.line:"";
+  if(!line&&r[1]){if(book&&book.cases){var bc=book.cases.filter(function(y){return y.id===r[1];})[0];if(bc)line=bc.rule;}if(!line&&S[r[1]]&&S[r[1]].cards&&S[r[1]].cards[0])line=S[r[1]].cards[0].p||"";}
+  return {name:r[0],ref:r[1],spell:r[2],line:line};});
+}
 function tabCases(w,s,i){
- el("p","Cases you can use in this unit's answers.","lv-sub",w);
- var list=el("div",undefined,"lv-list",w),ls=LS(),book=root.LawCaseBook;
- unitCases(s,i).forEach(function(c){
-  var inBook=c.ref&&book&&book.cases&&book.cases.some(function(y){return y.id===c.ref;}),story=c.ref&&ls&&ls.has&&ls.has(c.ref);
-  var b=btn(undefined,"lv-tile lv-case",list,function(){openCaseRef(c.name,c.ref);});b.setAttribute("data-case-ref",c.ref||"");
-  el("span",story?"▶":inBook?"⚖️":"↗","lv-emoji lv-case-e",b).setAttribute("aria-hidden","true");
-  var t=el("span",undefined,"lv-text",b);el("strong",c.name,"",t);if(c.line)el("small",c.line,"",t);
+ var must=mustCases(s,i),all=unitCases(s,i);
+ if(!must){var l0=el("div",undefined,"lv-list",w);all.forEach(function(c){caseRow(l0,s,c);});return;}
+ el("h3","Must know","lv-group",w);
+ var list=el("div",undefined,"lv-list",w);must.forEach(function(c){caseRow(list,s,c);});
+ var mr={},mn={};must.forEach(function(c){if(c.ref)mr[c.ref]=1;mn[bare(c.name)]=1;});
+ var seenRef={},more=all.filter(function(c){if(mr[c.ref]||mn[bare(c.name)])return false;if(c.ref){if(seenRef[c.ref])return false;seenRef[c.ref]=1;}return true;});
+ if(more.length){
+  var d=el("details",undefined,"lv-more",w);el("summary","More cases ("+more.length+")","",d);
+  var l2=el("div",undefined,"lv-list",d);more.forEach(function(c){caseRow(l2,s,c);});
+ }
+}
+
+/* 🎬 Story: full-screen scenes like a film script. 📝 Revise: the points to write in the exam. */
+var filmShell=null;
+function closeFilm(){if(filmShell){filmShell.remove();filmShell=null;doc.documentElement.style.overflow="";doc.removeEventListener("keydown",filmKey,true);}}
+function filmKey(e){if(e.key==="Escape"){e.preventDefault();closeFilm();}}
+function filmFrame(label){
+ closeFilm();doc.documentElement.style.overflow="hidden";
+ filmShell=el("div",undefined,"lvf",doc.body);filmShell.setAttribute("role","dialog");filmShell.setAttribute("aria-modal","true");filmShell.setAttribute("aria-label",label);
+ var top=el("div",undefined,"lvf-top",filmShell);btn("✕","lvf-x",top,closeFilm).setAttribute("aria-label","Close");
+ var prog=el("div",undefined,"lvf-prog",top);var fill=el("span",undefined,"",prog);
+ doc.addEventListener("keydown",filmKey,true);
+ return {shell:filmShell,set:function(f){fill.style.width=Math.round(Math.max(0,Math.min(1,f))*100)+"%";}};
+}
+function filmStory(s,ref){
+ var F=root.LAW_CASE_FILMS[ref],f=filmFrame("Story: "+F.title),sc=el("div",undefined,"lvf-scroll",f.shell);sc.tabIndex=0;
+ var first=el("section",undefined,"lvf-card lvf-title",sc);el("div","🎬","lvf-e",first);el("h2",F.title,"lvf-h",first);el("p",F.cite,"lvf-cite",first);el("p",F.note,"lvf-note",first);el("p","Swipe up ↑","lvf-hint",first);
+ F.scenes.forEach(function(sn){
+  var c=el("section",undefined,"lvf-card",sc);
+  el("div",sn.e,"lvf-e",c);el("p",sn.slug,"lvf-slug",c);el("p",sn.where,"lvf-where",c);
+  if(sn.dir)el("p","🎥 "+sn.dir,"lvf-dir",c);
+  var ls=el("div",undefined,"lvf-lines",c);sn.lines.forEach(function(l){var r=el("p",undefined,"lvf-line",ls);el("span",l[0],"lvf-who",r);el("span",l[1],"lvf-say",r);});
  });
+ var end=el("section",undefined,"lvf-card",sc);el("div","📝","lvf-e",end);el("h2","Now revise it","lvf-h",end);el("p","The points to write in your exam.","lvf-where",end);
+ btn("Open Revise →","lvf-go",end,function(){filmRevise(s,ref);});
+ sc.addEventListener("scroll",function(){var m=sc.scrollHeight-sc.clientHeight;f.set(m>0?sc.scrollTop/m:1);},{passive:true});
+ try{sc.focus({preventScroll:true});}catch(e){}
+}
+function filmRevise(s,ref){
+ var F=root.LAW_CASE_FILMS[ref],R=F.revise,f=filmFrame("Revise: "+F.title);f.set(1);
+ var b=el("div",undefined,"lvf-rev",f.shell);
+ el("p","📝 Revise","lvf-slug",b);el("h2",F.title,"lvf-h",b);el("p",F.cite,"lvf-cite",b);
+ function block(t,items,cls){var d=el("section",undefined,"lvf-block "+(cls||""),b);el("h3",t,"",d);if(typeof items==="string"){el("p",items,"",d);return;}var ul=el(cls==="is-tests"?"ol":"ul",undefined,"",d);items.forEach(function(x){el("li",x,"",ul);});}
+ block("Facts",R.facts);block("Issues",R.issue);block("Held",R.held);block("The six tests",R.tests,"is-tests");
+ block("✍️ Write this in the exam",R.write,"is-write");
+ el("p",R.link,"lvf-link",b);
+ var nav=el("div",undefined,"lvf-nav",b);btn("🎬 Watch the story","lvf-go lvf-go2",nav,function(){filmStory(s,ref);});btn("Done","lvf-go",nav,closeFilm);
+}
+
+/* v116: unit words — hard words from the unit's lessons + the must-know case names (to spell). */
+function unitWords(s,i){
+ var S=root.LESSON_SCROLLS||{},out=[],seen={};
+ function add(w){var k=low(w.w);if(!k||seen[k])return;seen[k]=1;out.push(w);}
+ lessons(s,i).forEach(function(l){((S[l.id]||{}).cards||[]).forEach(function(c){
+  if(c.k==="word"&&c.w&&c.means)add({w:c.w,m:c.means,parts:Array.isArray(c.parts)?c.parts.map(function(p){return p[0]+" — "+p[1];}).join(" · "):"",hook:c.hook||"",e:"📘"});
+ });});
+ (mustCases(s,i)||[]).forEach(function(c){if(!c.spell)return;var masked=c.name.split(c.spell).join(c.spell.replace(/[A-Za-z]/g,"_"));add({w:c.spell,m:"Case: "+(c.line||masked),fact:masked+(c.line?" — "+c.line:""),e:"⚖️",kind:"case"});});
+ return out;
+}
+function tabWords(w,s,i){
+ var ws=unitWords(s,i),cases=ws.filter(function(x){return x.kind==="case";}).length;
+ el("p",(ws.length-cases)+" words and "+cases+" case names from this unit.","lv-sub",w);
+ var go=btn("Play unit words →","lv-go lv-words-go",w,function(){var back=function(){state.pending=[s,i,"words"];if(root.LawAppCore&&root.LawAppCore.router)root.LawAppCore.router.navigate("learn");if(state.pending&&location.hash==="#learn"){var pd=state.pending;state.pending=null;state.restoredAt=Date.now();level(pd[0],pd[1],pd[2]);}};if(root.LawWordCourse&&root.LawWordCourse.openUnit)root.LawWordCourse.openUnit(s.id+":"+i,back);});go.setAttribute("data-words-go",s.id+":"+i);
+ el("p","📖 Learn · 🎯 Practice · 🔗 Match · ✍️ Spell · 🏆 Test","lv-sub",w);
+ var list=el("div",undefined,"lv-chips lv-word-chips",w);
+ ws.forEach(function(x){el("span",(x.kind==="case"?"⚖️ ":"")+x.w,"lv-chip lv-wchip",list);});
 }
 function tabSections(w,s,i){
  var S=unitSections(s,i);if(!S)return;
@@ -393,9 +475,9 @@ doc.addEventListener("click",function(e){
  if(state.screen==="practise"){if(state.fromUnit)level(state.s,state.i,"questions");else exam(state.s);return;}
  if(state.screen==="units")subjects();else if(state.screen==="level"||state.screen==="exam"||state.screen==="timeline")units(state.s);else level(state.s,state.i);
 },true);
-if(root.LawAppCore&&root.LawAppCore.router)root.LawAppCore.router.subscribe(function(r,prior){if(r==="learn"&&prior!=="learn")subjects();});
+if(root.LawAppCore&&root.LawAppCore.router)root.LawAppCore.router.subscribe(function(r,prior){if(r==="learn"&&prior!=="learn"){if(state.pending){var pd=state.pending;state.pending=null;state.restoredAt=Date.now();level(pd[0],pd[1],pd[2]);}else if(Date.now()-(state.restoredAt||0)>1500)subjects();}});
 
-root.LawLearn={subjects:SUBJECTS,open:function(subjectId,unit){
+root.LawLearn={subjects:SUBJECTS,unitWords:function(id,i){var s=SUBJECTS.filter(function(x){return x.id===id;})[0];return s?unitWords(s,i):[];},open:function(subjectId,unit){
  var s=SUBJECTS.filter(function(x){return x.id===subjectId;})[0];if(!s)return false;
  if(root.LawAppCore&&root.LawAppCore.router)root.LawAppCore.router.navigate("learn");
  if(typeof unit==="number"&&open(s,unit))level(s,unit);else units(s);return true;
@@ -403,7 +485,13 @@ root.LawLearn={subjects:SUBJECTS,open:function(subjectId,unit){
 subjects();
 
 var css=doc.createElement("style");
-css.textContent=".lv-tabs{display:flex;gap:8px;overflow-x:auto;margin:12px -4px 14px;padding:2px 4px 6px;position:sticky;top:0;z-index:2;background:var(--bg,#faf7f0);scrollbar-width:none}.lv-tabs::-webkit-scrollbar{display:none}.lv-tab{flex:1 0 auto;min-height:46px;padding:0 11px;border-radius:999px;border:2px solid var(--line,#e2ddd2);background:#fff;font:inherit;font-size:.97rem;font-weight:800;color:inherit;cursor:pointer}.lv-tab.is-on{background:#1b2a47;border-color:#1b2a47;color:#fff}"+
+css.textContent=".lv-words-go{margin:6px 0 10px}.lv-wchip{background:#fff;border:1px solid var(--line,#e2ddd2);cursor:default;font-weight:650}"+
+".lv-film-card{background:#fff;border:2px solid #1b2a47;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}.lv-film-name{font-size:1.08rem;line-height:1.35}.lv-film-line{margin:0;font-size:1rem;line-height:1.45;color:#3d4452}.lv-film-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}.lv-film-btn{min-height:52px;border-radius:14px;border:0;background:#1b2a47;color:#fff;font:inherit;font-size:1.02rem;font-weight:800;cursor:pointer}.lv-film-btn[data-film=revise]{background:#fff;color:#1b2a47;border:2px solid #1b2a47}.lv-more{margin-top:16px}.lv-more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:800;font-size:1rem;padding:0 4px;color:#1b2a47}.lv-more .lv-list{margin-top:8px}"+
+".lvf{position:fixed;inset:0;z-index:2100;background:#101521;color:#f4f1ea;display:flex;flex-direction:column}.lvf-top{display:flex;align-items:center;gap:12px;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top))}.lvf-x{width:44px;height:44px;border:0;background:none;color:#9aa3b5;font-size:1.3rem;cursor:pointer}.lvf-prog{flex:1;height:8px;border-radius:9px;background:#2a3246;overflow:hidden}.lvf-prog span{display:block;height:100%;width:0;background:#ffc800;transition:width .2s}"+
+".lvf-scroll{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;display:flex;flex-direction:column;outline:none;overscroll-behavior:contain}.lvf-card{flex:0 0 100%;height:100%;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:24px 24px 40px;max-width:640px;width:100%;margin:0 auto}.lvf-title{text-align:center;align-items:center}.lvf-e{font-size:3.6rem;line-height:1.1}.lvf .lvf-h{font-size:1.9rem;line-height:1.25;margin:12px 0 6px;color:#fff!important}.lvf-cite{margin:0;color:#ffc800;font-weight:700}.lvf-note{margin:14px 0 0;color:#9aa3b5;font-size:.95rem}.lvf-hint{margin-top:30px;color:#9aa3b5;font-weight:800}"+
+".lvf-slug{margin:12px 0 0;font-size:.9rem;font-weight:900;letter-spacing:.14em;color:#ffc800}.lvf-where{margin:4px 0 0;font-size:1.15rem;font-weight:800;color:#fff}.lvf-dir{margin:12px 0 0;font-size:1rem;font-style:italic;color:#9aa3b5;line-height:1.5}.lvf-lines{margin-top:18px;display:flex;flex-direction:column;gap:14px}.lvf-line{margin:0;display:flex;flex-direction:column;gap:3px}.lvf-who{font-size:.9rem;font-weight:850;color:#8fc2ff}.lvf-say{font-size:1.3rem;line-height:1.45;color:#fff}.lvf-go{min-height:54px;border-radius:16px;border:0;background:#ffc800;color:#1b1b1b;font:inherit;font-size:1.05rem;font-weight:900;cursor:pointer;margin-top:20px;width:100%}.lvf-go2{background:#2a3246;color:#fff}"+
+".lvf-rev{flex:1;overflow-y:auto;padding:8px 20px 40px;max-width:640px;width:100%;margin:0 auto;box-sizing:border-box}.lvf-block{background:#1a2131;border-radius:16px;padding:14px 16px;margin:12px 0}.lvf .lvf-block h3{margin:0 0 8px;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:#ffc800!important}.lvf-block p,.lvf-block li{font-size:1.1rem;line-height:1.55;margin:4px 0;color:#fff}.lvf-block ul,.lvf-block ol{padding-left:22px;margin:0}.lvf-block.is-write{background:#f4f1ea}.lvf .lvf-block.is-write h3{color:#1b2a47!important}.lvf-block.is-write li{color:#1b2a47;font-family:Georgia,serif}.lvf-link{color:#8fc2ff;font-size:1rem;line-height:1.5}.lvf-nav{display:grid;gap:10px}"+
+".lv-tabs{display:flex;gap:8px;overflow-x:auto;margin:12px -4px 14px;padding:2px 4px 6px;position:sticky;top:0;z-index:2;background:var(--bg,#faf7f0);scrollbar-width:none}.lv-tabs::-webkit-scrollbar{display:none}.lv-tab{flex:1 0 auto;min-height:46px;padding:0 11px;border-radius:999px;border:2px solid var(--line,#e2ddd2);background:#fff;font:inherit;font-size:.97rem;font-weight:800;color:inherit;cursor:pointer}.lv-tab.is-on{background:#1b2a47;border-color:#1b2a47;color:#fff}"+
 ".lv .lv-case .lv-text strong{font-size:1.05rem}.lv .lv-case .lv-text small{font-size:1rem!important;line-height:1.45;color:#3d4452}.lv .lv-chip{font-size:.98rem}.lv .lv-link-h{font-size:.82rem}.lv .lv-sub{font-size:1rem}.lv-case-e{font-size:1.3rem;flex:0 0 28px;text-align:center}.lv-secs{display:flex;flex-direction:column;gap:10px}.lv-sec{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line,#e2ddd2);border-radius:16px;padding:14px 16px}.lv-sec-k{font-size:1.1rem;color:#1b2a47}.lv-sec-t{font-size:1.02rem;line-height:1.5}.lv-card-k{font-size:.9rem!important}.lv-card-t{font-size:1.08rem!important}"+
 ".lv-card.lv-qcard{flex-direction:row;align-items:center;gap:12px;text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;border:2px solid #1b2a47}.lv-qcard-t{flex:1;font-size:1.05rem;font-weight:700;line-height:1.45}.lv-card-q{margin:2px 0;font-size:.95rem;line-height:1.45;font-style:italic}.lv-practise{margin-top:4px}.lv-qimg{margin:12px 0;background:#fff;border:1px solid var(--line,#e2ddd2);border-radius:14px;padding:10px;overflow:hidden}.lv-qimg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px;background:#f4f4f4}.lv-qimg img{display:block;width:900px;max-width:none;height:auto}.lv-qimg-hint{margin:6px 0 0;font-size:.78rem;font-weight:800;color:var(--muted,#5b6472)}.lv-qimg-text{margin:8px 0 0;font-weight:750;line-height:1.45}.lv-qimg figcaption{margin-top:8px;font-size:.8rem;color:var(--muted,#5b6472);line-height:1.4}.lv-mine{background:#fff;border:1px solid var(--line,#e2ddd2);border-radius:14px;padding:6px 14px 12px;margin-bottom:10px}.lv-none{font-size:.88rem;color:var(--muted,#5b6472)}"+
 ".lv-search input{width:100%;box-sizing:border-box;min-height:50px;padding:10px 14px;border:2px solid var(--line,#e2ddd2);border-radius:14px;font:inherit;font-size:1rem;background:#fff}.lv-results{display:flex;flex-direction:column;gap:6px;margin:8px 0}.lv-result{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line,#e2ddd2);border-radius:12px;background:#fff;font:inherit;font-size:.92rem;color:inherit;cursor:pointer}.lv-result-t{flex:1}.lv-result strong{font-size:.8rem;color:#2b70c9;white-space:nowrap}.lv-check{margin:12px 0}.lv-check:disabled{background:#cfd3da;cursor:default}"+

@@ -53,6 +53,39 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    await page.waitForSelector(".ls[role=dialog]");await page.evaluate(()=>window.LessonScroll.close());
    await page.locator("#back-home").tap();await page.waitForSelector("#learn-view .lv-level");
    await page.locator("#back-home").tap();
+   /* v116: Cases tab = must know + folded "More cases"; Ajay Hasia has 🎬 Story and 📝 Revise. */
+   await page.locator('#learn-view [data-subject="constitution"]').tap();
+   await page.locator("#learn-view .lv-level").nth(1).tap();
+   await page.locator('#learn-view .lv-tab[data-tab="cases"]').tap();
+   const must=await page.locator("#learn-view .lv-list").first().locator(".lv-case, .lv-film-card").count();
+   assert.ok(must>=3&&must<=7,"must-know count "+must);
+   assert.equal(await page.locator("#learn-view details.lv-more").count(),1);
+   await page.locator('#learn-view [data-film="story"]').tap();
+   await page.waitForSelector(".lvf .lvf-card");
+   assert.ok(await page.locator(".lvf .lvf-card").count()>=9,"title + scenes + end");
+   const full=await page.evaluate(()=>{const s=document.querySelector(".lvf-scroll"),c=s.querySelector(".lvf-card");return Math.abs(c.getBoundingClientRect().height-s.clientHeight)<2;});assert.ok(full,"full-screen scenes");
+   await page.evaluate(()=>{const s=document.querySelector(".lvf-scroll");s.scrollTop=s.scrollHeight;});
+   await page.locator(".lvf .lvf-go").tap();
+   await page.waitForSelector(".lvf-rev .is-write li");
+   assert.ok(await page.locator(".lvf-rev .is-tests li").count()===6,"six tests");
+   await page.locator(".lvf-x").tap();
+   /* v116: Words tab → unit words in Words → ✍️ Spell puzzle → Back returns to the unit. */
+   await page.locator('#learn-view .lv-tab[data-tab="words"]').tap();
+   assert.ok(await page.locator("#learn-view .lv-wchip").count()>=10);
+   await page.locator("#learn-view [data-words-go]").tap();
+   await page.waitForSelector('.wl-unit[data-unit="uw-constitution-1"]');
+   const road=page.locator('.wl-unit[data-unit="uw-constitution-1"] + .wl-road');
+   await road.locator('.wl-node[data-stage="spell"]').tap();
+   await page.waitForSelector(".wlx-slots .wlx-slot");
+   /* Solve the first word: fill wrong first, fix, then right. */
+   const target=await page.evaluate(()=>{const u=window.LawWordCourse.unit("uw-constitution-1");return window.LawWordCourse.stagesOf(u).find(s=>s.t==="spell").words[0].w;});
+   const letters=target.replace(/[^A-Za-z]/g,"").toUpperCase().split("");
+   for(const L of letters){const idx=await page.evaluate(L=>[...document.querySelectorAll(".wlx-tile-l")].findIndex(t=>!t.disabled&&t.textContent===L),L);await page.locator(".wlx-tile-l").nth(idx).tap();}
+   await page.waitForSelector(".wlx-spell-msg.is-good");
+   await page.locator(".wlx-x").tap();
+   await page.locator("#back-home").tap();
+   await page.waitForSelector('#learn-view .lv-tab.is-on[data-tab="words"]');
+   await page.locator("#back-home").tap();await page.waitForSelector("#learn-view .lv-level");await page.locator("#back-home").tap();
    /* Constitution Unit II → Questions → the real Article 12 question → practise → back to Questions. */
    await page.locator('#learn-view [data-subject="constitution"]').tap();
    await page.locator("#learn-view .lv-level").nth(1).tap();

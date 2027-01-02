@@ -1,4 +1,4 @@
-/* Legal Words v109 (v110: no voice; Learn is one full screen per card; the quiz button stays in one place) — a Duolingo-style word course (Games → Legal Words).
+/* Legal Words v109 (v116: unit words sections + ✍️ Spell puzzle stage; v110: no voice; Learn is one full screen per card; the quiz button stays in one place) — a Duolingo-style word course (Games → Legal Words).
    Sections → units → stages on a winding path. All stages are open.
    Stage types and how to clear them:
      📖 Learn    — scroll down through the word cards (meaning, parts, hook, opposite, don't-mix-up, example, fact) to the end.
@@ -75,10 +75,26 @@ function stagesOf(u){
  if(groups.length>1&&groups[groups.length-1].length<2){var last=groups.pop();groups[groups.length-1]=groups[groups.length-1].concat(last);}
  groups.forEach(function(g,k){st.push({t:"learn",icon:"📖",name:"Learn "+(k+1),words:g});st.push({t:"practice",icon:"🎯",name:"Practice "+(k+1),words:g});});
  st.push({t:"match",icon:"🔗",name:"Match",words:u.words});
+ if(u.spell){var sp=u.words.filter(function(w){return w.kind==="case";}).concat(u.words.filter(function(w){return w.kind!=="case"&&w.w.length<=14;}).slice(0,3)).slice(0,8);if(sp.length)st.push({t:"spell",icon:"✍️",name:"Spell",words:sp});}
  st.push({t:"test",icon:"🏆",name:"Unit test",words:u.words});
  u.stages=st;return st;
 }
 var UNIT_BY_ID={};SECTIONS.forEach(function(s){s.units.forEach(function(u){u.section=s;UNIT_BY_ID[u.id]=u;});});
+/* v116: unit words — one section per subject, one unit per KSLU unit: hard words from the unit's lessons + must-know case names. */
+var unitBuilt=false;
+function buildUnitWords(){
+ if(unitBuilt||!root.LawLearn||!root.LawLearn.unitWords)return;unitBuilt=true;
+ var COL={constitution:"#2b70c9",contract:"#e5a000",torts:"#58a700",family:"#00a2a2",bns:"#ea2b2b"};
+ var made=[];
+ root.LawLearn.subjects.forEach(function(sub){
+  if(!sub.data())return;
+  var units=sub.units.map(function(uu,i){var ws=root.LawLearn.unitWords(sub.id,i);return {id:"uw-"+sub.id+"-"+i,title:uu[0]+" · "+uu[1],e:sub.emoji,words:ws,spell:true,key:sub.id+":"+i};}).filter(function(u){return u.words.length>=2;});
+  if(!units.length)return;
+  var sec={id:"uw-"+sub.id,title:sub.name+" — unit words",e:sub.emoji,color:COL[sub.id]||"#1cb0f6",units:units,unitWords:true};
+  units.forEach(function(u){u.section=sec;UNIT_BY_ID[u.id]=u;});made.push(sec);
+ });
+ SECTIONS.unshift.apply(SECTIONS,made);
+}
 function allWords(){var a=[];SECTIONS.forEach(function(s){s.units.forEach(function(u){a=a.concat(u.words);});});return a;}
 
 /* ───── Progress ───── */
@@ -110,13 +126,20 @@ chooser.classList.add("wl-only");
 var box=el("section",undefined,"wl");box.hidden=true;box.setAttribute("aria-label","Legal Words");
 app.insertBefore(box,chooser.nextSibling);
 var view={mode:"home",section:null};
-function open(){chooser.hidden=true;box.hidden=false;home();}
+function open(){buildUnitWords();view.returnTo=null;chooser.hidden=true;box.hidden=false;home();}
+/* Open one unit's words from a Learn unit; Back returns to that unit. */
+function openUnit(key,returnTo){
+ buildUnitWords();var u=UNIT_BY_ID["uw-"+String(key).replace(":","-")];if(!u)return false;
+ if(root.LawAppCore&&root.LawAppCore.router)root.LawAppCore.router.navigate("words");
+ chooser.hidden=true;box.hidden=false;path(u.section,u);view.returnTo=returnTo||null;return true;
+}
 function close(){closeStage();box.hidden=true;chooser.hidden=false;hush();}
 function hush(){} /* v110: no voice */
 entry.addEventListener("click",open);
 doc.addEventListener("click",function(e){if(e.target.closest('[data-open="words"]'))setTimeout(open,0);},true);
 doc.addEventListener("click",function(e){
  if(!e.target.closest("#back-home")||location.hash!=="#words"||box.hidden)return;
+ if(view.returnTo){var back=view.returnTo;view.returnTo=null;e.preventDefault();e.stopImmediatePropagation();close();back();return;}
  if(view.mode==="home"){close();return;} /* router goes home */
  e.preventDefault();e.stopImmediatePropagation();home();
 },true);
@@ -144,7 +167,7 @@ function home(){
 
 /* ───── Path: units with winding stage nodes ───── */
 var WAVE=[0,44,70,44,0,-44,-70,-44];
-function path(s){
+function path(s,focus){
  view.mode="path";view.section=s;box.textContent="";
  el("h2",s.e+" "+s.title,"wl-title",box);
  var started=false;
@@ -165,7 +188,7 @@ function path(s){
   });
  });
  top();
- var now=box.querySelector(".wl-node.is-now");if(now&&now.scrollIntoView)try{now.scrollIntoView({block:"center"});}catch(e){}
+ var now=focus?box.querySelector('.wl-unit[data-unit="'+focus.id+'"]'):box.querySelector(".wl-node.is-now");if(now&&now.scrollIntoView)try{now.scrollIntoView({block:focus?"start":"center"});}catch(e){}
 }
 
 /* ───── Stage overlay ───── */
@@ -185,7 +208,49 @@ function frame(title,withHearts){
  doc.addEventListener("keydown",onKey,true);
  return {body:body,foot:foot,shell:shell,set:function(f){fill.style.width=Math.max(0,Math.min(100,Math.round(f*100)))+"%";},hearts:hearts};
 }
-function stage(u,i){var st=stagesOf(u)[i];if(st.t==="learn")learn(u,i,st);else if(st.t==="match")match(u,i,st);else quiz(u,i,st);}
+function stage(u,i){var st=stagesOf(u)[i];if(st.t==="learn")learn(u,i,st);else if(st.t==="match")match(u,i,st);else if(st.t==="spell")spell(u,i,st);else quiz(u,i,st);}
+
+/* ✍️ Spell: pick letters to build the word or case name; tap a placed letter to take it back. Wrong letters turn red — swap them. */
+function spell(u,i,st){
+ var f=frame(st.name+": "+u.title,false),list=st.words.slice(),pos=0,checks=0,wrongChecks=0;
+ function one(){
+  var w=list[pos],target=w.w,b=f.body;b.textContent="";f.foot.hidden=true;f.set(pos/list.length);
+  el("p",w.kind==="case"?"Spell the case name":"Spell the word","wlx-kind",b);
+  el("div",w.e||"✍️","wlx-spell-e",b).setAttribute("aria-hidden","true");
+  el("p",w.kind==="case"?(w.fact||""):w.m,"wlx-q wlx-spell-clue",b);
+  var slotsBox=el("div",undefined,"wlx-slots",b),poolBox=el("div",undefined,"wlx-pool",b);
+  var slots=[],chars=target.split("");
+  chars.forEach(function(ch){
+   if(!/[A-Za-z]/.test(ch)){el("span",ch===" "?"\u00a0":ch,"wlx-fixed"+(ch===" "?" is-space":""),slotsBox);return;}
+   var sl=btn("","wlx-slot",slotsBox,function(){if(!sl.dataset.tile)return;var t=poolBox.querySelector('[data-id="'+sl.dataset.tile+'"]');if(t){t.disabled=false;t.classList.remove("is-used");}sl.textContent="";delete sl.dataset.tile;sl.classList.remove("is-wrong","is-right");});
+   sl.setAttribute("aria-label","Empty letter");slots.push({el:sl,want:ch.toUpperCase()});
+  });
+  var letters=slots.map(function(x){return x.want;}),ABC="ABCDEFGHIJKLMNOPRSTUVWY";
+  for(var d=0;d<Math.min(3,Math.max(2,Math.round(letters.length/4)));d++)letters.push(ABC.charAt(Math.floor(Math.random()*ABC.length)));
+  shuffle(letters).forEach(function(L,k){
+   var t=btn(L,"wlx-tile-l",poolBox,function(){
+    var empty=slots.filter(function(x){return !x.el.dataset.tile;})[0];if(!empty)return;
+    empty.el.textContent=L;empty.el.dataset.tile=String(k);empty.el.setAttribute("aria-label","Letter "+L);t.disabled=true;t.classList.add("is-used");
+    if(slots.every(function(x){return x.el.dataset.tile;}))check();
+   });t.setAttribute("data-id",String(k));
+  });
+  function check(){
+   checks++;var bad=0;
+   slots.forEach(function(x){var ok=x.el.textContent===x.want;x.el.classList.toggle("is-right",ok);x.el.classList.toggle("is-wrong",!ok);if(!ok)bad++;});
+   if(bad){wrongChecks++;miss(w);var h=b.querySelector(".wlx-spell-msg")||el("p","","wlx-spell-msg",b);h.textContent="Tap the red letters to take them out, then pick again.";return;}
+   slotsBox.classList.add("is-done");
+   var h2=b.querySelector(".wlx-spell-msg")||el("p","","wlx-spell-msg",b);h2.textContent="✓ "+target;h2.classList.add("is-good");
+   f.foot.hidden=false;f.foot.textContent="";f.foot.className="wlx-foot is-good";
+   btn(pos+1<list.length?"Continue":"Finish","wlx-go",f.foot,function(){pos++;if(pos<list.length)one();else end();}).focus();
+  }
+ }
+ function end(){
+  f.foot.hidden=true;var b=f.body;b.textContent="";f.set(1);var stars=wrongChecks===0?3:wrongChecks<=2?2:1;award(u,i,stars,10);
+  el("div","★★★".slice(0,stars)+"☆☆☆".slice(0,3-stars),"wlx-stars",b);el("h2","All spelt!","wlx-w",b);el("p",wrongChecks?wrongChecks+" fix"+(wrongChecks>1?"es":"")+" needed.":"No mistakes!","wlx-m",b);el("p","+10 XP","wlx-xp",b);
+  var n=el("div",undefined,"wlx-col",b);var nx=stagesOf(u)[i+1];if(nx)btn("Next: "+nx.name+" →","wlx-go",n,function(){stage(u,i+1);});btn("Back to the path","wlx-back",n,quit);
+ }
+ one();
+}
 
 /* 📖 Learn: one full screen per card — swipe up for the next one (word → break it down → remember it → …). */
 var AIDS=[["parts","🧩","Break it down"],["hook","🧠","Remember it"],["opp","↔️","Opposite"],["pair","⚠️","Don't confuse with"],["ex","📝","In a sentence"],["fact","💡","Did you know?"]];
@@ -333,7 +398,7 @@ function review(){
  quiz(u,0,{t:"practice",name:"Mistakes"},shuffle(qs));
 }
 
-root.LawWordCourse={sections:SECTIONS,stagesOf:stagesOf,unit:function(id){return UNIT_BY_ID[id]||null;},open:open,
+root.LawWordCourse={sections:SECTIONS,stagesOf:stagesOf,unit:function(id){buildUnitWords();return UNIT_BY_ID[id]||null;},open:open,openUnit:openUnit,
  count:function(){return allWords().length;}};
 
 /* Deep link: #wordlevels or #legalwords opens the course. */
@@ -364,6 +429,8 @@ css.textContent="#w-chooser.wl-only>*:not(.wl-entry){display:none!important}"+
 ".wlx-go,.wlx-back{width:100%;min-height:52px;border-radius:16px;font:inherit;font-weight:850;font-size:1rem;cursor:pointer;text-transform:uppercase;letter-spacing:.04em;margin-top:8px}.wlx-go{background:#58cc02;color:#fff;border:0;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}.wlx-go:disabled{background:#e5e5e5;color:#afafaf;box-shadow:none;cursor:default}.wlx-back{background:#fff;border:2px solid #e5e5e5;color:#4b4b4b}"+
 ".wlx-col{display:flex;flex-direction:column;gap:10px}.wlx-match{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wlx-tile{min-height:64px;padding:10px;border:2px solid #e5e5e5;border-bottom-width:4px;border-radius:14px;background:#fff;font:inherit;font-size:.9rem;line-height:1.3;color:inherit;cursor:pointer}.wlx-tile-w{font-weight:800;font-size:1rem}.wlx-tile.is-picked{border-color:#84d8ff;background:#ddf4ff}.wlx-tile.is-matched{opacity:.35;border-color:#58cc02}.wlx-tile.is-wrong{border-color:#ff4b4b;background:#ffdfe0}"+
 ".wlx-big{font-size:3.4rem;text-align:center;margin-top:20px}.wlx-stars{font-size:2.8rem;color:#ffc800;letter-spacing:4px;text-align:center;margin-top:24px}.wlx-body>.wlx-w,.wlx-body>.wlx-m,.wlx-xp{text-align:center}.wlx-xp{color:#ff9600;font-weight:900;font-size:1.1rem}"+
+".wlx-spell-e{font-size:2.6rem;text-align:center;margin-top:6px}.wlx-spell-clue{text-align:center;font-size:1.15rem!important}.wlx-slots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 18px}.wlx-slot{width:38px;height:48px;border:0;border-bottom:4px solid #c9c9c9;background:#f4f4f4;border-radius:8px 8px 4px 4px;font:inherit;font-size:1.45rem;font-weight:900;color:#1f2430;cursor:pointer;padding:0}.wlx-slot.is-wrong{background:#ffdfe0;border-bottom-color:#ff4b4b;color:#c62828}.wlx-slot.is-right{background:#d7ffb8;border-bottom-color:#58cc02;color:#3a7a00}.wlx-fixed{display:flex;align-items:flex-end;font-size:1.45rem;font-weight:900;height:48px}.wlx-fixed.is-space{width:14px}"+
+".wlx-pool{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.wlx-tile-l{width:48px;height:52px;border:2px solid #e5e5e5;border-bottom-width:5px;border-radius:12px;background:#fff;font:inherit;font-size:1.4rem;font-weight:900;color:#1f2430;cursor:pointer}.wlx-tile-l.is-used{visibility:hidden}.wlx-spell-msg{text-align:center;font-weight:800;font-size:1.05rem;color:#c62828;margin:14px 0 0}.wlx-spell-msg.is-good{color:#3a7a00}"+
 ".wl button:focus-visible,.wlx button:focus-visible{outline:3px solid #1cb0f6;outline-offset:2px}";
 doc.head.appendChild(css);
 })(window);

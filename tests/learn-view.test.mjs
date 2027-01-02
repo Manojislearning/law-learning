@@ -61,3 +61,12 @@ test("v115: every unit of the five subjects has a Sections list",()=>{
  const src=read("learn-view.js");
  for(const t of ['"learn","Learn"','"questions","Questions"','"cases","Cases"','"sections","Sections"'])assert.ok(src.includes(t),t);
 });
+test("v116: every unit has 2–7 must-know cases with a name to spell; Ajay Hasia has Story and Revise",()=>{
+ const ctx={window:{}};vm.runInNewContext(read("unit-cases-data.js"),ctx);
+ const M=ctx.window.LAW_UNIT_CASES,F=ctx.window.LAW_CASE_FILMS;
+ for(const subj of ["constitution","contract","torts","family","bns"])for(let u=0;u<5;u++){
+  const rows=M[subj+":"+u];assert.ok(rows&&rows.length>=2&&rows.length<=7,subj+":"+u);
+  for(const [name,,spell] of rows)assert.ok(spell&&name.includes(spell),name+" / "+spell);
+ }
+ const A=F["case-con-ajayhasia"];assert.ok(A.scenes.length>=8&&A.revise.tests.length===6&&A.revise.write.length>=2);
+});

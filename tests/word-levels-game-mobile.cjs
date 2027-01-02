@@ -41,7 +41,7 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    await page.locator('.wl-section[data-section="basic"]').tap();
    await page.waitForSelector(".wl-node");
    assert.equal(await page.locator(".wl-node:disabled").count(),0,"all stages open");
-   const first=await page.evaluate(()=>window.LawWordCourse.stagesOf(window.LawWordCourse.sections[0].units[0]).map(s=>s.t));
+   const first=await page.evaluate(()=>window.LawWordCourse.stagesOf(window.LawWordCourse.sections.find(s=>s.id==="basic").units[0]).map(s=>s.t));
    assert.deepEqual(first.slice(0,2),["learn","practice"]);assert.deepEqual(first.slice(-2),["match","test"]);
    /* Learn: no tap-to-reveal chips; aids are cards you scroll through. */
    await page.locator(".wl-node").first().tap();
@@ -79,12 +79,12 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    await page.locator(".wl-road").first().locator(".wl-node").nth(matchIdx).tap();
    await page.waitForSelector(".wlx-match");
    while(await page.locator(".wlx-match").count()){
-    const pairs=await page.evaluate(()=>{const W={};window.LawWordCourse.sections[0].units[0].words.forEach(w=>W[w.w]=w);return [...document.querySelectorAll(".wlx-tile-w:not(:disabled)")].map(b=>b.textContent);});
+    const pairs=await page.evaluate(()=>{const W={};window.LawWordCourse.sections.find(s=>s.id==="basic").units[0].words.forEach(w=>W[w.w]=w);return [...document.querySelectorAll(".wlx-tile-w:not(:disabled)")].map(b=>b.textContent);});
     if(!pairs.length){await page.waitForTimeout(400);continue;}
     const w=pairs[0];
     const wi=await page.evaluate(w=>[...document.querySelectorAll(".wlx-tile-w")].findIndex(b=>b.textContent===w&&!b.disabled),w);
     await page.locator(".wlx-tile-w").nth(wi).tap();
-    const mi=await page.evaluate(w=>{const x=window.LawWordCourse.sections[0].units[0].words.find(y=>y.w===w);const short=m=>{m=String(m||"").trim();if(m.length<=90)return m;const c=m.slice(0,88),sp=c.lastIndexOf(" ");return c.slice(0,sp>40?sp:88).replace(/[,;:]$/,"")+"…";};return [...document.querySelectorAll(".wlx-tile-m")].findIndex(b=>b.textContent===short(x.m)&&!b.disabled);},w);
+    const mi=await page.evaluate(w=>{const x=window.LawWordCourse.sections.find(s=>s.id==="basic").units[0].words.find(y=>y.w===w);const short=m=>{m=String(m||"").trim();if(m.length<=90)return m;const c=m.slice(0,88),sp=c.lastIndexOf(" ");return c.slice(0,sp>40?sp:88).replace(/[,;:]$/,"")+"…";};return [...document.querySelectorAll(".wlx-tile-m")].findIndex(b=>b.textContent===short(x.m)&&!b.disabled);},w);
     await page.locator(".wlx-tile-m").nth(mi).tap();
     await page.waitForTimeout(60);
     if(await page.locator(".wlx-stars").count())break;
