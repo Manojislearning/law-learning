@@ -19,7 +19,7 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    const page=await ctx.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(base);
    const labels=await page.locator("#home-view .home-main strong").allInnerTexts();
-   assert.deepEqual(labels,["Learn","Cases","Notes","Games"]);
+   assert.deepEqual(labels,["Learn","Cases","Games"]);
    await page.locator('#home-view [data-open="learn"]').tap();
    await page.waitForSelector("#learn-view.active .lv-tile");
    assert.equal(await page.locator("#learn-view .lv-tile").count(),5);
@@ -52,11 +52,20 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    await page.locator("#back-home").tap();await page.locator("#back-home").tap();
    await page.waitForSelector("#home-view.active");
    /* Notes: Torts only, five units, search works. */
-   await page.locator('#home-view [data-open="lawnotes"]').tap();
-   assert.equal(await page.locator("#lawnotes-view .tn-unit").count(),5);
-   await page.locator("#lawnotes-view input[type=search]").fill("volenti");
-   assert.ok(await page.locator("#lawnotes-view .tn-unit:not([hidden])").count()>=1);
-   await page.locator("#back-home").tap();await page.waitForSelector("#home-view.active");
+   /* v111: after the units — repeated exam questions and timelines. */
+   await page.locator('#home-view [data-open="learn"]').tap();
+   await page.locator('#learn-view [data-subject="contract"]').tap();
+   await page.locator('#learn-view [data-extra="exam"]').tap();
+   assert.ok(await page.locator("#learn-view .lv-card[data-topic]").count()>=5,"repeated topics listed");
+   await page.locator("#learn-view .lv-card-go").first().tap();
+   await page.waitForSelector("#learn-view .lv-steps");
+   await page.locator("#back-home").tap();await page.waitForSelector("#learn-view .lv-level");
+   const tl=page.locator("#learn-view [data-timeline]");assert.ok(await tl.count()>=3);
+   await tl.first().tap();assert.ok(await page.locator("#learn-view .lv-tl-item").count()>=4);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await page.locator("#back-home").tap();await page.waitForSelector("#learn-view .lv-level");
+   await page.locator('#learn-view [data-subject]').count();
+   await page.locator("#back-home").tap();await page.locator("#back-home").tap();await page.waitForSelector("#home-view.active");
    /* Cases has search. */
    await page.locator('#home-view [data-open="cases"]').tap();
    await page.waitForSelector("#cases-view input[type=search]");

@@ -1,4 +1,4 @@
-/* Learn v108 — one page for the KSLU Semester I syllabus.
+/* Learn v108 (v111: each subject also lists repeated exam questions and timelines after its units) — one page for the KSLU Semester I syllabus.
    Subjects → units as levels (one below the other) → each level plays that unit's scrolls in order,
    then a short 5-question quiz. 3 or more right clears the level (v109: all units open).
    Uses LESSON_SCROLLS (via window.LessonScroll) and the quiz questions in the path data files.
@@ -32,10 +32,10 @@ var SUBJECTS=[
  {id:"torts",name:"Law of Torts",emoji:"⚖️",data:function(){return root.TORTS_PATH;},
   units:[["Unit I","Nature & Foundations of Tort",["u1"]],["Unit II","General Defences & Vicarious Liability",["u2"]],
    ["Unit III","Negligence, Nuisance & Liability",["u3"]],["Unit IV","Torts Against Person & Property",["u4"]],["Unit V","Consumer & Motor Vehicle Law",["u5"]]]},
- {id:"family",name:"Family Law – I: Hindu Law",emoji:"👪",data:function(){return pathById("family-path");},
+ {id:"family",paper:"hindu",tl:"family",name:"Family Law – I: Hindu Law",emoji:"👪",data:function(){return pathById("family-path");},
   units:[["Unit I","Sources & Schools of Hindu Law",["f1"]],["Unit II","Marriage & Matrimonial Remedies",["f2"]],
    ["Unit III","Hindu Joint Family",null,["f3l1","f3l3"]],["Unit IV","Inheritance & Succession",null,["f3l4"]],["Unit V","Guardianship, Adoption & Maintenance",null,["f3l2"]]]},
- {id:"bns",name:"Criminal Law – I: BNS",emoji:"🚔",data:function(){return pathById("bns-path");},
+ {id:"bns",tl:"criminal",name:"Criminal Law – I: BNS",emoji:"🚔",data:function(){return pathById("bns-path");},
   units:[["Unit I","General Principles, Liability & Punishments",["b1","b2"]],["Unit II","Inchoate Crimes & Offences Against Women/Children",["b3","b4"]],
    ["Unit III","Offences Against the Human Body",["b5"]],["Unit IV","State, Public Tranquility & Public Justice",["b6"]],["Unit V","Property Offences & Other Offences",["b7"]]]}
 ];
@@ -85,6 +85,76 @@ function units(s){
   el("span",ok?String(i+1):"🔒","lv-num",b).setAttribute("aria-hidden","true");
   var t=el("span",undefined,"lv-text",b);el("strong",u[0]+" · "+u[1],"",t);
   el("small",got?stars(got):scrollIds(s,i).length+" scrolls + quiz","",t);
+ });
+ /* v111: after the units — repeated exam questions and timelines for this subject. */
+ var ex=examTopics(s),pr=examProblems(s);
+ if(ex.length||pr.length){
+  el("h3","Exam","lv-group",w);
+  var el2=el("div",undefined,"lv-list",w);
+  var b=btn(undefined,"lv-tile lv-extra",el2,function(){exam(s);});b.setAttribute("data-extra","exam");
+  el("span","📝","lv-emoji",b).setAttribute("aria-hidden","true");
+  var t=el("span",undefined,"lv-text",b);el("strong","Repeated exam questions","",t);el("small",ex.length+" topics · "+pr.length+" problems, from past KSLU papers","",t);
+  el("span","→","lv-arrow",b).setAttribute("aria-hidden","true");
+ }
+ var tls=timelines(s);
+ if(tls.length){
+  el("h3","Timelines","lv-group",w);
+  var tl=el("div",undefined,"lv-list",w);
+  tls.forEach(function(x){
+   var b=btn(undefined,"lv-tile lv-extra",tl,function(){timeline(s,x);});b.setAttribute("data-timeline",x.id);
+   el("span",x.kind==="steps"?"🪜":"🕰️","lv-emoji",b).setAttribute("aria-hidden","true");
+   var t=el("span",undefined,"lv-text",b);el("strong",x.title,"",t);el("small",(x.events||[]).length+(x.kind==="steps"?" steps":" events"),"",t);
+   el("span","→","lv-arrow",b).setAttribute("aria-hidden","true");
+  });
+ }
+ top();
+}
+
+var ROMAN=["","Unit I","Unit II","Unit III","Unit IV","Unit V"];
+function paperData(){return root.KSLU_PAPER_ANALYSIS||null;}
+function examTopics(s){var A=paperData();if(!A||!Array.isArray(A.topics))return [];var id=s.paper||s.id;
+ return A.topics.filter(function(t){return t.subject===id&&t.count>=2;}).sort(function(a,b){return b.count-a.count||a.unit-b.unit;});}
+function examProblems(s){var A=paperData();if(!A||!A.problems)return [];var list=A.problems[s.paper||s.id];
+ return Array.isArray(list)?list.slice().sort(function(a,b){return (b.sessions||[]).length-(a.sessions||[]).length;}):[];}
+function timelines(s){var T=root.LAW_TIMELINES;if(!T||!Array.isArray(T.list))return [];var id=s.tl||s.id;
+ return T.list.filter(function(x){return x.subject===id;}).sort(function(a,b){return (a.sem||1)-(b.sem||1);});}
+function month(x){var m=String(x).split("-"),names=["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return (names[+m[1]]||"")+" "+m[0];}
+
+function exam(s){
+ state.screen="exam";state.s=s;var w=clear(),A=paperData();
+ el("p",s.name,"lv-kicker",w);el("h2","Repeated exam questions","lv-title",w);
+ el("p","Topics asked most often in past KSLU papers"+(A&&A.range?" ("+A.range+")":"")+". This shows the past, not a guarantee for your paper.","lv-sub",w);
+ var list=el("div",undefined,"lv-list",w);
+ examTopics(s).forEach(function(t){
+  var c=el("article",undefined,"lv-card",list);c.setAttribute("data-topic",t.id);
+  el("small",(ROMAN[t.unit]||"")+" · asked in "+t.count+" of "+t.of+" papers","lv-card-k",c);
+  el("strong",t.topic,"lv-card-t",c);
+  if(t.sessions&&t.sessions.length)el("p",t.sessions.map(month).join(" · "),"lv-card-s",c);
+  if(t.unit>=1&&t.unit<=s.units.length)btn("Study "+ROMAN[t.unit]+" →","lv-card-go",c,function(){level(s,t.unit-1);});
+ });
+ var pr=examProblems(s);
+ if(pr.length){
+  el("h3","Problem questions","lv-group",w);
+  var pl=el("div",undefined,"lv-list",w);
+  pr.forEach(function(p){
+   var c=el("article",undefined,"lv-card",pl);
+   el("small",(p.sessions&&p.sessions.length>1?"Asked "+p.sessions.length+" times · ":"")+(p.sessions||[]).map(month).join(" · "),"lv-card-k",c);
+   el("strong",p.facts,"lv-card-t",c);
+   if(p.apply)el("p","How to answer: "+p.apply,"lv-card-a",c);
+   if(p.cite)el("p","Case: "+p.cite,"lv-card-s",c);
+  });
+ }
+ top();
+}
+
+function timeline(s,x){
+ state.screen="timeline";state.s=s;var w=clear();
+ el("p",s.name+" · Timeline","lv-kicker",w);el("h2",x.title,"lv-title",w);if(x.intro)el("p",x.intro,"lv-sub",w);
+ var ol=el("ol",undefined,"lv-tl",w);
+ (x.events||[]).forEach(function(e){
+  var li=el("li",undefined,"lv-tl-item",ol);
+  el("span",e.when,"lv-tl-when",li);
+  var d=el("div",undefined,"lv-tl-body",li);el("strong",e.title,"",d);if(e.text)el("p",e.text,"",d);if(e.why)el("p",e.why,"lv-tl-why",d);
  });
  top();
 }
@@ -176,7 +246,7 @@ function finish(){
 doc.addEventListener("click",function(e){
  if(!e.target.closest("#back-home")||location.hash!=="#learn"||state.screen==="subjects")return;
  e.preventDefault();e.stopImmediatePropagation();
- if(state.screen==="units")subjects();else if(state.screen==="level")units(state.s);else level(state.s,state.i);
+ if(state.screen==="units")subjects();else if(state.screen==="level"||state.screen==="exam"||state.screen==="timeline")units(state.s);else level(state.s,state.i);
 },true);
 if(root.LawAppCore&&root.LawAppCore.router)root.LawAppCore.router.subscribe(function(r,prior){if(r==="learn"&&prior!=="learn")subjects();});
 
@@ -188,7 +258,9 @@ root.LawLearn={subjects:SUBJECTS,open:function(subjectId,unit){
 subjects();
 
 var css=doc.createElement("style");
-css.textContent=".home-main{display:flex;flex-direction:column;gap:10px}.home-main .home-main-card{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:16px 20px}.home-main .home-main-card .home-arrow{position:static}.lv{max-width:560px;margin:0 auto;padding-bottom:24px}.lv-title{margin:8px 0 2px;font-size:1.45rem;line-height:1.25}.lv-sub{color:var(--muted,#5b6472);margin:4px 0 14px;font-size:.93rem}.lv-kicker{margin:6px 0 0;font-size:.78rem;font-weight:850;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#5b6472)}"+
+css.textContent=".lv-group{margin:22px 2px 8px;font-size:.8rem;font-weight:850;text-transform:uppercase;letter-spacing:.07em;color:var(--muted,#5b6472)}.lv-card{background:#fff;border:1px solid var(--line,#e2ddd2);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}.lv-card-k{font-size:.78rem;font-weight:800;color:#8a6a10}.lv-card-t{font-size:1rem;line-height:1.4}.lv-card-s{margin:0;font-size:.82rem;color:var(--muted,#5b6472)}.lv-card-a{margin:0;font-size:.93rem;line-height:1.5}.lv-card-go{align-self:flex-start;margin-top:4px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e2ddd2);background:#faf8f3;font:inherit;font-weight:800;font-size:.88rem;color:inherit;cursor:pointer}"+
+".lv-tl{list-style:none;padding:0;margin:14px 0;border-left:3px solid #e2ddd2;margin-left:8px}.lv-tl-item{position:relative;padding:0 0 18px 20px}.lv-tl-item:before{content:\"\";position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:#1b2a47;border:3px solid #fff}.lv-tl-when{display:inline-block;font-size:.8rem;font-weight:850;background:#1b2a47;color:#fff;border-radius:8px;padding:2px 8px;margin-bottom:6px}.lv-tl-body strong{display:block;font-size:1rem;line-height:1.35}.lv-tl-body p{margin:4px 0 0;line-height:1.5;font-size:.95rem}.lv-tl-why{color:var(--muted,#5b6472);font-style:italic}"+
+".home-main{display:flex;flex-direction:column;gap:10px}.home-main .home-main-card{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:16px 20px}.home-main .home-main-card .home-arrow{position:static}.lv{max-width:560px;margin:0 auto;padding-bottom:24px}.lv-title{margin:8px 0 2px;font-size:1.45rem;line-height:1.25}.lv-sub{color:var(--muted,#5b6472);margin:4px 0 14px;font-size:.93rem}.lv-kicker{margin:6px 0 0;font-size:.78rem;font-weight:850;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#5b6472)}"+
 ".lv-list{display:flex;flex-direction:column;gap:10px}.lv-tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line,#e2ddd2);border-radius:16px;background:#fff;font:inherit;color:inherit;cursor:pointer;min-height:64px}"+
 ".lv-tile.is-done{border-color:#c9b47a;background:#fffbef}.lv-tile.is-locked{opacity:.55;cursor:default}.lv-emoji{font-size:1.6rem}.lv-text{display:flex;flex-direction:column;gap:3px;flex:1}.lv-text strong{font-size:1rem;line-height:1.3}.lv-text small{color:var(--muted,#5b6472);font-size:.84rem}.lv-level.is-done .lv-text small{color:#b08a1c;letter-spacing:2px;font-size:1rem}.lv-arrow{color:var(--muted,#5b6472)}"+
 ".lv-num{flex:0 0 38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1b2a47;color:#fff;font-weight:850}.lv-level.is-locked .lv-num{background:#e9e4d8;color:inherit}"+

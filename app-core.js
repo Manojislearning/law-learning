@@ -17,7 +17,6 @@
     news:["Legal current affairs","Law News"],
     student:["KSLU · Student Resources","Student"],
     learn:["KSLU · Semester I","Learn"],
-    lawnotes:["Law of Torts","Notes"],
     timelines:["First-year law in order","Timelines"],
     calendar:["KSLU · Academic dates","Law Calendar"],
     updates:["KSLU · Rules and circulars","Updates & Rules"],

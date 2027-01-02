@@ -37,7 +37,7 @@ function setup(hash){
  assert.equal(home.querySelectorAll('[data-open="syllabus"],[data-open="subjects"],[data-open="papers"],a[href="./reader/?map=1"]').length,0);
  assert.equal(student.querySelectorAll('.student-hub-card').length,11);
  assert.equal(home.querySelectorAll('[data-open="notes"],#profile-open,#home-contract-lesson').length,0);
- assert.ok(student.querySelector('[data-open="lawnotes"]'));
+ assert.ok(!student.querySelector('[data-open="lawnotes"]'));
  assert.ok(!home.querySelector('[data-open="exam"],[data-open="links"],a[href="./reader/"]'));
  assert.equal(student.querySelectorAll('a[href^="./reader/"]').length,0);
  home.querySelector('[data-open="student"]').click();

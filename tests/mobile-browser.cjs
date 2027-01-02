@@ -426,8 +426,8 @@ async function run(){
     await page.waitForURL(/#student$/);
     const student=page.locator("#student-view");
     await student.waitFor({state:"visible"});
-    assert.equal(await student.locator(".student-hub-card").count(),14);
-    assert.equal(await student.locator('[data-open="lawnotes"]').count(),1);
+    assert.equal(await student.locator(".student-hub-card").count(),13);
+    assert.equal(await student.locator('[data-open="lawnotes"]').count(),0);
     const rectangles=await student.locator(".student-hub-card").evaluateAll(nodes=>nodes.map(node=>{
       const r=node.getBoundingClientRect();return {left:r.left,right:r.right,height:r.height};
     }));

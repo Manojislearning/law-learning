@@ -7,7 +7,7 @@ test("Home presents concise navigation labels without explanatory subheadlines",
  const home=html.split('<section id="home-view"')[1].split('<section id="student-view"')[0];
  const grid=home.split('<nav class="home-main"')[1].split("</nav>")[0];
  const labels=[...grid.matchAll(/<strong>([^<]+)<\/strong>/g)].map(v=>v[1]);
- assert.deepEqual(labels,["Learn","Cases","Notes","Games"],"v108: four main menu items");
+ assert.deepEqual(labels,["Learn","Cases","Games"],"v111: three main menu items");
  assert.ok(!/<p>|<small>|home-index/.test(grid),"Home navigation must not show secondary subtitles");
  assert.equal((home.match(/data-open="words"/g)||[]).length,1);
  for(const forbidden of ["Two levels:","KSLU · 3-Year LL.B</p>","rounded Markdown cards","Understand how your Semester"])
@@ -16,14 +16,14 @@ test("Home presents concise navigation labels without explanatory subheadlines",
   assert.ok(!home.includes(">"+label+"<"),"v108: removed from Home: "+label);
 });
 test("Student menu groups fourteen destinations without descriptions",()=>{
- const hub=html.split('<section id="student-view"')[1].split('<section id="lawnotes-view"')[0];
+ const hub=html.split('<section id="student-view"')[1].split('<section id="timelines-view"')[0];
  assert.deepEqual([...hub.matchAll(/<h3 class="student-group">([^<]+)<\/h3>/g)].map(m=>m[1]),["Study","Exams","You and links"]);
  assert.deepEqual([...hub.matchAll(/<strong>([^<]+)<\/strong>/g)].map(m=>m[1]),[
-  "Law Notes","Case Book","Timelines","Law Guide","Syllabus","Subjects","Continue Contract–I","Updates &amp; Rules","Law Calendar","Exam Papers &amp; Answers","Exam Pattern","Profile","Settings","Important Links"
+  "Case Book","Timelines","Law Guide","Syllabus","Subjects","Continue Contract–I","Updates &amp; Rules","Law Calendar","Exam Papers &amp; Answers","Exam Pattern","Profile","Settings","Important Links"
  ]);
  assert.ok(!/<p>|<small>|student-hub-number|student-hub-footnote/.test(hub));
  assert.ok(!hub.includes('href="./reader/'),"Law Notes open inside the app, not the separate reader");
- assert.ok(hub.includes('data-open="lawnotes"'));
+ assert.ok(!hub.includes('data-open="lawnotes"'),"v111: Notes removed");
  assert.ok(hub.includes('data-open="settings"'));
  assert.ok(css.includes("min-height:76px"),"Menu is expected to be compact");
 });

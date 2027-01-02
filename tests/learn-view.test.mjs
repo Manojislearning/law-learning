@@ -18,8 +18,12 @@ test("Learn maps every KSLU unit of five subjects to path lessons that have scro
  }
  for(const id of lessonIds)assert.ok(w.LESSON_SCROLLS[id],"scroll for "+id);
 });
-test("Torts Notes replace the old Law Notes vault and copy no book text",()=>{
- const src=read("torts-notes-view.js");
- assert.ok(!/innerHTML|localStorage/.test(src));
- assert.ok(src.includes("root.TORTS_PATH"));
+test("Notes were removed in v111",()=>{
+ assert.ok(!fs.existsSync("torts-notes-view.js"));
+ assert.ok(!read("index.html").includes('id="lawnotes-view"'));
+});
+test("Learn lists repeated exam questions and timelines after the units",()=>{
+ const src=read("learn-view.js");
+ assert.ok(src.includes("KSLU_PAPER_ANALYSIS")&&src.includes("LAW_TIMELINES"));
+ assert.ok(src.includes('paper:"hindu"')&&src.includes('tl:"criminal"'));
 });
