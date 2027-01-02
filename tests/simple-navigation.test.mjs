@@ -7,7 +7,7 @@ test("Home presents concise navigation labels without explanatory subheadlines",
  const home=html.split('<section id="home-view"')[1].split('<section id="student-view"')[0];
  const grid=home.split('<nav class="home-main"')[1].split("</nav>")[0];
  const labels=[...grid.matchAll(/<strong>([^<]+)<\/strong>/g)].map(v=>v[1]);
- assert.deepEqual(labels,["Learn","Cases","Games"],"v111: three main menu items");
+ assert.deepEqual(labels,["Learn","Words"],"v115: two main menu items");
  assert.ok(!/<p>|<small>|home-index/.test(grid),"Home navigation must not show secondary subtitles");
  assert.equal((home.match(/data-open="words"/g)||[]).length,1);
  for(const forbidden of ["Two levels:","KSLU · 3-Year LL.B</p>","rounded Markdown cards","Understand how your Semester"])
@@ -28,7 +28,7 @@ test("Student menu groups fourteen destinations without descriptions",()=>{
  assert.ok(css.includes("min-height:76px"),"Menu is expected to be compact");
 });
 test("Old Learn Words markup keeps its storage mapping (v107: its Legal/Difficult entries are removed at runtime by Word Levels)",()=>{
- assert.ok(core.includes('words:["Word games","Games"]'));
+ assert.ok(core.includes('words:["Legal words","Words"]'),'v115: Games renamed Words');
  assert.ok(word.includes('<strong>Legal Words</strong>'));
  assert.ok(word.includes('<strong>Difficult Words</strong>'));
  assert.ok(!word.includes('<span>LEVEL 1</span>'));

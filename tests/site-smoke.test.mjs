@@ -70,12 +70,12 @@ test('Every home navigation item points to a real route', () => {
 
 test('Home has four main items: Learn, Cases, Notes, Games (v108)', () => {
   const home = html.split('<section id="home-view"')[1]?.split('<section id="student-view"')[0] || '';
-  for(const open of ['learn','cases','words'])assert.ok(home.includes('data-open="'+open+'"'),open+' missing on Home');
-  for(const gone of ['student','practice','review','news','law-updates','lawnotes','syllabus','subjects','papers','exam','links','profile','settings','calendar','updates','guide','timelines','notes'])
+  for(const open of ['learn','words'])assert.ok(home.includes('data-open="'+open+'"'),open+' missing on Home');
+  for(const gone of ['cases','student','practice','review','news','law-updates','lawnotes','syllabus','subjects','papers','exam','links','profile','settings','calendar','updates','guide','timelines','notes'])
     assert.ok(!home.includes('data-open="'+gone+'"'),gone+' must not be on Home');
   assert.ok(html.includes('id="learn-view"')&&!html.includes('id="lawnotes-view"'));
   assert.ok(!html.includes('law-notes-view.js'),'Old Law Notes vault removed');
-  for(const f of ['./learn-view.js?v=114','./app-core.js?v=108'])assert.ok(sw.includes(f)&&html.includes(f.slice(2)),f);
+  for(const f of ['./learn-view.js?v=115','./app-core.js?v=115'])assert.ok(sw.includes(f)&&html.includes(f.slice(2)),f);
 });
 
 test('Static HTML has no duplicate element IDs', () => {

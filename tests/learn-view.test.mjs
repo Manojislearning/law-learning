@@ -51,3 +51,13 @@ test("Practice question has an image, a key with reasons for every item, and is 
   assert.match(p.url,/^https:\/\//);
  }
 });
+test("v115: every unit of the five subjects has a Sections list",()=>{
+ const ctx={window:{}};vm.runInNewContext(read("unit-sections-data.js"),ctx);
+ const S=ctx.window.LAW_UNIT_SECTIONS;
+ for(const subj of ["constitution","contract","torts","family","bns"])for(let u=0;u<5;u++){
+  const x=S[subj+":"+u];assert.ok(x&&x.act&&x.rows.length>=4,subj+":"+u);
+  for(const r of x.rows)assert.ok(r[0]&&r[1]&&r[1].split(" ").length<=20,subj+":"+u+" "+r[0]);
+ }
+ const src=read("learn-view.js");
+ for(const t of ['"learn","Learn"','"questions","Questions"','"cases","Cases"','"sections","Sections"'])assert.ok(src.includes(t),t);
+});
