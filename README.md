@@ -1,3 +1,10 @@
+## Version 106 — Word Levels (Stage 1)
+
+- New **Games → Word Levels**: one word per screen — emoji, word, 🔊, a one-line meaning. Memory aids open only when tapped: 🧩 Parts, 🔗 Hook, ↔️ Opposite, 👯 Don't mix up, 📝 Example, 💡 Fact.
+- Words grouped into levels of 8, each ending with an 8-question check and stars.
+- Stage 1: 8 basic levels (64 words) of the simple words that definitions and Bare Acts keep using — allowed or not, people in a case, rights and duties, saying and agreeing, court basics, time words, Bare Act words, proof words.
+- The old Legal Words list stays for search.
+
 ## Version 104 — "How to think" for every guided problem
 
 - Each of the 42 guided problems has a **🧠 Show me how to think** button: a 7-step think-aloud — read the last line, mark the key facts, find the unit, recall the rule, spot the turning point, apply, give a verdict.
