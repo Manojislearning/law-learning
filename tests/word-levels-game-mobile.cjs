@@ -30,7 +30,7 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
   for(const width of [320,390]){
    const ctx=await browser.newContext({viewport:{width,height:740},hasTouch:true,isMobile:true,serviceWorkers:"block"});
    const page=await ctx.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
-   await page.addInitScript(()=>{try{Object.defineProperty(window,"speechSynthesis",{value:undefined});}catch(e){}});
+   await page.addInitScript(()=>{});
    await page.goto(base);
    await page.locator('#home-view [data-open="words"]').tap();
    await page.waitForSelector(".wl .wl-section");
@@ -48,6 +48,10 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    await page.waitForSelector(".wlx .wlx-word");
    assert.equal(await page.locator(".wlx .wl-chip").count(),0);
    assert.ok(await page.locator(".wlx .wlx-aid").count()>=4,"aid cards shown in the scroll");
+   /* v110: each card fills the screen, one per swipe; no voice buttons. */
+   const sizes=await page.evaluate(()=>{const s=document.querySelector(".wlx-scroll");return {sh:s.clientHeight,cards:[...s.querySelectorAll(".wlx-card")].slice(0,3).map(c=>c.getBoundingClientRect().height)};});
+   assert.ok(sizes.sh>500&&sizes.cards.every(h=>Math.abs(h-sizes.sh)<2),"full-screen cards "+JSON.stringify(sizes));
+   assert.equal(await page.locator(".wlx").evaluate(n=>n.textContent.includes("🔊")),false);
    await page.evaluate(()=>{const s=document.querySelector(".wlx-scroll");s.scrollTop=s.scrollHeight;s.dispatchEvent(new Event("scroll"));});
    await page.locator(".wlx-end .wlx-go").tap();
    /* Practice: one wrong answer costs a heart and comes back. */
@@ -55,7 +59,11 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    let n=0,wrongDone=false;
    while(await page.locator(".wlx-q").count()&&n<40){
     let idx=await answer(page,wrongDone);if(idx<0)idx=0;
-    await page.locator(".wlx-opt").nth(idx).tap();await page.locator(".wlx-foot .wlx-go").tap();
+    await page.locator(".wlx-opt").nth(idx).tap();
+    const before=await page.locator(".wlx-foot .wlx-go").boundingBox();
+    await page.locator(".wlx-foot .wlx-go").tap();
+    const after=await page.locator(".wlx-foot .wlx-go").boundingBox();
+    assert.ok(Math.abs(before.y-after.y)<1&&Math.abs(before.x-after.x)<1,"Check/Continue button stays in one place");
     await page.locator(".wlx-foot .wlx-go").tap();
     if(!wrongDone){wrongDone=true;assert.match(await page.locator(".wlx-hearts").innerText(),/2/);}
     n++;

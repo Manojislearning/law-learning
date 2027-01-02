@@ -1,4 +1,4 @@
-/* Legal Words v109 — a Duolingo-style word course (Games → Legal Words).
+/* Legal Words v109 (v110: no voice; Learn is one full screen per card; the quiz button stays in one place) — a Duolingo-style word course (Games → Legal Words).
    Sections → units → stages on a winding path. All stages are open.
    Stage types and how to clear them:
      📖 Learn    — scroll down through the word cards (meaning, parts, hook, opposite, don't-mix-up, example, fact) to the end.
@@ -112,8 +112,7 @@ app.insertBefore(box,chooser.nextSibling);
 var view={mode:"home",section:null};
 function open(){chooser.hidden=true;box.hidden=false;home();}
 function close(){closeStage();box.hidden=true;chooser.hidden=false;hush();}
-function hush(){if(root.speechSynthesis)try{root.speechSynthesis.cancel();}catch(e){}}
-function say(t){if(!root.speechSynthesis||!root.SpeechSynthesisUtterance)return;try{root.speechSynthesis.cancel();var u=new root.SpeechSynthesisUtterance(t);u.lang="en-IN";u.rate=.9;root.speechSynthesis.speak(u);}catch(e){}}
+function hush(){} /* v110: no voice */
 entry.addEventListener("click",open);
 doc.addEventListener("click",function(e){if(e.target.closest('[data-open="words"]'))setTimeout(open,0);},true);
 doc.addEventListener("click",function(e){
@@ -182,26 +181,35 @@ function frame(title,withHearts){
  var prog=el("div",undefined,"wlx-prog",bar);var fill=el("span",undefined,"",prog);
  var hearts=withHearts?el("span","❤️ 3","wlx-hearts",bar):null;
  var body=el("div",undefined,"wlx-body",shell);
+ var foot=el("div",undefined,"wlx-foot",shell);foot.hidden=true; /* quiz footer: the button never moves */
  doc.addEventListener("keydown",onKey,true);
- return {body:body,set:function(f){fill.style.width=Math.max(0,Math.min(100,Math.round(f*100)))+"%";},hearts:hearts};
+ return {body:body,foot:foot,shell:shell,set:function(f){fill.style.width=Math.max(0,Math.min(100,Math.round(f*100)))+"%";},hearts:hearts};
 }
 function stage(u,i){var st=stagesOf(u)[i];if(st.t==="learn")learn(u,i,st);else if(st.t==="match")match(u,i,st);else quiz(u,i,st);}
 
-/* 📖 Learn: scroll to learn — every aid is its own card, no tapping to reveal. */
-var AIDS=[["parts","🧩","Parts of the word"],["hook","🔗","Memory hook"],["opp","↔️","Opposite"],["pair","👯","Don't mix up"],["ex","📝","Example"],["fact","💡","Fact"]];
+/* 📖 Learn: one full screen per card — swipe up for the next one (word → break it down → remember it → …). */
+var AIDS=[["parts","🧩","Break it down"],["hook","🧠","Remember it"],["opp","↔️","Opposite"],["pair","⚠️","Don't confuse with"],["ex","📝","In a sentence"],["fact","💡","Did you know?"]];
 function learn(u,i,st){
- var f=frame(st.name+": "+u.title,false),sc=el("div",undefined,"wlx-scroll",f.body);sc.tabIndex=0;
+ var f=frame(st.name+": "+u.title,false);f.body.classList.add("is-learn");
+ var sc=el("div",undefined,"wlx-scroll",f.body);sc.tabIndex=0;
  st.words.forEach(function(w,k){
-  var c=el("article",undefined,"wlx-word",sc);
+  var c=el("article",undefined,"wlx-card wlx-word",sc);
   el("div",w.e||u.e||"📘","wlx-e",c).setAttribute("aria-hidden","true");
-  var row=el("div",undefined,"wlx-wordrow",c);el("h2",w.w,"wlx-w",row);
-  if(root.speechSynthesis)btn("🔊","wlx-say",row,function(){say(w.w);}).setAttribute("aria-label","Say "+w.w);
+  el("h2",w.w,"wlx-w",c);
   el("p",w.m,"wlx-m",c);
-  if(k===0)el("p","Scroll down ↓","wlx-hint",c);
-  AIDS.forEach(function(a){if(!w[a[0]])return;var d=el("section",undefined,"wlx-aid",sc);var h=el("div",undefined,"wlx-aid-h",d);el("span",a[1],"",h).setAttribute("aria-hidden","true");el("strong",a[2],"",h);el("p",w[a[0]],"",d);});
+  if(k===0)el("p","Swipe up ↑","wlx-hint",c);
+  AIDS.forEach(function(a){if(!w[a[0]])return;
+   var d=el("section",undefined,"wlx-card wlx-aid",sc);
+   el("p",w.w,"wlx-aid-word",d);
+   el("div",a[1],"wlx-aid-e",d).setAttribute("aria-hidden","true");
+   el("p",a[2],"wlx-aid-h",d);
+   el("p",w[a[0]],"wlx-aid-t",d);
+  });
  });
- var end=el("div",undefined,"wlx-end",sc);
- el("p","That's all "+st.words.length+" words.","wlx-m",end);
+ var end=el("div",undefined,"wlx-card wlx-end",sc);
+ el("div","🎉","wlx-e",end).setAttribute("aria-hidden","true");
+ el("h2","Done!","wlx-w",end);
+ el("p","You met "+st.words.length+" words. Now test yourself.","wlx-m",end);
  var done=false;
  function finish(){if(done)return;done=true;award(u,i,3,10);}
  btn("Practise them →","wlx-go",end,function(){finish();var next=stagesOf(u)[i+1];if(next&&next.t==="practice")quiz(u,i+1,next);else quit();});
@@ -213,21 +221,23 @@ function learn(u,i,st){
 function pool(u){var own=u.words,sec=[];u.section.units.forEach(function(x){if(x!==u)sec=sec.concat(x.words);});return {own:own,sec:sec};}
 function others(w,P,n,field){
  var seenV={};seenV[low(w[field])]=1;var out=[];
- shuffle(P.own).concat(shuffle(P.sec)).concat(shuffle(allWords())).forEach(function(x){if(out.length>=n)return;var v=low(x[field]);if(!v||seenV[v])return;seenV[v]=1;out.push(x);});
+ shuffle(P.own).concat(shuffle(P.sec)).concat(shuffle(allWords())).forEach(function(x){if(out.length>=n)return;var v=low(x[field]);if(!v||seenV[v]||close2(w,x))return;seenV[v]=1;out.push(x);});
  return out;
 }
+/* Words named as "very close" or "don't confuse with" each other are never used as each other's wrong options. */
+function mentions(a,b){var t=low([a.pair,a.opp,a.hook].join(" "));if(!t)return false;var n=low(b.w);return n.length>2&&new RegExp("(^|[^a-z])"+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-z]|$)").test(t);}
+function close2(a,b){return a!==b&&(mentions(a,b)||mentions(b,a));}
 function mcq(prompt,right,wrong,extra){var o=shuffle([right].concat(wrong));var q={q:prompt,o:o,a:o.indexOf(right)};for(var k in extra)q[k]=extra[k];return q;}
 function makeQ(w,P,type){
  var ws=others(w,P,3,"w"),ms=others(w,P,3,"m");
  if(type==="fill"&&w.ex){var re=new RegExp("\\b"+w.w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i");if(re.test(w.ex))return mcq("Fill the gap: "+w.ex.replace(re,"____"),w.w,ws.map(function(x){return x.w;}),{w:w,kind:"Fill the gap"});}
- if(type==="listen"&&root.speechSynthesis)return mcq("Tap what you hear",w.w,ws.map(function(x){return x.w;}),{w:w,kind:"Listen",say:w.w});
  if(type==="tf"){var truth=Math.random()<.5,m=truth?w.m:(ms[0]||w).m;return {q:"True or false? ‘"+w.w+"’ means: "+short(m),o:["True","False"],a:truth||m===w.m?0:1,w:w,kind:"True or false",why:w.w+" means: "+w.m};}
  if(type==="word")return mcq("Which word means: "+short(w.m),w.w,ws.map(function(x){return x.w;}),{w:w,kind:"Pick the word"});
  return mcq("What does ‘"+w.w+"’ mean?",short(w.m),ms.map(function(x){return short(x.m);}),{w:w,kind:"Pick the meaning"});
 }
 function pairQs(u,words){var sets={};words.forEach(function(w){if(w.set)sets[w.set]=1;});return (u.pairs||[]).filter(function(p){return sets[p.set];}).map(function(p){var w=words.filter(function(x){return x.set===p.set&&x.w===p.o[p.a];})[0];return {q:p.q,o:p.o,a:p.a,w:w,kind:"Which word fits?"};});}
 function buildQs(u,words,n){
- var P=pool(u),types=["meaning","word","fill","listen","tf"],qs=[];
+ var P=pool(u),types=["meaning","word","fill","tf"],qs=[];
  words.forEach(function(w,k){qs.push(makeQ(w,P,types[k%types.length]));qs.push(makeQ(w,P,types[(k+2)%types.length]));});
  qs=qs.concat(pairQs(u,words));
  qs=shuffle(qs);return n?qs.slice(0,n):qs;
@@ -241,18 +251,19 @@ function quiz(u,i,st,custom){
   f.set(pos/total);var q=qs[pos],b=f.body;b.textContent="";
   el("p",q.kind||"","wlx-kind",b);
   var qt=el("p",q.q,"wlx-q",b);
-  if(q.say){btn("🔊 Play","wlx-play",b,function(){say(q.say);});setTimeout(function(){say(q.say);},250);}
   var opts=el("div",undefined,"wlx-opts",b),pick=-1;
-  var foot=el("div",undefined,"wlx-foot",b),check=btn("Check","wlx-go",foot,doCheck);check.disabled=true;
+  var foot=f.foot;foot.hidden=false;foot.textContent="";foot.className="wlx-foot";
+  var msg=el("div",undefined,"wlx-msg",foot);msg.setAttribute("aria-live","polite");
+  var check=btn("Check","wlx-go",foot,function(){if(checked)next();else doCheck();}),checked=false;check.disabled=true;
   q.o.forEach(function(o,k){var ob=btn(o,"wlx-opt",opts,function(){pick=k;Array.prototype.forEach.call(opts.children,function(x,j){x.classList.toggle("is-picked",j===k);});check.disabled=false;});ob.setAttribute("data-i",String(k));});
   function doCheck(){
    if(pick<0)return;var good=pick===q.a;
    Array.prototype.forEach.call(opts.children,function(x,j){x.disabled=true;if(j===q.a)x.classList.add("is-right");else if(j===pick)x.classList.add("is-wrong");});
    if(good){right++;if(q.w&&!u)hit(q.w);} /* a word leaves the mistakes list only when you get it right in the review */else{mistakes++;if(q.w)miss(q.w);if(!test){hearts--;if(f.hearts)f.hearts.textContent="❤️ "+Math.max(0,hearts);qs.push(q);}}
-   foot.textContent="";foot.className="wlx-foot "+(good?"is-good":"is-bad");
-   el("strong",good?["Nice!","Correct!","Great!"][Math.floor(Math.random()*3)]:"Correct answer: "+q.o[q.a],"",foot);
-   if(q.why&&!good)el("p",q.why,"",foot);else if(q.w&&!good)el("p",q.w.w+" — "+q.w.m,"",foot);
-   btn("Continue","wlx-go",foot,next).focus();
+   checked=true;foot.className="wlx-foot "+(good?"is-good":"is-bad");
+   el("strong",good?["Nice!","Correct!","Well done!","Spot on!"][Math.floor(Math.random()*4)]:"Answer: "+q.o[q.a],"",msg);
+   if(q.why&&!good)el("p",q.why,"",msg);else if(q.w&&!good)el("p",q.w.w+" — "+q.w.m,"",msg);
+   check.textContent="Continue";check.focus();
   }
   try{qt.focus&&opts.firstChild.focus({preventScroll:true});}catch(e){}
  }
@@ -262,10 +273,10 @@ function quiz(u,i,st,custom){
   if(pos>=qs.length)return end();
   ask();
  }
- function out(){var b=f.body;b.textContent="";f.set(pos/qs.length);el("div","💔","wlx-big",b);el("h2","Out of hearts","wlx-w",b);el("p","Read the words again, then try once more.","wlx-m",b);
+ function out(){f.foot.hidden=true;var b=f.body;b.textContent="";f.set(pos/qs.length);el("div","💔","wlx-big",b);el("h2","Out of hearts","wlx-w",b);el("p","Read the words again, then try once more.","wlx-m",b);
   var n=el("div",undefined,"wlx-col",b);btn("Try again","wlx-go",n,function(){quiz(u,i,st,custom);});if(u&&stagesOf(u)[i-1]&&stagesOf(u)[i-1].t==="learn")btn("Learn the words again","wlx-back",n,function(){learn(u,i-1,stagesOf(u)[i-1]);});btn("Close","wlx-back",n,quit);}
  function end(){
-  var b=f.body;b.textContent="";f.set(1);
+  f.foot.hidden=true;  var b=f.body;b.textContent="";f.set(1);
   var pass=test?right>=Math.ceil(total*.8):true,stars=test?(right===total?3:right>=total-1?2:1):(mistakes===0?3:mistakes<=2?2:1);
   if(pass&&u)award(u,i,stars,test?20:10);
   if(!u){bumpStreak();save();}
@@ -296,7 +307,7 @@ function match(u,i,st){
   function tile(w,side,col){
    var t=btn(side==="w"?w.w:short(w.m),"wlx-tile wlx-tile-"+side,col,function(){
     if(t.disabled)return;
-    if(!sel||sel.side===side){if(sel)sel.t.classList.remove("is-picked");sel={t:t,w:w,side:side};t.classList.add("is-picked");if(side==="w")say(w.w);return;}
+    if(!sel||sel.side===side){if(sel)sel.t.classList.remove("is-picked");sel={t:t,w:w,side:side};t.classList.add("is-picked");return;}
     if(sel.w===w){t.disabled=true;sel.t.disabled=true;t.classList.add("is-matched");sel.t.classList.add("is-matched");t.classList.remove("is-picked");sel.t.classList.remove("is-picked");sel=null;done++;left--;f.set(done/st.words.length);
      if(!left){r++;setTimeout(r<rounds.length?round:end,350);}}
     else{mistakes++;miss(w);var a=sel.t;a.classList.remove("is-picked");a.classList.add("is-wrong");t.classList.add("is-wrong");setTimeout(function(){a.classList.remove("is-wrong");t.classList.remove("is-wrong");},500);sel=null;}
@@ -342,14 +353,14 @@ css.textContent="#w-chooser.wl-only>*:not(.wl-entry){display:none!important}"+
 ".wl-start{position:absolute;top:-30px;background:#fff;border:2px solid var(--line,#e2ddd2);border-radius:10px;padding:2px 10px;font-size:.74rem;font-weight:900;color:#58a700;letter-spacing:.06em;z-index:1}"+
 ".wlx{position:fixed;inset:0;z-index:2000;background:#fff;display:flex;flex-direction:column;color:#1f2430}.wlx-top{display:flex;align-items:center;gap:12px;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top))}.wlx-x{width:44px;height:44px;border:0;background:none;font-size:1.3rem;color:#8a8f99;cursor:pointer}.wlx-prog{flex:1;height:14px;border-radius:9px;background:#e5e5e5;overflow:hidden}.wlx-prog span{display:block;height:100%;width:0;background:#58cc02;border-radius:9px;transition:width .3s}.wlx-hearts{font-weight:850;color:#ff4b4b;white-space:nowrap}"+
 ".wlx-body{flex:1;overflow:auto;padding:8px 18px 24px;max-width:600px;width:100%;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column}"+
-".wlx-scroll{flex:1;overflow-y:auto;scroll-snap-type:y proximity;display:flex;flex-direction:column;gap:14px;padding-bottom:30vh;outline:none}"+
-".wlx-word{scroll-snap-align:start;min-height:52vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:2px solid #e5e5e5;border-bottom-width:5px;border-radius:22px;padding:22px 16px}.wlx-e{font-size:3rem}.wlx-wordrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}.wlx-w{font-size:2rem;margin:8px 0 6px;line-height:1.2}.wlx-say,.wlx-play{border:2px solid #e5e5e5;border-radius:14px;background:#fff;min-height:44px;min-width:44px;font-size:1.1rem;cursor:pointer}.wlx-play{align-self:flex-start;padding:0 14px;font:inherit;font-weight:800;margin-bottom:8px}"+
-".wlx-m{font-size:1.1rem;line-height:1.5;margin:6px 0}.wlx-hint{margin-top:18px;color:#8a8f99;font-size:.85rem;font-weight:700}"+
-".wlx-aid{scroll-snap-align:start;border:2px solid #e5e5e5;border-radius:18px;padding:14px 16px;background:#fafafa}.wlx-aid-h{display:flex;gap:8px;align-items:center;font-size:.86rem;text-transform:uppercase;letter-spacing:.05em;color:#6b7280}.wlx-aid p{margin:6px 0 0;font-size:1.05rem;line-height:1.5}"+
-".wlx-end{scroll-snap-align:start;text-align:center;padding:20px 0}"+
+".wlx-body.is-learn{padding:0;max-width:none;min-height:0;overflow:hidden}.wlx-scroll{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;display:flex;flex-direction:column;outline:none;overscroll-behavior:contain}"+
+".wlx-card{flex:0 0 100%;height:100%;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 26px;max-width:640px;width:100%;margin:0 auto}.wlx-e{font-size:4.2rem;line-height:1.1}.wlx .wlx-w{font-size:2.8rem;font-family:inherit;margin:14px 0 10px;line-height:1.15;word-break:break-word}"+
+".wlx-m{font-size:1.45rem;line-height:1.5;margin:6px 0}.wlx-hint{margin-top:34px;color:#8a8f99;font-size:1rem;font-weight:800;animation:wlxUp 1.6s ease-in-out infinite}@keyframes wlxUp{50%{transform:translateY(-8px)}}"+
+".wlx-aid-word{font-size:1rem;font-weight:800;color:#8a8f99;margin:0 0 18px}.wlx-aid-e{font-size:3.6rem;line-height:1.1}.wlx-aid-h{margin:12px 0 10px;font-size:.95rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#1cb0f6}.wlx-aid-t{margin:0;font-size:1.55rem;line-height:1.5;font-weight:600}"+
+".wlx-end .wlx-go{max-width:420px;margin-top:22px}"+
 ".wlx-kind{margin:8px 0 0;font-size:.82rem;font-weight:850;text-transform:uppercase;letter-spacing:.06em;color:#8a8f99}.wlx-q{font-size:1.3rem;line-height:1.45;margin:8px 0 14px;font-weight:700}"+
 ".wlx-opts{display:grid;gap:10px}.wlx-opt{text-align:left;padding:14px 16px;border:2px solid #e5e5e5;border-bottom-width:4px;border-radius:16px;background:#fff;min-height:54px;font:inherit;font-size:1rem;line-height:1.4;color:inherit;cursor:pointer}.wlx-opt.is-picked{border-color:#84d8ff;background:#ddf4ff}.wlx-opt.is-right{border-color:#58cc02;background:#d7ffb8}.wlx-opt.is-wrong{border-color:#ff4b4b;background:#ffdfe0}.wlx-opt:disabled{color:inherit;cursor:default}"+
-".wlx-foot{margin-top:auto;padding-top:16px}.wlx-foot.is-good,.wlx-foot.is-bad{margin:16px -18px -24px;padding:16px 18px 24px}.wlx-foot.is-good{background:#d7ffb8;color:#3a7a00}.wlx-foot.is-bad{background:#ffdfe0;color:#c62828}.wlx-foot p{margin:6px 0 10px;color:#1f2430;line-height:1.45}"+
+".wlx-foot{flex:none;padding:12px 18px;padding-bottom:max(18px,env(safe-area-inset-bottom));border-top:2px solid #e5e5e5;background:#fff}.wlx-foot>*{max-width:600px;margin-left:auto;margin-right:auto}.wlx-msg:empty{display:none}.wlx-msg{padding-bottom:6px}.wlx-msg strong{font-size:1.15rem}.wlx-msg p{margin:6px 0 4px;color:#1f2430;line-height:1.45;max-height:30vh;overflow:auto}.wlx-foot.is-good{background:#d7ffb8;color:#3a7a00;border-top-color:#d7ffb8}.wlx-foot.is-bad{background:#ffdfe0;color:#c62828;border-top-color:#ffdfe0}.wlx-foot.is-bad .wlx-go{background:#ff4b4b}"+
 ".wlx-go,.wlx-back{width:100%;min-height:52px;border-radius:16px;font:inherit;font-weight:850;font-size:1rem;cursor:pointer;text-transform:uppercase;letter-spacing:.04em;margin-top:8px}.wlx-go{background:#58cc02;color:#fff;border:0;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}.wlx-go:disabled{background:#e5e5e5;color:#afafaf;box-shadow:none;cursor:default}.wlx-back{background:#fff;border:2px solid #e5e5e5;color:#4b4b4b}"+
 ".wlx-col{display:flex;flex-direction:column;gap:10px}.wlx-match{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wlx-tile{min-height:64px;padding:10px;border:2px solid #e5e5e5;border-bottom-width:4px;border-radius:14px;background:#fff;font:inherit;font-size:.9rem;line-height:1.3;color:inherit;cursor:pointer}.wlx-tile-w{font-weight:800;font-size:1rem}.wlx-tile.is-picked{border-color:#84d8ff;background:#ddf4ff}.wlx-tile.is-matched{opacity:.35;border-color:#58cc02}.wlx-tile.is-wrong{border-color:#ff4b4b;background:#ffdfe0}"+
 ".wlx-big{font-size:3.4rem;text-align:center;margin-top:20px}.wlx-stars{font-size:2.8rem;color:#ffc800;letter-spacing:4px;text-align:center;margin-top:24px}.wlx-body>.wlx-w,.wlx-body>.wlx-m,.wlx-xp{text-align:center}.wlx-xp{color:#ff9600;font-weight:900;font-size:1.1rem}"+
