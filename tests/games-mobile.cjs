@@ -1,4 +1,4 @@
-/* Games v66: Chromium mobile checks for the Games chooser and the Confusing Words round. */
+/* Games v66 (v107: Confusing Words retired): Chromium mobile checks for the Games chooser and Marriage Law round. */
 "use strict";
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),http=require("node:http"),path=require("node:path");
@@ -20,42 +20,7 @@ async function run(){
    await page.goto(base+"#home",{waitUntil:"load"});
    await page.locator('#home-view [data-open="words"]').tap();
    await page.waitForFunction(()=>document.getElementById("section-title").textContent==="Games");
-   assert.deepEqual(await page.locator("#w-chooser .w-level strong").allInnerTexts(),["📜 Scrolls — start here","Word Levels","Legal Words","Difficult Words","Confusing Words","Marriage Law Cases","Torts Path","BNS Path","Constitution Path","Contract Path","Family Law Path"]);
-   await page.locator('#w-chooser [data-confuse]').tap();
-   assert.match(await page.locator(".cw-title").innerText(),/Confusing Words/);
-   const before=await page.evaluate(()=>window.LawPoints.total());
-   assert.equal(await page.locator(".cw:not(.mlc):not(.tp) .cw-bar-btn").count(),3,"Three tap-to-play sets");
-   assert.doesNotMatch(await page.locator(".cw:not(.mlc):not(.tp) .cw-bars").innerText(),/\d/,"No counts on sets");
-   await page.locator(".cw:not(.mlc):not(.tp) .cw-bar-btn",{hasText:"All pairs"}).tap();
-   let right=0;
-   for(let i=0;i<10;i++){
-    await page.locator(".cw-option").first().waitFor();
-    assert.match(await page.locator(".cw-head").innerText(),new RegExp("Question "+(i+1)+" of 10"));
-    /* Answer odd questions correctly using the data, even ones by picking the other word. */
-    const pick=await page.evaluate(i=>{const s=document.querySelector(".cw-sentence").textContent.split("______");
-     const q=[].concat(...window.CONFUSING_WORDS.map(set=>set.q.map(x=>({set,x})))).find(o=>{const p=o.x[0].split("____");return p[0]===s[0]&&p[1]===s[1];});
-     const want=q.set.words[q.x[1]];return i%2?want:q.set.words.find(w=>w!==want);},i);
-    if(i%2)right++;
-    await page.locator(".cw-option",{hasText:new RegExp("^"+pick.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"$")}).tap();
-    assert.equal(await page.locator(".cw-option:disabled").count(),await page.locator(".cw-option").count(),"Options lock after answering");
-    assert.ok(await page.locator(".cw-explain").isVisible(),"Explanation appears after answering");
-    if(i===0){
-     const m=await page.evaluate(()=>{const v=[...document.querySelectorAll(".cw-option,.cw-primary,.cw-chip")].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect()).filter(r=>r.height<44||r.left<-1||r.right>innerWidth+1).length;return {v,s:document.documentElement.scrollWidth-innerWidth};});
-     assert.equal(m.v,0,width+"px control too small or overflowing");assert.ok(m.s<=1,width+"px horizontal scroll");
-    }
-    await page.locator(".cw-card .cw-primary").tap();
-   }
-   assert.match(await page.locator(".cw-score").innerText(),new RegExp("^"+right+"/10"));
-   assert.ok(await page.locator(".cw-pair").count()>=1,"Missed pairs are listed for review");
-   const after=await page.evaluate(()=>window.LawPoints.total());
-   assert.equal(after-before,right*3,"3 points per first correct answer");
-   const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem("law-learning-confusing-v1")));
-   assert.equal(Object.keys(stored.missed).length,10-right);assert.equal(stored.played,1);
-   await page.getByRole("button",{name:"Choose another set"}).tap();
-   assert.match(await page.locator(".cw:not(.mlc):not(.tp) .cw-note").innerText(),/to revisit/);
-   await page.locator("#back-home").tap();
-   assert.equal(await page.locator("#w-chooser").isVisible(),true,"Back returns to the Games chooser");
-   assert.deepEqual(errors,[]);
+   assert.deepEqual(await page.locator("#w-chooser .w-level strong").allInnerTexts(),["📜 Scrolls — start here","Legal Words","Marriage Law Cases","Torts Path","BNS Path","Constitution Path","Contract Path","Family Law Path"]);
    /* Marriage Law Cases: play a full round, answering from the data. */
    await page.locator('#w-chooser [data-marriage]').tap();
    assert.match(await page.locator(".mlc .cw-title").innerText(),/Marriage Law Cases/);
@@ -114,7 +79,7 @@ async function run(){
     await page.locator("#settings-paper").check();
     assert.equal(await page.evaluate(()=>document.documentElement.classList.contains("paper")),true);
     await ctx.close(); }
-  console.log("Games checks passed at 320, 390 and 768px: chooser, Confusing Words and Marriage Law rounds, explanations, points, revisit list and Back.");
+  console.log("Games checks passed at 320, 390 and 768px: chooser and Marriage Law round, explanations, points, revisit list and Back.");
  }finally{await browser.close();server.close();}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;server.close();});

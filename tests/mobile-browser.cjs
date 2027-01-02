@@ -352,12 +352,15 @@ async function run(){
     const context=await browser.newContext({viewport:{width,height:760},deviceScaleFactor:2,isMobile:true,hasTouch:true,reducedMotion:"reduce"});
     const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
     await page.goto(address.replace("v=43#practice","v=62#words"),{waitUntil:"load"});
-    assert.equal(await page.locator("#w-chooser .w-level").count(),11);
+    assert.equal(await page.locator("#w-chooser .w-level").count(),8);
     assert.equal(await page.locator("#w-practice").isHidden(),true);
-    const advanced=page.locator('#w-chooser [data-wlevel="advanced"]');
-    const bounds=await advanced.boundingBox();
+    /* v107: "Legal Words" is the level list; the old word deck opens only from word links (openLawWord). */
+    assert.equal(await page.locator('#w-chooser [data-wlevel]').count(),0);
+    const entry=page.locator('#w-chooser [data-wordlevels]');
+    const bounds=await entry.boundingBox();
     assert.ok(bounds&&bounds.width>100&&bounds.height>=44&&bounds.x>=-1&&bounds.x+bounds.width<=width+1);
-    await advanced.tap();
+    assert.match(await entry.innerText(),/Legal Words/);
+    await page.evaluate(()=>window.openLawWord("Cogent","game"));
     assert.equal(await page.locator("#w-practice").isVisible(),true);
     assert.ok((await page.locator("#w-level-position").innerText()).includes("118"));
     assert.ok((await page.locator("#w-deck").innerText()).includes("Cogent"));
@@ -378,7 +381,7 @@ async function run(){
     assert.ok(rect&&rect.x>=-1&&rect.x+rect.width<=width+1,width+"px inline spelling overflows");
     await page.locator("#w-change-level").tap();
     assert.equal(await page.locator("#w-chooser").isVisible(),true);
-    await page.locator('#w-chooser [data-wlevel="legal"]').tap();
+    await page.evaluate(()=>window.openLawWord("Affidavit","game"));
     assert.ok((await page.locator("#w-level-position").innerText()).includes("415"));
     await page.locator("#back-home").tap();
     assert.equal(await page.locator("#w-chooser").isVisible(),true);

@@ -30,7 +30,7 @@ test("every marked difficult word has a meaning, and is used by some case",()=>{
 
 test("every case named elsewhere in the app has a summary",()=>{
  const aliases=CASES.flatMap(c=>[c.name,...(c.also||[])]).map(a=>a.toLowerCase().replace(/\s+v\.?\s+/g," v ").replace(/[.\s]+/g," ").trim());
- const files=["torts-path-data.js","timelines-data.js","marriage-law-data.js","past-paper-data.js","past-paper-models-1.js","past-paper-models-2.js","kslu-paper-analysis.js","brain-map.js","confusing-words-data.js","contract-unit2-data.js","torts-case-practice-data.js"];
+ const files=["torts-path-data.js","timelines-data.js","marriage-law-data.js","past-paper-data.js","past-paper-models-1.js","past-paper-models-2.js","kslu-paper-analysis.js","brain-map.js","contract-unit2-data.js","word-levels-data.js","torts-case-practice-data.js"];
  const re=/\b([A-Z][A-Za-z.&'-]*(?:\s+(?:[A-Z][A-Za-z.&'-]*|of|&))*?)\s+v\.?\s+([A-Z][A-Za-z.&'-]*(?:\s+(?:[A-Z][A-Za-z.&'-]*|of|&))*)/g;
  const missing=new Set();
  for(const f of files)for(const m of read(f).matchAll(re)){

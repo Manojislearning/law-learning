@@ -1,7 +1,9 @@
 /* Word Levels v106 — legal words grouped into short levels (8 words each), minimal per screen.
    Fields: w word, e emoji, m short meaning (≤10 words), parts (word parts), hook (memory trick),
    opp (opposite), pair (a similar word and the difference), ex (short example), fact (one short fact).
-   Stage 1: the basic "describing words" that definitions and Bare Acts keep using. Our own words. */
+   Stage 1: the basic "describing words" that definitions and Bare Acts keep using.
+   Stage 2 (v107): 10 themed levels — civil case, remedies, proof, police to prison, guilty mind, contract,
+   torts, writs and Constitution, family and inheritance, exam command words. Our own words. */
 (function(root){
 "use strict";
 root.LAW_WORD_LEVELS=[
@@ -84,6 +86,107 @@ root.LAW_WORD_LEVELS=[
  {w:"Corroborate",e:"🤝",m:"Support with more evidence.",parts:"Latin corroborare = to strengthen",hook:"CORROBORATE = make it ROBUST.",ex:"Medical evidence corroborates the witness.",fact:"An accomplice's evidence usually needs corroboration."},
  {w:"Admissible",e:"🚪",m:"Allowed to be used as evidence.",parts:"admit + -ible",hook:"ADMISSIBLE = can be ADMITTED through the door.",opp:"Inadmissible",pair:"Relevant — connected to the facts.",ex:"The letter is admissible.",fact:"A confession to the police is not admissible (BSA s.23)."},
  {w:"Relevant",e:"🔗",m:"Connected to the facts in issue.",parts:"Latin relevare = to lift up",hook:"RELEVANT = lifts up the facts that matter.",opp:"Irrelevant",ex:"A relevant fact."}
+]},
+{id:"t1",title:"Starting a civil case",e:"📂",words:[
+ {w:"Jurisdiction",e:"🗺️",m:"A court's power to hear a case.",parts:"Latin juris (law) + dictio (saying)",hook:"JURIS-DICTION = where the court's word runs.",pair:"Power vs place: territorial, pecuniary, subject-matter.",ex:"No jurisdiction over land in another State.",fact:"A decree without jurisdiction is a nullity (Kiran Singh, 1954)."},
+ {w:"Plaint",e:"📄",m:"The written complaint that starts a civil suit.",parts:"Old French plainte = complaint",hook:"PLAINT = comPLAINT.",pair:"Petition — starts writs and other matters.",ex:"The plaint was filed with court fee.",fact:"CPC Order VII deals with the plaint."},
+ {w:"Summons",e:"📨",m:"A court order to appear.",parts:"Latin summonere = to remind secretly",hook:"The court SUMMONS you like a call.",pair:"Warrant — an order to arrest.",ex:"Summons was served on the defendant.",fact:"Plural is 'summonses', not 'summons'."},
+ {w:"Written statement",e:"🖊️",m:"The defendant's written reply to the plaint.",hook:"The defendant WRITES his side.",opp:"Plaint",ex:"The written statement denied the loan.",fact:"Due within 30 days; at most 90 (CPC Order VIII)."},
+ {w:"Issues",e:"❓",m:"Disputed points the court must decide.",parts:"Old French issue = way out",hook:"ISSUES = the questions to answer.",ex:"Issue 1: Was the loan repaid?",fact:"Framed under CPC Order XIV."},
+ {w:"Adjournment",e:"📅",m:"Putting off a hearing to a later date.",parts:"Old French ajorner = to fix a day",hook:"AD-JOURN = to another JOUR (day).",ex:"Adjourned to next month.",fact:"A party gets at most three adjournments (CPC Order XVII)."},
+ {w:"Ex parte",e:"🚪",m:"With only one side present.",parts:"Latin ex (from) + parte (party)",hook:"EX PARTE = from ONE PARTY only.",opp:"Inter partes",ex:"An ex parte decree.",fact:"Can be set aside on good cause (CPC Order IX Rule 13)."},
+ {w:"Execution",e:"⚙️",m:"Enforcing a decree.",parts:"Latin exsequi = to follow out",hook:"EXECUTE = carry the decree OUT.",ex:"Execution by attachment of property.",fact:"CPC Order XXI, on execution, is its longest Order."}
+]},
+{id:"t2",title:"Remedies",e:"🩹",words:[
+ {w:"Damages",e:"💰",m:"Money paid for a loss caused by a wrong.",parts:"Latin damnum = loss",hook:"Damage done → damages paid.",pair:"Damage — the harm; damages — the money.",ex:"Damages for breach of contract.",fact:"Nominal damages mark a right was broken, even without loss."},
+ {w:"Compensation",e:"⚖️",m:"Payment that makes up for loss.",parts:"Latin compensare = to weigh together",hook:"Balancing the scales again.",ex:"Compensation under s.73 Contract Act.",fact:"Contract Act s.73: compensation for loss naturally arising from breach."},
+ {w:"Injunction",e:"✋",m:"A court order to do or stop something.",parts:"Latin injungere = to join on, order",hook:"An INJUNCTION says 'stop!' or 'do!'.",pair:"Stay — pauses a case or order.",ex:"An injunction against building.",fact:"Temporary: CPC Order XXXIX; perpetual: SRA s.38."},
+ {w:"Restitution",e:"🔄",m:"Giving back what was wrongly received.",parts:"Latin restituere = to restore",hook:"RESTITUTION = REST-ore it.",ex:"Restitution of the advance.",fact:"Contract Act s.65: benefit under a void agreement must be returned."},
+ {w:"Specific performance",e:"🎯",m:"An order to do exactly what was promised.",hook:"Not money — the real thing.",pair:"Damages — money instead of performance.",ex:"Specific performance of a sale of land.",fact:"Since 2018 it is the normal rule (SRA s.10)."},
+ {w:"Declaration",e:"📢",m:"A court statement of someone's legal rights.",parts:"Latin declarare = to make clear",hook:"The court DECLARES who is right.",ex:"A declaration of title.",fact:"Specific Relief Act s.34."},
+ {w:"Costs",e:"🧾",m:"Litigation expenses the court orders paid.",hook:"The loser usually pays the COSTS.",ex:"Suit dismissed with costs.",fact:"CPC s.35: costs follow the event."},
+ {w:"Stay",e:"⏸️",m:"An order pausing a case or order.",hook:"STAY — stop right there for now.",pair:"Injunction — orders a person, not the case.",ex:"Stay of execution.",fact:"CPC s.10 stays a later suit on the same matter."}
+]},
+{id:"t3",title:"Witnesses and proof",e:"🗣️",words:[
+ {w:"Testimony",e:"🎙️",m:"What a witness says in court.",parts:"Latin testis = witness",hook:"TESTimony from a TESTis (witness).",pair:"Affidavit — written and sworn.",ex:"Her testimony was consistent."},
+ {w:"Affidavit",e:"✍️",m:"A written statement sworn to be true.",parts:"Latin affidavit = he has pledged faith",hook:"AFFIDAVIT — 'I swear with FIDelity'.",pair:"Testimony — spoken in court.",ex:"An affidavit of assets.",fact:"A false affidavit can be punished as false evidence."},
+ {w:"Examination-in-chief",e:"🙋",m:"Questions by the side that called the witness.",hook:"Your CHIEF (own) lawyer asks first.",opp:"Cross-examination",ex:"In examination-in-chief, the witness narrated events.",fact:"Leading questions are generally not allowed here."},
+ {w:"Cross-examination",e:"⚔️",m:"Questions by the opposite side.",parts:"cross (against) + examination",hook:"The other side CROSSES swords with the witness.",opp:"Examination-in-chief",ex:"Cross-examination exposed the lie.",fact:"Leading questions are allowed here."},
+ {w:"Hearsay",e:"👂",m:"What someone heard from another person.",hook:"HEAR + SAY — 'he told me that…'",pair:"Direct evidence — seen or heard oneself.",ex:"Hearsay about the quarrel.",fact:"Oral evidence must be direct; hearsay is generally excluded."},
+ {w:"Confession",e:"🗝️",m:"An accused admitting guilt.",parts:"Latin confiteri = to acknowledge",hook:"CONFESS = admit you did it.",pair:"Admission — any statement against oneself.",ex:"A confession before a magistrate.",fact:"A confession to the police cannot be proved against the accused."},
+ {w:"Circumstantial evidence",e:"🧩",m:"Facts that point to guilt indirectly.",hook:"Puzzle pieces around the crime.",opp:"Direct evidence",ex:"Last seen together, then the death.",fact:"The chain must be complete (Sharad Birdhichand Sarda, 1984)."},
+ {w:"Alibi",e:"📍",m:"Proof the accused was elsewhere.",parts:"Latin alibi = elsewhere",hook:"ALIBI = 'I was ELSEWHERE'.",ex:"His alibi: he was in Mysuru.",fact:"The accused must prove the alibi."}
+]},
+{id:"t4",title:"Police to prison",e:"🚓",words:[
+ {w:"Offence",e:"🚨",m:"An act punishable by law.",parts:"Latin offendere = to strike against",hook:"It OFFENDS the law.",pair:"Tort — a civil wrong.",ex:"Theft is an offence."},
+ {w:"FIR",e:"📝",m:"First Information Report of a cognizable offence.",hook:"F-I-R = the FIRst information.",ex:"An FIR was registered.",fact:"A 'zero FIR' can be filed at any police station (BNSS s.173)."},
+ {w:"Cognizable",e:"🚔",m:"Police can arrest without a warrant.",parts:"Latin cognoscere = to take notice",hook:"Police can take NOTICE on their own.",opp:"Non-cognizable",ex:"Murder is cognizable."},
+ {w:"Bail",e:"🔓",m:"Release from custody till trial, on conditions.",parts:"Old French baillier = to hand over",hook:"BAIL out of jail.",opp:"Custody",ex:"Bail on a personal bond.",fact:"'Bail is the rule, jail the exception' (Balchand, 1977)."},
+ {w:"Charge sheet",e:"🗂️",m:"Police report sent to court after investigation.",hook:"The SHEET of CHARGES for trial.",pair:"Charge — framed later by the court.",ex:"The charge sheet named three accused.",fact:"Also called the final report."},
+ {w:"Acquittal",e:"🕊️",m:"Court decides the accused is not guilty.",parts:"Old French acquiter = to set free",hook:"ACQUIT = QUIT the case, free.",opp:"Conviction",ex:"Acquittal for lack of evidence."},
+ {w:"Conviction",e:"⛓️",m:"Court decides the accused is guilty.",parts:"Latin convincere = to prove wrong",hook:"CONVICT = proved guilty.",opp:"Acquittal",pair:"Conviction — also means a firm belief.",ex:"Conviction under s.303 BNS."},
+ {w:"Sentence",e:"⚖️",m:"Punishment given after conviction.",parts:"Latin sententia = opinion",hook:"The court's final SENTENCE on you.",ex:"A sentence of five years.",fact:"Death only in the rarest of rare cases (Bachan Singh, 1980)."}
+]},
+{id:"t5",title:"The guilty mind",e:"🧠",words:[
+ {w:"Mens rea",e:"💭",m:"A guilty mind.",parts:"Latin mens (mind) + rea (guilty)",hook:"MENS = MIND (like mental).",pair:"Actus reus — the guilty act.",ex:"No mens rea, no crime.",fact:"From the maxim actus non facit reum nisi mens sit rea."},
+ {w:"Actus reus",e:"🏃",m:"The guilty act.",parts:"Latin actus (act) + reus (guilty)",hook:"ACTUS = ACT.",pair:"Mens rea — the guilty mind.",ex:"Taking the phone was the actus reus."},
+ {w:"Motive",e:"🔥",m:"The reason behind an act.",parts:"Latin motivus = moving",hook:"What MOVES a person to act.",pair:"Intention — aim to cause the result.",ex:"Revenge was the motive.",fact:"Motive matters most when evidence is only circumstantial."},
+ {w:"Abetment",e:"🗣️",m:"Encouraging or helping a crime.",parts:"Old French abeter = to bait",hook:"ABET = BET on someone doing wrong.",ex:"Abetment of suicide.",fact:"BNS s.45: instigation, conspiracy or intentional aid."},
+ {w:"Conspiracy",e:"🤫",m:"Agreement of two or more to commit a crime.",parts:"Latin con (together) + spirare (breathe)",hook:"CON-SPIRE = breathing (whispering) together.",ex:"Criminal conspiracy to rob a bank.",fact:"BNS s.61; needs at least two persons."},
+ {w:"Attempt",e:"🪜",m:"Trying to commit a crime, beyond preparation.",parts:"Latin attemptare = to try",hook:"Preparation packs; ATTEMPT acts.",pair:"Preparation — usually not punished.",ex:"Attempt to murder.",fact:"BNS s.62: up to half the longest term."},
+ {w:"Culpable",e:"👉",m:"Deserving blame.",parts:"Latin culpa = fault",hook:"CULPable = CULPrit.",opp:"Blameless",ex:"Culpable homicide.",fact:"BNS s.100 defines culpable homicide."},
+ {w:"Good faith",e:"🤍",m:"Honestly, with due care and attention.",hook:"An honest heart AND a careful mind.",opp:"Bad faith",pair:"Bona fide — Latin for good faith.",ex:"Surgery done in good faith.",fact:"Under the BNS, honesty without due care is not good faith."}
+]},
+{id:"t6",title:"Making a contract",e:"✍️",words:[
+ {w:"Offer",e:"🙌",m:"A proposal showing willingness to be bound.",hook:"OFFER = 'I will, if you will'.",pair:"Invitation to offer — e.g. a price tag.",ex:"An offer to sell a car.",fact:"Contract Act s.2(a) calls it a proposal."},
+ {w:"Acceptance",e:"🤝",m:"Agreeing to an offer as it is.",parts:"Latin accipere = to receive",hook:"ACCEPT the offer as it is.",pair:"Counter-offer — changes terms, ends the offer.",ex:"Acceptance by email.",fact:"Acceptance must be absolute and unqualified (s.7)."},
+ {w:"Consideration",e:"🔁",m:"Something given in return for a promise.",hook:"Something for something — quid pro quo.",ex:"₹2 lakh is the consideration for the car.",fact:"Defined in s.2(d); may come from a third person in India."},
+ {w:"Capacity",e:"🧑‍🎓",m:"Legal ability to make a contract.",parts:"Latin capax = able to hold",hook:"CAPACITY = enough legal room to contract.",ex:"A minor lacks capacity.",fact:"s.11: major, sound mind, not disqualified."},
+ {w:"Free consent",e:"🕊️",m:"Consent without coercion, fraud or mistake.",hook:"FREE = no pressure, no trick.",ex:"Free consent of both parties.",fact:"s.14 lists what spoils consent."},
+ {w:"Coercion",e:"🔫",m:"Forcing agreement by an unlawful threat or act.",parts:"Latin coercere = to restrain",hook:"COERCE = FORCE.",pair:"Undue influence — misuse of trust, not threats.",ex:"Signing at gunpoint.",fact:"s.15; makes the contract voidable."},
+ {w:"Fraud",e:"🦊",m:"Deliberate deceit to get someone to agree.",parts:"Latin fraus = deceit",hook:"FRAUD = a FOX's trick.",pair:"Misrepresentation — false but innocent.",ex:"Selling a fake diamond as real.",fact:"s.17; silence alone is usually not fraud."},
+ {w:"Frustration",e:"🔥",m:"Contract ends when performance becomes impossible.",parts:"Latin frustra = in vain",hook:"The plan is FRUSTRATED — in vain.",ex:"The hall burned down.",fact:"s.56; Satyabrata Ghose (1954)."}
+]},
+{id:"t7",title:"Civil wrongs",e:"🚧",words:[
+ {w:"Tort",e:"🌀",m:"A civil wrong, other than breach of contract.",parts:"Latin tortum = twisted",hook:"A TORT twists someone's right.",pair:"Crime — a wrong against society.",ex:"Negligence is a tort."},
+ {w:"Negligence",e:"🍌",m:"Failing to take reasonable care.",parts:"Latin neglegere = to disregard",hook:"NEGLECT your duty → negligence.",ex:"Negligent driving.",fact:"Donoghue v Stevenson (1932) — the snail in the bottle."},
+ {w:"Nuisance",e:"📢",m:"Unlawful interference with someone's use of land.",parts:"Old French nuire = to harm",hook:"A NUISANCE annoys your property.",pair:"Trespass — direct entry onto land.",ex:"Loud music every night.",fact:"Public nuisance is also a crime."},
+ {w:"Trespass",e:"🚷",m:"Direct, unlawful interference with person or property.",parts:"Old French trespasser = to pass across",hook:"TRESPASS = PASS across the line.",pair:"Nuisance — indirect interference.",ex:"Entering land without permission.",fact:"Actionable per se — no loss needed."},
+ {w:"Defamation",e:"🗞️",m:"False words harming someone's reputation.",parts:"Latin de (down) + fama (reputation)",hook:"DE-FAME = pulling FAME down.",pair:"Libel (written) vs slander (spoken).",ex:"A false post calling him a thief."},
+ {w:"Vicarious",e:"👔",m:"Liable for another's act.",parts:"Latin vicarius = substitute",hook:"A VICAR stands in for someone.",ex:"Vicarious liability of an employer.",fact:"Only for acts in the course of employment."},
+ {w:"Injuria",e:"⚡",m:"Violation of a legal right.",parts:"Latin injuria = wrong",hook:"INJURIA = INJURY to a right.",pair:"Damnum — actual loss or harm.",ex:"Injuria sine damno: right broken, no loss.",fact:"Ashby v White (1703)."},
+ {w:"Damnum",e:"📉",m:"Actual loss or harm.",parts:"Latin damnum = loss",hook:"DAMNum = DAMage.",pair:"Injuria — breach of a legal right.",ex:"Damnum sine injuria: loss, but no right broken.",fact:"Gloucester Grammar School case (1410)."}
+]},
+{id:"t8",title:"Writs and the Constitution",e:"📜",words:[
+ {w:"Fundamental rights",e:"🛡️",m:"Basic rights guaranteed in Part III.",hook:"The FOUNDATION rights of every person.",pair:"Directive Principles — goals, not enforceable.",ex:"Right to equality (Art 14).",fact:"Enforceable through Article 32."},
+ {w:"Habeas corpus",e:"🧍",m:"Writ to produce a detained person.",parts:"Latin: you may have the body",hook:"HABEAS CORPUS = 'bring the BODY'.",ex:"Habeas corpus for illegal detention.",fact:"Works even against private persons."},
+ {w:"Mandamus",e:"📣",m:"Writ ordering a public duty to be done.",parts:"Latin: we command",hook:"MANDamus = MANDATE.",ex:"Mandamus to issue a licence.",fact:"Not issued against the President or a Governor (Art 361)."},
+ {w:"Certiorari",e:"📑",m:"Writ quashing a lower body's order.",parts:"Latin: to be certified",hook:"Send the file up — and cancel it.",pair:"Prohibition — stops it before the order.",ex:"Certiorari quashed the tribunal's order."},
+ {w:"Prohibition",e:"🛑",m:"Writ stopping a lower court going beyond powers.",parts:"Latin prohibere = to hold back",hook:"PROHIBIT — stop before it's too late.",pair:"Certiorari — cures after the order.",ex:"Prohibition against a tribunal."},
+ {w:"Quo warranto",e:"🪪",m:"Writ asking: by what right do you hold this office?",parts:"Latin: by what warrant",hook:"Show your WARRANT for the post.",ex:"Quo warranto against an unqualified official."},
+ {w:"Ordinance",e:"⚡",m:"A temporary law made by the executive.",parts:"Latin ordinare = to arrange",hook:"An ORDER-like law when the House is away.",pair:"Ordnance — military supplies (different word).",ex:"President's ordinance under Art 123.",fact:"Lapses six weeks after Parliament reassembles, unless approved."},
+ {w:"Amendment",e:"✏️",m:"A formal change to a law or the Constitution.",parts:"Latin emendare = to correct",hook:"AMEND = MEND it.",ex:"The 42nd Amendment, 1976.",fact:"Cannot destroy the basic structure (Kesavananda, 1973)."}
+]},
+{id:"t9",title:"Family and inheritance",e:"👪",words:[
+ {w:"Maintenance",e:"🍚",m:"Money for food, shelter and basic needs.",parts:"French maintenir = to hold up",hook:"MAINTAIN someone — keep them going.",ex:"Maintenance for a wife and children.",fact:"Also claimable under BNSS s.144 (old CrPC s.125)."},
+ {w:"Custody",e:"🧸",m:"Who keeps and cares for a child.",parts:"Latin custos = guardian",hook:"CUSTODY = CUSTODIAN keeps the child.",pair:"Guardianship — legal control, including property.",ex:"Custody to the mother.",fact:"The child's welfare is paramount."},
+ {w:"Guardian",e:"🛡️",m:"A person who legally cares for a minor.",hook:"GUARDian GUARDS the child.",pair:"Custody — physical care only.",ex:"Natural guardian of a Hindu minor.",fact:"Hindu Minority and Guardianship Act, 1956."},
+ {w:"Adoption",e:"🏠",m:"Legally taking another's child as one's own.",parts:"Latin adoptare = to choose",hook:"ADOPT = choose a child as your own.",ex:"Adoption under HAMA.",fact:"A valid adoption cannot be cancelled (HAMA s.15)."},
+ {w:"Succession",e:"🧬",m:"Passing of property after death.",parts:"Latin succedere = to come after",hook:"SUCCESSors come after.",pair:"Inheritance — what the heirs receive.",ex:"Succession under the Hindu Succession Act.",fact:"Hindu Succession Act, 1956."},
+ {w:"Intestate",e:"📭",m:"Dying without a will.",parts:"in- (not) + testate (with a will)",hook:"IN-TESTATE = no TESTAMENT.",opp:"Testate",ex:"He died intestate.",fact:"Then Class I heirs take first (HSA s.8)."},
+ {w:"Coparcener",e:"👨‍👧",m:"Joint heir by birth in Hindu joint property.",parts:"co (joint) + parcener (sharer)",hook:"CO-PARCENER = CO-PARTNER by birth.",ex:"Daughters are coparceners now.",fact:"Daughters became coparceners in 2005 (Vineeta Sharma, 2020)."},
+ {w:"Stridhan",e:"💍",m:"A woman's absolute property.",parts:"Sanskrit stri (woman) + dhan (wealth)",hook:"STRI + DHAN = woman's wealth.",ex:"Wedding jewellery is stridhan.",fact:"Refusing to return it is criminal breach of trust (Pratibha Rani, 1985)."}
+]},
+{id:"t10",title:"Exam command words",e:"📝",words:[
+ {w:"Define",e:"📏",m:"Give the exact legal meaning.",parts:"Latin definire = to set limits",hook:"DEFINE = draw its FINE borders.",ex:"Define 'consideration'.",fact:"Quote the section if it has one."},
+ {w:"Discuss",e:"💬",m:"Explain, with different views and a conclusion.",hook:"DISCUSS = both sides, then decide.",pair:"Describe — just tell what it is.",ex:"Discuss the doctrine of eclipse."},
+ {w:"Distinguish",e:"🔀",m:"Show how two things differ.",parts:"Latin distinguere = to separate",hook:"A table of differences scores best.",pair:"Compare — similarities too.",ex:"Distinguish void and voidable."},
+ {w:"Critically examine",e:"🔍",m:"Explain, then question its strengths and weaknesses.",hook:"Not just WHAT — also WHETHER it is right.",ex:"Critically examine criminal defamation.",fact:"End with your reasoned view."},
+ {w:"Elucidate",e:"💡",m:"Make clear by explaining with examples.",parts:"Latin lucidus = bright",hook:"E-LUCID-ate = make LUCID (clear).",ex:"Elucidate the basic structure."},
+ {w:"Comment",e:"🗨️",m:"Give your reasoned opinion on a statement.",hook:"Agree or disagree — with reasons.",ex:"'Bail is the rule' — comment."},
+ {w:"Illustrate",e:"🎨",m:"Explain using examples.",parts:"Latin illustrare = to light up",hook:"ILLUSTRATE = paint a picture with examples.",ex:"Illustrate res ipsa loquitur."},
+ {w:"Enumerate",e:"🔢",m:"List the points one by one.",parts:"Latin numerus = number",hook:"E-NUMERATE = NUMBER them.",ex:"Enumerate the grounds of divorce."}
 ]}
+
 ];
 })(window);

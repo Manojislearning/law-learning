@@ -1,5 +1,5 @@
 /* Network-first application worker: keep user data in localStorage, never cache stale navigations. */
-const CACHE = "law-learning-v106";
+const CACHE = "law-learning-v107";
 const ASSETS = [
   "./",
   "./index.html",
@@ -26,8 +26,8 @@ const ASSETS = [
   "./app.js?v=58",
   "./legacy-study-ui.js?v=35",
   "./word-experience.js?v=62",
-  "./word-levels-data.js?v=106",
-  "./word-levels.js?v=106",
+  "./word-levels-data.js?v=107",
+  "./word-levels.js?v=107",
   "./content-ledger.js?v=46",
   "./contract-unit1-data.js?v=36",
   "./contract-unit2-data.js?v=37",
@@ -66,15 +66,13 @@ const ASSETS = [
   "./firebase-config.js?v=65",
   "./ranks-view.js?v=65",
   "./ranks.css?v=65",
+  "./confusing-words.css?v=68",
   "./game-rounds.js?v=70",
   "./paper-theme.css?v=75",
   "./paper-theme.js?v=71",
   "./paper-grain.png",
   "./paper-grain-light.png",
   "./fonts/PatrickHand-Regular.woff",
-  "./confusing-words-data.js?v=66",
-  "./confusing-words.js?v=70",
-  "./confusing-words.css?v=68",
   "./marriage-law-data.js?v=70",
   "./marriage-law-game.js?v=70",
   "./torts-path-data.js?v=101",

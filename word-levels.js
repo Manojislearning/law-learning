@@ -1,4 +1,4 @@
-/* Word Levels v106 — minimal, one word per screen. Levels of 8 words: learn (meaning + tap-to-open
+/* Word Levels v106 (v107: now "Legal Words"; levels listed one below the other) — minimal, one word per screen. Levels of 8 words: learn (meaning + tap-to-open
    memory aids) → quick 8-question check → stars. Data: word-levels-data.js. Text-only rendering.
    Saves only level stars and seen words (law-learning-word-levels-v1). */
 (function(root){
@@ -18,10 +18,13 @@ var AIDS=[["parts","🧩","Parts"],["hook","🔗","Hook"],["opp","↔️","Oppos
 
 /* Entry: placed just before Legal Words in the Games chooser. */
 var entry=doc.createElement("button");entry.type="button";entry.className="w-level wl-entry";entry.setAttribute("data-wordlevels","1");
-el("strong","Word Levels",undefined,entry);el("small","new",undefined,entry);el("span","→",undefined,entry).setAttribute("aria-hidden","true");
+el("strong","Legal Words",undefined,entry);el("span","→",undefined,entry).setAttribute("aria-hidden","true");
 var legalBtn=chooser.querySelector('[data-wlevel="legal"]');chooser.insertBefore(entry,legalBtn||chooser.firstChild);
+/* v107: Legal Words is now this level list; the old Legal Words and Difficult Words entries leave the chooser.
+   (The old word list still opens from syllabus, past-paper and subject links through window.openLawWord.) */
+Array.prototype.forEach.call(chooser.querySelectorAll("[data-wlevel]"),function(b){b.remove();});
 
-var box=el("section",undefined,"wl");box.hidden=true;box.setAttribute("aria-label","Word Levels");
+var box=el("section",undefined,"wl");box.hidden=true;box.setAttribute("aria-label","Legal Words");
 app.insertBefore(box,chooser.nextSibling);
 
 function open(){chooser.hidden=true;box.hidden=false;map();}
@@ -41,16 +44,19 @@ function starsText(n){return n?"★".repeat(n)+"☆".repeat(3-n):"";}
 function map(){
  view.mode="map";box.replaceChildren();
  btn("← Games","w-change-level",box,close);
- el("h2","Word Levels","wl-title",box);
+ el("h2","Legal Words","wl-title",box);
  var done=LEVELS.filter(function(l){return store.stars[l.id];}).length;
- el("p",done+" / "+LEVELS.length+" levels · 8 words each","wl-sub",box);
- var grid=el("div",undefined,"wl-grid",box);
+ el("p",done+" / "+LEVELS.length+" levels done","wl-sub",box);
+ var list=el("div",undefined,"wl-list",box),lastGroup=null;
  LEVELS.forEach(function(l,i){
-  var b=btn("","wl-tile"+(store.stars[l.id]?" is-done":""),grid,function(){learn(l,0);});
+  var group=l.basic?"Basic words":"Subject words";
+  if(group!==lastGroup){el("h3",group,"wl-group",list);lastGroup=group;}
+  var b=btn("","wl-tile"+(store.stars[l.id]?" is-done":""),list,function(){learn(l,0);});
   el("span",l.e,"wl-tile-e",b).setAttribute("aria-hidden","true");
-  el("span","Level "+(i+1)+(l.basic?" · Basic":""),"wl-tile-n",b);
-  el("strong",l.title,"wl-tile-t",b);
-  el("span",starsText(store.stars[l.id])||"8 words","wl-tile-s",b);
+  var mid=el("span",undefined,"wl-tile-mid",b);
+  el("span","Level "+(i+1),"wl-tile-n",mid);
+  el("strong",l.title,"wl-tile-t",mid);
+  el("span",starsText(store.stars[l.id])||"→","wl-tile-s",b);
   b.setAttribute("aria-label","Level "+(i+1)+": "+l.title+(store.stars[l.id]?", "+store.stars[l.id]+" stars":""));
  });
  focusFirst();
@@ -142,20 +148,20 @@ function result(){
  focusFirst();
 }
 
-/* Deep link: #wordlevels opens the map. */
-function deep(){if(location.hash!=="#wordlevels")return;if(root.LawAppCore&&root.LawAppCore.router){root.LawAppCore.router.navigate("words");}open();}
+/* Deep link: #wordlevels or #legalwords opens the level list. */
+function deep(){if(location.hash!=="#wordlevels"&&location.hash!=="#legalwords")return;if(root.LawAppCore&&root.LawAppCore.router){root.LawAppCore.router.navigate("words");}open();}
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",deep);else deep();
 
 var css=doc.createElement("style");
 css.textContent=".wl-entry{position:relative}.wl-entry small{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#5b6472);margin-left:8px}"+
 ".wl{max-width:560px;margin:0 auto}.wl-title{margin:12px 0 2px;font-size:1.5rem}.wl-sub{color:var(--muted,#5b6472);margin:4px 0 12px;font-size:.92rem}"+
-".wl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wl-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px;border:1px solid var(--line,#e2ddd2);border-radius:16px;background:#fff;min-height:118px;font:inherit;color:inherit;cursor:pointer}.wl-tile.is-done{border-color:#c9b77e;background:#fffaf0}.wl-tile-e{font-size:1.6rem}.wl-tile-n{font-size:.72rem;font-weight:800;color:var(--muted,#5b6472);text-transform:uppercase;letter-spacing:.05em}.wl-tile-t{font-size:1rem;line-height:1.25}.wl-tile-s{font-size:.82rem;color:#8a6d1f;margin-top:auto}"+
+".wl-list{display:flex;flex-direction:column;gap:9px}.wl-group{font-size:.78rem;font-weight:850;text-transform:uppercase;letter-spacing:.07em;color:var(--muted,#5b6472);margin:14px 2px 2px}.wl-tile{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;border:1px solid var(--line,#e2ddd2);border-radius:16px;background:#fff;min-height:68px;font:inherit;color:inherit;cursor:pointer;width:100%}.wl-tile-mid{display:flex;flex-direction:column;flex:1;min-width:0}.wl-tile.is-done{border-color:#c9b77e;background:#fffaf0}.wl-tile-e{font-size:1.6rem;flex:0 0 auto}.wl-tile-n{font-size:.72rem;font-weight:800;color:var(--muted,#5b6472);text-transform:uppercase;letter-spacing:.05em}.wl-tile-t{font-size:1rem;line-height:1.25}.wl-tile-s{font-size:.9rem;color:#8a6d1f;flex:0 0 auto}"+
 ".wl-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.wl-count{font-size:.82rem;font-weight:750;color:var(--muted,#5b6472);text-align:right}.wl-bar{height:6px;border-radius:9px;background:#e9e4d8;margin:10px 0 14px;overflow:hidden}.wl-bar span{display:block;height:100%;background:#1b2a47;border-radius:9px;transition:width .25s}"+
 ".wl-card{background:#fff;border:1px solid var(--line,#e2ddd2);border-radius:20px;padding:22px 18px;text-align:center}.wl-emoji{font-size:2.6rem;line-height:1.1}.wl-wordrow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.wl-word{font-size:2rem;margin:8px 0 4px;line-height:1.15;overflow-wrap:anywhere}.wl-say{border:0;background:#f1eee6;border-radius:50%;width:44px;height:44px;font-size:1.1rem;cursor:pointer}.wl-meaning{font-size:1.15rem;line-height:1.5;margin:6px 0 14px}"+
 ".wl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.wl-chip{border:1px solid var(--line,#e2ddd2);background:#faf8f3;border-radius:999px;padding:9px 13px;min-height:44px;font:inherit;font-size:.86rem;font-weight:700;color:inherit;cursor:pointer}.wl-chip.is-on{background:#1b2a47;color:#fff;border-color:#1b2a47}.wl-aid{margin:14px 0 0;background:#f6f3ea;border-radius:14px;padding:12px 14px;font-size:1rem;line-height:1.5;text-align:left}"+
 ".wl-nav{display:flex;gap:10px;margin:14px 0}.wl-nav-col{flex-direction:column}.wl-prev,.wl-next{min-height:50px;border-radius:14px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}.wl-prev{flex:0 0 64px;background:#fff;border:1px solid var(--line,#e2ddd2);color:inherit}.wl-nav-col .wl-prev{flex:auto}.wl-prev:disabled{opacity:.35}.wl-next{flex:1;background:#1b2a47;color:#fff;border:0;width:100%;margin-top:4px}"+
 ".wl-qtext{font-size:1.3rem;line-height:1.4;margin:6px 0}.wl-opts{display:grid;gap:9px;margin-top:12px}.wl-opt{text-align:left;padding:14px;border:1px solid var(--line,#e2ddd2);border-radius:14px;background:#fff;min-height:52px;font:inherit;font-size:1rem;line-height:1.4;color:inherit;cursor:pointer}.wl-opt.is-right{border:2px solid #1f7a3d;background:#eef8f1}.wl-opt.is-wrong{border:2px solid #b3261e;background:#fdf0ef}.wl-fb{min-height:1.4em;font-weight:750;margin:10px 0 0}"+
 ".wl-stars{font-size:2.4rem;color:#c99a1d;letter-spacing:4px}"+
-".wl button:focus-visible{outline:3px solid #7691b3;outline-offset:2px}@media(max-width:340px){.wl-grid{grid-template-columns:1fr}.wl-tile{min-height:0}}";
+".wl button:focus-visible{outline:3px solid #7691b3;outline-offset:2px}";
 doc.head.appendChild(css);
 })(window);

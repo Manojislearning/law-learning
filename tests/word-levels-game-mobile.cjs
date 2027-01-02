@@ -50,7 +50,7 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    assert.ok(overflow<=1,"overflow "+overflow);
    /* Back returns to the map, then to the chooser. */
    await page.locator("#back-home").tap();
-   assert.equal(await wl.locator(".wl-grid").isVisible(),true);
+   assert.equal(await wl.locator(".wl-list").isVisible(),true);
    await page.locator("#back-home").tap();
    assert.equal(await page.locator("#w-chooser").isVisible(),true);
    assert.deepEqual(errors,[]);

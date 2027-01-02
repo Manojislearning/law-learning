@@ -1,3 +1,9 @@
+## Version 107 — Legal Words = Word Levels (Stage 2)
+
+- **Games → Legal Words** now opens the level list, one level below the other, grouped as Basic words and Subject words.
+- Removed from Games: the old Legal Words list, Difficult Words and the Confusing Words game. The old word list still opens from word links in the syllabus, past papers and subject pages.
+- 10 new subject levels (80 words): starting a civil case, remedies, witnesses and proof, police to prison, the guilty mind, making a contract, civil wrongs, writs and the Constitution, family and inheritance, exam command words. 18 levels, 144 words in all.
+
 ## Version 106 — Word Levels (Stage 1)
 
 - New **Games → Word Levels**: one word per screen — emoji, word, 🔊, a one-line meaning. Memory aids open only when tapped: 🧩 Parts, 🔗 Hook, ↔️ Opposite, 👯 Don't mix up, 📝 Example, 💡 Fact.

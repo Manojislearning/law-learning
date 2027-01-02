@@ -24,7 +24,7 @@ function search(term){const input=d.getElementById("w-search");input.value=term;
   assert.deepEqual(errors,[],"Application script crashed: "+src);
  }
  assert.equal(w.LawAppCore.router.current(),"words");
- assert.equal(d.querySelectorAll("#w-chooser .w-level").length,11,"Scrolls, Word Levels, Legal Words, Difficult Words, Confusing Words, Marriage Law Cases, Torts Path and four law paths");
+ assert.equal(d.querySelectorAll("#w-chooser .w-level").length,8,"Scrolls, Legal Words (levels), Difficult Words, Confusing Words, Marriage Law Cases, Torts Path and four law paths");
  assert.equal(d.getElementById("w-chooser").hidden,false,"Word selection page is the default");
  assert.equal(d.getElementById("w-practice").hidden,true,"Game must not start before a selection");
  assert.equal(d.querySelector("#w-game input[type=range]"),null,"No slider in the game");

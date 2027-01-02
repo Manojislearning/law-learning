@@ -27,7 +27,7 @@ test("Student menu groups fourteen destinations without descriptions",()=>{
  assert.ok(hub.includes('data-open="settings"'));
  assert.ok(css.includes("min-height:76px"),"Menu is expected to be compact");
 });
-test("Learn Words shows Legal Words and Difficult Words without level names, preserving category and progress storage",()=>{
+test("Old Learn Words markup keeps its storage mapping (v107: its Legal/Difficult entries are removed at runtime by Word Levels)",()=>{
  assert.ok(core.includes('words:["Word games","Games"]'));
  assert.ok(word.includes('<strong>Legal Words</strong>'));
  assert.ok(word.includes('<strong>Difficult Words</strong>'));
