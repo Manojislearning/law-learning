@@ -63,8 +63,12 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    await page.locator('#learn-view [data-extra="exam"]').tap();
    assert.ok(await page.locator("#learn-view .lv-chip-concept").count()>=40);
    /* v113: practise the real Article 12 question: image, search + add, check, corrections. */
-   await page.locator('#learn-view [data-practise="constitution-u2-3"]').tap();
+   const qcard=page.locator('#learn-view .lv-qcard[data-practise="constitution-u2-3"]');
+   assert.match(await qcard.innerText(),/^Q\. No\. 3\. Define the 'State'/);
+   assert.equal(await qcard.locator(".lv-chip, .lv-card-go, .lv-card-k").count(),0,"only the question on the card");
+   await qcard.tap();
    await page.waitForSelector("#learn-view .lv-qimg img");
+   /* v114 checked before tapping below */
    assert.ok(await page.locator("#learn-view .lv-qimg img").evaluate(i=>i.complete&&i.naturalWidth>500),"question image loads");
    assert.equal(await page.locator("#learn-view .lv-check").isDisabled(),true);
    const search=page.locator("#learn-view .lv-search input");
