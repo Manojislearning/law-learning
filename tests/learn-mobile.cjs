@@ -1,0 +1,74 @@
+/* Learn on a phone (v108): Home has 4 items → Learn → subject → units as levels → scrolls in order → quiz → next unit opens. Notes = Torts only. Games = Legal Words. */
+const assert=require("node:assert/strict");
+const fs=require("node:fs"),http=require("node:http"),path=require("node:path");
+const {chromium}=require("playwright");
+const {markScrollsSeen}=require("./scroll-seen.cjs");
+const root=path.resolve(__dirname,"..");
+const types={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".webmanifest":"application/manifest+json",".xml":"application/xml"};
+const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new URL(req.url,"http://x").pathname);}catch{res.writeHead(400);res.end();return;}
+ if(p.endsWith("/"))p+="index.html";const f=path.join(root,p);if(!f.startsWith(root)){res.writeHead(403);res.end();return;}
+ fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);res.end();return;}res.writeHead(200,{"content-type":types[path.extname(f)]||"application/octet-stream"});res.end(d);});});
+(async()=>{
+ await new Promise((ok,fail)=>{server.once("error",fail);server.listen(0,"127.0.0.1",ok);});
+ const base="http://127.0.0.1:"+server.address().port+"/";
+ const browser=await chromium.launch();
+ try{
+  for(const width of [320,390]){
+   const ctx=await browser.newContext({viewport:{width,height:740},hasTouch:true,isMobile:true,serviceWorkers:"block"});
+   /* scrolls left unseen so the level starts at the first scroll */
+   const page=await ctx.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
+   await page.goto(base);
+   const labels=await page.locator("#home-view .home-main strong").allInnerTexts();
+   assert.deepEqual(labels,["Learn","Cases","Notes","Games"]);
+   await page.locator('#home-view [data-open="learn"]').tap();
+   await page.waitForSelector("#learn-view.active .lv-tile");
+   assert.equal(await page.locator("#learn-view .lv-tile").count(),5);
+   await page.locator('#learn-view [data-subject="torts"]').tap();
+   const levels=page.locator("#learn-view .lv-level");
+   assert.equal(await levels.count(),5);
+   assert.equal(await levels.nth(1).isDisabled(),true,"Unit II locked at first");
+   await levels.nth(0).tap();
+   await page.locator("#learn-view .lv-go").tap();
+   /* First scroll opens; the last screen's button chains to the next scroll. */
+   await page.waitForSelector(".ls[role=dialog]");
+   const n=await page.evaluate(()=>window.LawLearn?document.querySelectorAll("#learn-view .lv-step").length-1:0);
+   for(let k=0;k<n;k++){
+    await page.waitForSelector(".ls .ls-go",{state:"attached"});
+    await page.evaluate(()=>{const b=[...document.querySelectorAll(".ls .ls-go")].pop();b.scrollIntoView();b.click();});
+    await page.waitForTimeout(150);
+   }
+   await page.waitForSelector("#learn-view .lv-q");
+   assert.equal(await page.locator(".ls[role=dialog]").count(),0);
+   for(let q=0;q<5;q++){
+    const right=await page.evaluate(()=>{return null;});
+    await page.locator("#learn-view .lv-opt").first().tap();
+    await page.locator("#learn-view .lv-fb .lv-go").tap();
+   }
+   await page.waitForSelector("#learn-view .lv-stars");
+   /* Back goes up one step: result → level → units. */
+   await page.locator("#back-home").tap();await page.waitForSelector("#learn-view .lv-steps");
+   await page.locator("#back-home").tap();await page.waitForSelector("#learn-view .lv-level");
+   const fits=await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);assert.ok(fits,"no sideways scroll");
+   await page.locator("#back-home").tap();await page.locator("#back-home").tap();
+   await page.waitForSelector("#home-view.active");
+   /* Notes: Torts only, five units, search works. */
+   await page.locator('#home-view [data-open="lawnotes"]').tap();
+   assert.equal(await page.locator("#lawnotes-view .tn-unit").count(),5);
+   await page.locator("#lawnotes-view input[type=search]").fill("volenti");
+   assert.ok(await page.locator("#lawnotes-view .tn-unit:not([hidden])").count()>=1);
+   await page.locator("#back-home").tap();await page.waitForSelector("#home-view.active");
+   /* Cases has search. */
+   await page.locator('#home-view [data-open="cases"]').tap();
+   await page.waitForSelector("#cases-view input[type=search]");
+   await page.locator("#back-home").tap();await page.waitForSelector("#home-view.active");
+   /* Games opens straight into Legal Words. */
+   await page.locator('#home-view [data-open="words"]').tap();
+   await page.waitForSelector(".wl .wl-tile");
+   await page.locator("#back-home").tap();await page.waitForSelector("#home-view.active");
+   if(width===390)await page.goto(base+"#learn"),await page.screenshot({path:"/tmp/learn-390.png"});
+   assert.deepEqual(errors,[]);
+   await ctx.close();
+  }
+  console.log("learn-mobile: ok");
+ }finally{await browser.close();server.close();}
+})().catch(e=>{console.error(e);process.exit(1);});

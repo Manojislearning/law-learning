@@ -20,10 +20,10 @@ async function run(){
    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
    const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(base+"#home",{waitUntil:"load"});
-   await page.locator('#home-view [data-open="words"]').tap();
-   /* Scrolls is the first entry in Games. */
-   assert.equal(await page.locator("#w-chooser > *").first().getAttribute("data-scrolls"),"1");
-   await page.locator('#w-chooser [data-scrolls]').tap();
+   /* v108: Scrolls and Paths left Games; the scroll list still opens from code (Learn plays scrolls by unit). */
+   await page.goto(base+"#words",{waitUntil:"load"});
+   await page.evaluate(()=>window.LessonScroll.hub());
+   await page.locator(".ls-hub").waitFor();
    assert.match(await page.locator(".ls-hub .cw-title").innerText(),/Scrolls/);
    assert.equal(await page.locator(".ls-hub-item").count(),94,"94 scrolls listed");
    assert.equal(await page.locator(".ls-hub-group").count(),5,"five subjects");
@@ -94,20 +94,6 @@ async function run(){
    }
    assert.match(await bk.locator(":scope > .ls-in > .ls-fb").innerText(),/of 4 right/);
    await page.evaluate(()=>window.LessonScroll.close());
-   /* Back returns to Games. */
-   await page.locator("#back-home").tap();
-   assert.equal(await page.locator(".ls-hub").isHidden(),true);
-   assert.equal(await page.locator("#w-chooser").isVisible(),true);
-   /* A BNS Path lesson opens its scroll by itself the first time (lesson 1 is already seen, so open lesson 1 shows the button). */
-   await page.locator('#w-chooser [data-path="bns-path"]').tap();
-   await page.locator(".tp-node.is-current").first().tap();
-   assert.equal(await page.locator(".ls").count(),0,"seen scroll does not reopen");
-   assert.match(await page.locator(".tp-card .tp-scroll-btn").innerText(),/again/);
-   await page.locator(".tp-card .tp-scroll-btn").tap();await page.locator(".ls").waitFor();
-   await page.evaluate(()=>{const t=document.querySelector(".ls-track");t.scrollTop=t.scrollHeight;});
-   await page.locator(".ls-go").tap();
-   assert.equal(await page.locator(".ls").count(),0);
-   assert.notEqual(await page.locator(".tp-card .cw-subject").first().innerText(),"Quick notes","Start the quiz goes to the questions");
    /* Word Bank: every word screen, search, open a word, and a daily review. */
    await page.evaluate(()=>window.LessonScroll.hub("words"));
    const wordCount=await page.evaluate(()=>window.LessonScroll.words().length);

@@ -94,6 +94,5 @@ test('Version 51 loads four subject modules offline and preserves previous subje
  assert.ok(ui.includes('constitution:root.LawConstitutionCaseData'));
  assert.ok(ui.includes('Constitutional Law–I'));
  assert.ok(sy.includes('open("constitution")'));
- assert.ok(html.includes('75 IRAC cases'));
  assert.ok(!ui.includes('localStorage.setItem'),'Original essays must not be silently persisted');
 });

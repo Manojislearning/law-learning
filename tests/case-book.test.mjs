@@ -47,7 +47,7 @@ test("Case Book is wired into the app",()=>{
  for(const f of ["./cases-data.js?v=88","./cases-data-2.js?v=81","./case-words-data.js?v=88","./case-book.js?v=94","./case-book.css?v=81"])assert.ok(sw.includes(f)&&html.includes(f.slice(2)),f);
  assert.ok(html.indexOf("case-words-data.js")<html.indexOf("case-book.js"));
  assert.ok(html.includes('data-open="cases"')&&html.includes('id="cases-view"'));
- assert.ok(read("app-core.js").includes('cases:["Exam-ready case summaries","Case Book"]'));
+ assert.ok(read("app-core.js").includes('cases:["Search and study cases","Cases"]'));
  assert.doesNotMatch(view,/innerHTML|addEventListener\("hashchange"|\(\?<[!=]/,"no innerHTML, no own hashchange, no look-behind regex");
  assert.match(view,/rel="noopener noreferrer"/);
 });

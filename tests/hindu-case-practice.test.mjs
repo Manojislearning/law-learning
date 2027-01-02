@@ -68,7 +68,6 @@ test('New Hindu reading remains in shared router, offline cache and in-memory se
  for(const asset of ['hindu-case-practice-data.js?v=52','case-practice-core.js?v=54','case-transfer-data.js?v=52','case-transfer-core.js?v=52','case-practice-view.js?v=105','syllabus-flow.js?v=63']){
   assert.ok(html.includes(asset),'HTML missing '+asset);assert.ok(worker.includes(asset),'Worker missing '+asset);
  }
- assert.ok(html.includes('75 IRAC cases'));
  assert.ok(view.includes('hindu:root.LawHinduCaseData'));
  assert.ok(view.includes('bankKey==="hindu"'));
  assert.ok(syllabus.includes('open("hindu")'));

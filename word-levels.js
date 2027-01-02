@@ -1,4 +1,4 @@
-/* Word Levels v106 (v107: now "Legal Words"; levels listed one below the other) — minimal, one word per screen. Levels of 8 words: learn (meaning + tap-to-open
+/* Word Levels v106 (v108: Games opens straight into Legal Words; v107: now "Legal Words"; levels listed one below the other) — minimal, one word per screen. Levels of 8 words: learn (meaning + tap-to-open
    memory aids) → quick 8-question check → stars. Data: word-levels-data.js. Text-only rendering.
    Saves only level stars and seen words (law-learning-word-levels-v1). */
 (function(root){
@@ -30,10 +30,13 @@ app.insertBefore(box,chooser.nextSibling);
 function open(){chooser.hidden=true;box.hidden=false;map();}
 function close(){box.hidden=true;chooser.hidden=false;if(root.speechSynthesis)try{root.speechSynthesis.cancel();}catch(e){}}
 entry.addEventListener("click",open);
+/* v108: Games is Legal Words only. Other chooser entries are hidden, and the Games card opens the level list. */
+chooser.classList.add("wl-only");
+doc.addEventListener("click",function(e){if(e.target.closest('[data-open="words"]'))setTimeout(open,0);},true);
 doc.addEventListener("click",function(e){
  if(!e.target.closest("#back-home")||location.hash!=="#words"||box.hidden)return;
- e.preventDefault();e.stopImmediatePropagation();
- if(view.mode==="map")close();else map();
+ if(view.mode==="map"){close();return;} /* let the router go home */
+ e.preventDefault();e.stopImmediatePropagation();map();
 },true);
 if(root.LawAppCore&&root.LawAppCore.router)root.LawAppCore.router.subscribe(function(r){if(r!=="words")close();});
 
@@ -153,7 +156,7 @@ function deep(){if(location.hash!=="#wordlevels"&&location.hash!=="#legalwords")
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",deep);else deep();
 
 var css=doc.createElement("style");
-css.textContent=".wl-entry{position:relative}.wl-entry small{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#5b6472);margin-left:8px}"+
+css.textContent="#w-chooser.wl-only>*:not(.wl-entry){display:none!important}.wl-entry{position:relative}.wl-entry small{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#5b6472);margin-left:8px}"+
 ".wl{max-width:560px;margin:0 auto}.wl-title{margin:12px 0 2px;font-size:1.5rem}.wl-sub{color:var(--muted,#5b6472);margin:4px 0 12px;font-size:.92rem}"+
 ".wl-list{display:flex;flex-direction:column;gap:9px}.wl-group{font-size:.78rem;font-weight:850;text-transform:uppercase;letter-spacing:.07em;color:var(--muted,#5b6472);margin:14px 2px 2px}.wl-tile{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;border:1px solid var(--line,#e2ddd2);border-radius:16px;background:#fff;min-height:68px;font:inherit;color:inherit;cursor:pointer;width:100%}.wl-tile-mid{display:flex;flex-direction:column;flex:1;min-width:0}.wl-tile.is-done{border-color:#c9b77e;background:#fffaf0}.wl-tile-e{font-size:1.6rem;flex:0 0 auto}.wl-tile-n{font-size:.72rem;font-weight:800;color:var(--muted,#5b6472);text-transform:uppercase;letter-spacing:.05em}.wl-tile-t{font-size:1rem;line-height:1.25}.wl-tile-s{font-size:.9rem;color:#8a6d1f;flex:0 0 auto}"+
 ".wl-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.wl-count{font-size:.82rem;font-weight:750;color:var(--muted,#5b6472);text-align:right}.wl-bar{height:6px;border-radius:9px;background:#e9e4d8;margin:10px 0 14px;overflow:hidden}.wl-bar span{display:block;height:100%;background:#1b2a47;border-radius:9px;transition:width .25s}"+

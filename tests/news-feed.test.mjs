@@ -6,7 +6,7 @@ import vm from "node:vm";
 const file=(name)=>readFileSync(new URL("../"+name,import.meta.url),"utf8");
 test("news route, accessible feed and refresh assets are connected",()=>{
   const html=file("index.html"),core=file("app-core.js"),sw=file("sw.js");
-  assert.match(html,/data-open="news"/);
+  assert.doesNotMatch(html,/data-open="news"/); /* v108: Law News left the home menu */
   assert.match(html,/id="news-view"/);
   assert.match(html,/id="news-root"/);
   assert.match(html,/news-feed\.js\?v=57/);

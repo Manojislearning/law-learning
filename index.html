@@ -54,34 +54,13 @@
           <h2>Start learning</h2>
         </div>
 
-        <button type="button" class="home-card home-contract-lesson home-law-check" data-open="law-updates">
-          <span class="home-contract-body">
-            <strong>Law Updates</strong>
-          </span>
-          <span class="home-arrow">→</span>
-        </button>
-
-        <button type="button" class="home-card home-practice-card home-news-card" data-open="news">
-          <span class="home-practice-copy"><strong>Law News</strong></span>
-          <span class="home-arrow">→</span>
-        </button>
-
-        <button type="button" class="home-card home-practice-card" data-open="practice">
-          <span class="home-practice-copy"><strong>Case Practice</strong><span id="home-case-count" class="menu-sr-only">75 IRAC cases</span></span>
-          <span class="home-arrow">→</span>
-        </button>
-
-        <button type="button" class="home-card home-review-card" data-open="review">
-          <strong>Review</strong>
-          <p id="review-dashboard-count" class="menu-sr-only">Loading your review schedule…</p>
-          <span class="home-arrow">→</span>
-        </button>
-
-        <div class="home-grid">
-          <button class="home-card" data-open="words" type="button"><strong>Games</strong><span class="home-arrow" aria-hidden="true">→</span></button>
-          <button class="home-card student-home-card" data-open="student" type="button"><strong>Student</strong><span class="home-arrow" aria-hidden="true">→</span></button>
-        </div>
-        <p style="font-size:12px;color:#667180;text-align:center;margin:18px 0 6px;">Build 81 · <a href="./refresh.html?build=81" style="color:#345a87;text-decoration:underline;">Refresh app</a></p>
+        <nav class="home-main" aria-label="Main menu">
+          <button class="home-card home-main-card" data-open="learn" type="button"><strong>Learn</strong><span class="home-arrow" aria-hidden="true">→</span></button>
+          <button class="home-card home-main-card" data-open="cases" type="button"><strong>Cases</strong><span class="home-arrow" aria-hidden="true">→</span></button>
+          <button class="home-card home-main-card" data-open="lawnotes" type="button"><strong>Notes</strong><span class="home-arrow" aria-hidden="true">→</span></button>
+          <button class="home-card home-main-card" data-open="words" type="button"><strong>Games</strong><span class="home-arrow" aria-hidden="true">→</span></button>
+        </nav>
+        <p style="font-size:12px;color:#667180;text-align:center;margin:18px 0 6px;">Build 108 · <a href="./refresh.html?build=108" style="color:#345a87;text-decoration:underline;">Refresh app</a></p>
       </section>
       <section id="student-view" class="main-view" aria-label="Student study resources">
         <div class="student-hub">
@@ -112,7 +91,9 @@
         </div>
       </section>
 
-      <section id="lawnotes-view" class="main-view" aria-label="Law Notes"></section>
+      <section id="learn-view" class="main-view" aria-label="Learn"></section>
+
+      <section id="lawnotes-view" class="main-view" aria-label="Torts Notes"></section>
 
       <section id="timelines-view" class="main-view" aria-label="Timelines"></section>
 
@@ -442,14 +423,14 @@
   <script src="./exam-words-2.js"></script>
   <script src="./exam-words-3.js"></script>
   <script src="./exam-words-4.js"></script>
-  <script src="./app-core.js?v=91"></script>
+  <script src="./app-core.js?v=108"></script>
   <script src="./advanced-english-words.js?v=58"></script>
   <script src="./app.js?v=58"></script>
   <script src="./points-core.js?v=65"></script>
   <script src="./legacy-study-ui.js?v=35"></script>
   <script src="./word-experience.js?v=62"></script>
   <script src="./word-levels-data.js?v=107"></script>
-  <script src="./word-levels.js?v=107"></script>
+  <script src="./word-levels.js?v=108"></script>
   <script src="./content-ledger.js?v=46"></script>
   <script src="./contract-unit1-data.js?v=36"></script>
   <script src="./contract-unit2-data.js?v=37"></script>
@@ -499,7 +480,8 @@
   <script src="./contract-path-data.js?v=101"></script>
   <script src="./family-path-data.js?v=101"></script>
   <script src="./law-path-game.js?v=101"></script>
-  <script src="./law-notes-view.js?v=77"></script>
+  <script src="./learn-view.js?v=108"></script>
+  <script src="./torts-notes-view.js?v=108"></script>
   <script src="./timelines-data.js?v=80"></script>
   <script src="./timelines-view.js?v=80"></script>
   <script src="./calendar-data.js?v=88"></script>

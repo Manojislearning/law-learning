@@ -77,7 +77,7 @@ test('App exposes practice route without introducing separate hash navigation or
   assert.ok(sw.includes(name+'?v='+version),'Offline cache missing '+name);
  }
  assert.ok(html.includes('id="practice-view"'));
- assert.ok(html.includes('data-open="practice"'));
+ assert.ok(!html.includes('data-open="practice"'),'v108: Case Practice left the home menu');
  assert.ok(router.includes('practice:["Contract–I · Exam Practice"'));
  const source=file('case-practice-view.js');
  assert.ok(source.includes('root.LawAppCore.router.subscribe'));

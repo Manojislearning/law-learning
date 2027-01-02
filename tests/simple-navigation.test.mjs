@@ -5,15 +5,15 @@ const read=file=>readFileSync(new URL("../"+file,import.meta.url),"utf8");
 const html=read("index.html"),word=read("word-experience.js"),css=read("menu-simple.css"),core=read("app-core.js");
 test("Home presents concise navigation labels without explanatory subheadlines",()=>{
  const home=html.split('<section id="home-view"')[1].split('<section id="student-view"')[0];
- const grid=home.split('<div class="home-grid">')[1].split("</div>")[0];
+ const grid=home.split('<nav class="home-main"')[1].split("</nav>")[0];
  const labels=[...grid.matchAll(/<strong>([^<]+)<\/strong>/g)].map(v=>v[1]);
- assert.deepEqual(labels,["Games","Student"]);
+ assert.deepEqual(labels,["Learn","Cases","Notes","Games"],"v108: four main menu items");
  assert.ok(!/<p>|<small>|home-index/.test(grid),"Home navigation must not show secondary subtitles");
  assert.equal((home.match(/data-open="words"/g)||[]).length,1);
  for(const forbidden of ["Two levels:","KSLU · 3-Year LL.B</p>","rounded Markdown cards","Understand how your Semester"])
   assert.ok(!home.includes(forbidden),"Unwanted Home subheading: "+forbidden);
- for(const label of ["Law Updates","Law News","Case Practice","Review"])
-  assert.ok(home.includes(">"+label+"<"),"Home navigation item missing: "+label);
+ for(const label of ["Law Updates","Law News","Case Practice","Review","Student"])
+  assert.ok(!home.includes(">"+label+"<"),"v108: removed from Home: "+label);
 });
 test("Student menu groups fourteen destinations without descriptions",()=>{
  const hub=html.split('<section id="student-view"')[1].split('<section id="lawnotes-view"')[0];

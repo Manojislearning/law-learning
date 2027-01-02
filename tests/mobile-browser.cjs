@@ -420,9 +420,9 @@ async function run(){
     const context=await browser.newContext({viewport:{width,height:760},deviceScaleFactor:2,isMobile:true,hasTouch:true,reducedMotion:"reduce"});
     const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
     await page.goto(address.replace("v=43#practice","v=60#home"),{waitUntil:"load"});
-    assert.equal(await page.locator('#home-view [data-open="student"]').count(),1);
+    assert.equal(await page.locator('#home-view [data-open="student"]').count(),0,"v108: Student left Home (page still opens from #student)");
     assert.equal(await page.locator('#home-view [data-open="syllabus"],#home-view [data-open="subjects"],#home-view [data-open="papers"],#home-view a[href="./reader/?map=1"]').count(),0);
-    await page.locator('#home-view [data-open="student"]').tap();
+    await page.evaluate(()=>{location.hash="#student";});
     await page.waitForURL(/#student$/);
     const student=page.locator("#student-view");
     await student.waitFor({state:"visible"});

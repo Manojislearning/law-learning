@@ -33,9 +33,9 @@ test("Basic levels come first",()=>{
 
 test("Word Levels load after the Words screen and are cached offline",()=>{
  const html=fs.readFileSync("index.html","utf8"),sw=fs.readFileSync("sw.js","utf8");
- const a=html.indexOf("word-experience.js?v=62"),b=html.indexOf("word-levels-data.js?v=107"),c=html.indexOf("word-levels.js?v=107");
+ const a=html.indexOf("word-experience.js?v=62"),b=html.indexOf("word-levels-data.js?v=107"),c=html.indexOf("word-levels.js?v=108");
  assert.ok(a>0&&b>a&&c>b);
- assert.ok(sw.includes("./word-levels-data.js?v=107")&&sw.includes("./word-levels.js?v=107"));
+ assert.ok(sw.includes("./word-levels-data.js?v=107")&&sw.includes("./word-levels.js?v=108"));
  const js=fs.readFileSync("word-levels.js","utf8");
  assert.ok(!/innerHTML/.test(js),"text-only rendering");
 });

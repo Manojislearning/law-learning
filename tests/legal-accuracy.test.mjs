@@ -80,7 +80,7 @@ test('New primary-source experience is one route and precached, without new loca
   var version=name==="legal-accuracy-view.js"?63:46;assert.ok(html.includes(name+'?v='+version));assert.ok(sw.includes(name+'?v='+version));
  }
  assert.ok(app.includes('"law-updates":'));
- assert.ok(html.includes('data-open="law-updates"'));
+ assert.ok(!html.includes('data-open="law-updates"'),'v108: Law Updates left the home menu');
  assert.ok(syllabus.includes('LawAccuracyUI.open'));
  assert.ok(view.includes('LawAppCore.router.subscribe'));
  assert.ok(!view.includes('localStorage.'));
