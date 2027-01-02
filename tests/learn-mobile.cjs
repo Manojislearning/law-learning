@@ -57,6 +57,19 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    await page.locator('#learn-view [data-subject="contract"]').tap();
    await page.locator('#learn-view [data-extra="exam"]').tap();
    assert.ok(await page.locator("#learn-view .lv-card[data-topic]").count()>=5,"repeated topics listed");
+   /* v112: Constitution topics link concepts and cases. */
+   await page.locator("#back-home").tap();await page.locator("#back-home").tap();
+   await page.locator('#learn-view [data-subject="constitution"]').tap();
+   await page.locator('#learn-view [data-extra="exam"]').tap();
+   assert.ok(await page.locator("#learn-view .lv-chip-concept").count()>=40);
+   await page.locator("#learn-view .lv-chip-concept").first().tap();
+   await page.waitForSelector(".ls[role=dialog]");await page.evaluate(()=>window.LessonScroll.close());
+   const bookChip=page.locator('#learn-view .lv-chip-case:not(.is-ext)').filter({hasText:"⚖️"}).first();
+   await bookChip.tap();await page.waitForSelector(".cb-sheet, .cb-title",{state:"visible"});
+   await page.keyboard.press("Escape").catch(()=>{});
+   await page.locator("#back-home").tap();await page.waitForSelector("#learn-view .lv-level");
+   await page.locator("#back-home").tap();await page.waitForSelector('#learn-view [data-subject="contract"]');
+   await page.locator('#learn-view [data-subject="contract"]').tap();await page.locator('#learn-view [data-extra="exam"]').tap();
    await page.locator("#learn-view .lv-card-go").first().tap();
    await page.waitForSelector("#learn-view .lv-steps");
    await page.locator("#back-home").tap();await page.waitForSelector("#learn-view .lv-level");

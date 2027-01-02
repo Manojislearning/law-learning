@@ -27,3 +27,17 @@ test("Learn lists repeated exam questions and timelines after the units",()=>{
  assert.ok(src.includes("KSLU_PAPER_ANALYSIS")&&src.includes("LAW_TIMELINES"));
  assert.ok(src.includes('paper:"hindu"')&&src.includes('tl:"criminal"'));
 });
+test("Every Constitution repeated topic links concepts to real scrolls and cases to real pages",()=>{
+ const ctx={window:{}};ctx.window.window=ctx.window;vm.createContext(ctx);
+ for(const f of ["kslu-paper-analysis.js","cases-data.js","cases-data-2.js","exam-topic-links.js",...fs.readdirSync(".").filter(f=>/^(case|lesson)-scroll-[a-z0-9-]+\.js$/.test(f))])vm.runInContext(read(f),ctx);
+ const w=ctx.window,L=w.LAW_EXAM_LINKS,book=new Set([...w.LAW_CASES_A,...w.LAW_CASES_B].map(c=>c.id));
+ const topics=w.KSLU_PAPER_ANALYSIS.topics.filter(t=>t.subject==="constitution"&&t.count>=2);
+ assert.ok(topics.length>=15);
+ for(const t of topics){
+  const x=L[t.id];assert.ok(x,"links for "+t.id);
+  assert.ok(x.concepts.length>=2&&x.cases.length>=2,t.id);
+  for(const [name,id] of x.concepts)assert.ok(w.LESSON_SCROLLS[id],name+" → "+id);
+  for(const [name,ref] of x.cases){assert.match(name,/ v |^In re /,name);if(ref)assert.ok(book.has(ref)||w.LESSON_SCROLLS[ref],name+" → "+ref);}
+ }
+ for(const id of Object.keys(L))assert.ok(w.KSLU_PAPER_ANALYSIS.topics.some(t=>t.id===id),"unknown topic "+id);
+});

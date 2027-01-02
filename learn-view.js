@@ -1,4 +1,4 @@
-/* Learn v108 (v111: each subject also lists repeated exam questions and timelines after its units) — one page for the KSLU Semester I syllabus.
+/* Learn v108 (v112: concepts and cases linked under each repeated topic; v111: each subject also lists repeated exam questions and timelines after its units) — one page for the KSLU Semester I syllabus.
    Subjects → units as levels (one below the other) → each level plays that unit's scrolls in order,
    then a short 5-question quiz. 3 or more right clears the level (v109: all units open).
    Uses LESSON_SCROLLS (via window.LessonScroll) and the quiz questions in the path data files.
@@ -120,16 +120,40 @@ function timelines(s){var T=root.LAW_TIMELINES;if(!T||!Array.isArray(T.list))ret
  return T.list.filter(function(x){return x.subject===id;}).sort(function(a,b){return (a.sem||1)-(b.sem||1);});}
 function month(x){var m=String(x).split("-"),names=["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return (names[+m[1]]||"")+" "+m[0];}
 
+/* v112: concepts (open the lesson scroll) and cases (Case Book, case story, or an Indian Kanoon search). */
+function openCaseRef(name,ref){
+ var book=root.LawCaseBook,ls=LS();
+ if(ref&&book&&book.cases&&book.cases.some(function(c){return c.id===ref;})){book.open(ref);return;}
+ if(ref&&ls&&ls.has&&ls.has(ref)){ls.open(ref,{doneLabel:"Back to the questions"});return;}
+ root.open("https://indiankanoon.org/search/?formInput="+encodeURIComponent(name.replace(/\s*\(\d{4}\)\s*$/,"")),"_blank","noopener,noreferrer");
+}
+function links(card,id){
+ var L=root.LAW_EXAM_LINKS&&root.LAW_EXAM_LINKS[id];if(!L)return;var ls=LS();
+ if(L.concepts&&L.concepts.length){
+  el("p","Concepts to name","lv-link-h",card);var row=el("div",undefined,"lv-chips",card);
+  L.concepts.forEach(function(x){var b=btn("💡 "+x[0],"lv-chip lv-chip-concept",row,function(){if(ls&&ls.has&&ls.has(x[1]))ls.open(x[1],{doneLabel:"Back to the questions"});});b.setAttribute("data-scroll",x[1]);});
+ }
+ if(L.cases&&L.cases.length){
+  el("p","Cases to use","lv-link-h",card);var row2=el("div",undefined,"lv-chips",card);
+  L.cases.forEach(function(x){
+   var book=root.LawCaseBook,inBook=x[1]&&book&&book.cases&&book.cases.some(function(c){return c.id===x[1];}),story=x[1]&&ls&&ls.has&&ls.has(x[1]);
+   var b=btn((inBook?"⚖️ ":story?"▶ ":"↗ ")+x[0],"lv-chip lv-chip-case"+(inBook||story?"":" is-ext"),row2,function(){openCaseRef(x[0],x[1]);});
+   b.setAttribute("data-case-ref",x[1]||"");if(!inBook&&!story)b.setAttribute("aria-label",x[0]+" — opens Indian Kanoon search");
+  });
+ }
+}
 function exam(s){
  state.screen="exam";state.s=s;var w=clear(),A=paperData();
  el("p",s.name,"lv-kicker",w);el("h2","Repeated exam questions","lv-title",w);
  el("p","Topics asked most often in past KSLU papers"+(A&&A.range?" ("+A.range+")":"")+". This shows the past, not a guarantee for your paper.","lv-sub",w);
+ if(root.LAW_EXAM_LINKS&&examTopics(s).some(function(t){return root.LAW_EXAM_LINKS[t.id];}))el("p","💡 opens the lesson · ⚖️ case summary · ▶ case story · ↗ Indian Kanoon","lv-sub",w);
  var list=el("div",undefined,"lv-list",w);
  examTopics(s).forEach(function(t){
   var c=el("article",undefined,"lv-card",list);c.setAttribute("data-topic",t.id);
   el("small",(ROMAN[t.unit]||"")+" · asked in "+t.count+" of "+t.of+" papers","lv-card-k",c);
   el("strong",t.topic,"lv-card-t",c);
   if(t.sessions&&t.sessions.length)el("p",t.sessions.map(month).join(" · "),"lv-card-s",c);
+  links(c,t.id);
   if(t.unit>=1&&t.unit<=s.units.length)btn("Study "+ROMAN[t.unit]+" →","lv-card-go",c,function(){level(s,t.unit-1);});
  });
  var pr=examProblems(s);
@@ -258,7 +282,8 @@ root.LawLearn={subjects:SUBJECTS,open:function(subjectId,unit){
 subjects();
 
 var css=doc.createElement("style");
-css.textContent=".lv-group{margin:22px 2px 8px;font-size:.8rem;font-weight:850;text-transform:uppercase;letter-spacing:.07em;color:var(--muted,#5b6472)}.lv-card{background:#fff;border:1px solid var(--line,#e2ddd2);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}.lv-card-k{font-size:.78rem;font-weight:800;color:#8a6a10}.lv-card-t{font-size:1rem;line-height:1.4}.lv-card-s{margin:0;font-size:.82rem;color:var(--muted,#5b6472)}.lv-card-a{margin:0;font-size:.93rem;line-height:1.5}.lv-card-go{align-self:flex-start;margin-top:4px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e2ddd2);background:#faf8f3;font:inherit;font-weight:800;font-size:.88rem;color:inherit;cursor:pointer}"+
+css.textContent=".lv-link-h{margin:8px 0 0;font-size:.74rem;font-weight:850;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#5b6472)}.lv-chips{display:flex;flex-wrap:wrap;gap:7px}.lv-chip{text-align:left;min-height:40px;padding:8px 12px;border-radius:12px;font:inherit;font-size:.88rem;line-height:1.3;cursor:pointer;color:inherit}.lv-chip-concept{background:#eef5ff;border:1px solid #c5dbf5}.lv-chip-case{background:#fff7e6;border:1px solid #ecd6a4;font-weight:650}.lv-chip-case.is-ext{background:#fff;border-style:dashed}"+
+".lv-group{margin:22px 2px 8px;font-size:.8rem;font-weight:850;text-transform:uppercase;letter-spacing:.07em;color:var(--muted,#5b6472)}.lv-card{background:#fff;border:1px solid var(--line,#e2ddd2);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}.lv-card-k{font-size:.78rem;font-weight:800;color:#8a6a10}.lv-card-t{font-size:1rem;line-height:1.4}.lv-card-s{margin:0;font-size:.82rem;color:var(--muted,#5b6472)}.lv-card-a{margin:0;font-size:.93rem;line-height:1.5}.lv-card-go{align-self:flex-start;margin-top:4px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e2ddd2);background:#faf8f3;font:inherit;font-weight:800;font-size:.88rem;color:inherit;cursor:pointer}"+
 ".lv-tl{list-style:none;padding:0;margin:14px 0;border-left:3px solid #e2ddd2;margin-left:8px}.lv-tl-item{position:relative;padding:0 0 18px 20px}.lv-tl-item:before{content:\"\";position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:#1b2a47;border:3px solid #fff}.lv-tl-when{display:inline-block;font-size:.8rem;font-weight:850;background:#1b2a47;color:#fff;border-radius:8px;padding:2px 8px;margin-bottom:6px}.lv-tl-body strong{display:block;font-size:1rem;line-height:1.35}.lv-tl-body p{margin:4px 0 0;line-height:1.5;font-size:.95rem}.lv-tl-why{color:var(--muted,#5b6472);font-style:italic}"+
 ".home-main{display:flex;flex-direction:column;gap:10px}.home-main .home-main-card{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:16px 20px}.home-main .home-main-card .home-arrow{position:static}.lv{max-width:560px;margin:0 auto;padding-bottom:24px}.lv-title{margin:8px 0 2px;font-size:1.45rem;line-height:1.25}.lv-sub{color:var(--muted,#5b6472);margin:4px 0 14px;font-size:.93rem}.lv-kicker{margin:6px 0 0;font-size:.78rem;font-weight:850;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#5b6472)}"+
 ".lv-list{display:flex;flex-direction:column;gap:10px}.lv-tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line,#e2ddd2);border-radius:16px;background:#fff;font:inherit;color:inherit;cursor:pointer;min-height:64px}"+
