@@ -41,3 +41,13 @@ test("Every Constitution repeated topic links concepts to real scrolls and cases
  }
  for(const id of Object.keys(L))assert.ok(w.KSLU_PAPER_ANALYSIS.topics.some(t=>t.id===id),"unknown topic "+id);
 });
+test("Practice question has an image, a key with reasons for every item, and is cached offline",()=>{
+ const ctx={window:{}};vm.runInNewContext(read("exam-topic-links.js"),ctx);
+ const P=ctx.window.LAW_EXAM_PRACTICE,L=ctx.window.LAW_EXAM_LINKS;
+ for(const [id,p] of Object.entries(P)){
+  assert.ok(fs.existsSync(p.img.replace("./","")),p.img);
+  assert.ok(read("sw.js").includes(p.img),"image cached offline");
+  for(const [name] of [...L[id].concepts,...L[id].cases])assert.ok(p.why[name],"why for "+name);
+  assert.match(p.url,/^https:\/\//);
+ }
+});

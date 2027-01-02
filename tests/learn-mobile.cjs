@@ -62,6 +62,21 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
    await page.locator('#learn-view [data-subject="constitution"]').tap();
    await page.locator('#learn-view [data-extra="exam"]').tap();
    assert.ok(await page.locator("#learn-view .lv-chip-concept").count()>=40);
+   /* v113: practise the real Article 12 question: image, search + add, check, corrections. */
+   await page.locator('#learn-view [data-practise="constitution-u2-3"]').tap();
+   await page.waitForSelector("#learn-view .lv-qimg img");
+   assert.ok(await page.locator("#learn-view .lv-qimg img").evaluate(i=>i.complete&&i.naturalWidth>500),"question image loads");
+   assert.equal(await page.locator("#learn-view .lv-check").isDisabled(),true);
+   const search=page.locator("#learn-view .lv-search input");
+   for(const q of ["instrumentality","ajay","eclipse"]){await search.fill(q);await page.locator("#learn-view .lv-result").first().tap();}
+   await page.locator("#learn-view .lv-check").tap();
+   await page.waitForSelector("#learn-view .lv-score");
+   assert.match(await page.locator("#learn-view .lv-score").innerText(),/2 of 8 right/);
+   assert.match(await page.locator("#learn-view .lv-res-sec.is-wrong").innerText(),/Doctrine of eclipse[\s\S]*Article 13/);
+   assert.ok(await page.locator("#learn-view .lv-res-sec.is-missed .lv-res-item").count()===6);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   if(width===390){await page.locator("#learn-view .lv-qimg").scrollIntoViewIfNeeded();await page.screenshot({path:"/tmp/pr1.png"});await page.locator("#learn-view .lv-score").scrollIntoViewIfNeeded();await page.screenshot({path:"/tmp/pr2.png"});}
+   await page.locator("#back-home").tap();await page.waitForSelector('#learn-view [data-extra="exam"], #learn-view .lv-card[data-topic]');
    await page.locator("#learn-view .lv-chip-concept").first().tap();
    await page.waitForSelector(".ls[role=dialog]");await page.evaluate(()=>window.LessonScroll.close());
    const bookChip=page.locator('#learn-view .lv-chip-case:not(.is-ext)').filter({hasText:"⚖️"}).first();

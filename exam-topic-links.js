@@ -49,3 +49,27 @@ root.LAW_EXAM_LINKS={
  cases:[["Bijoe Emmanuel v State of Kerala (1986)","bijoe"],["AIIMS Students' Union v AIIMS (2002)",""],["Shyam Narayan Chouksey v Union of India (2018)",""]]}
 };
 })(window);
+/* v113: practise one real question — the scanned question, then search and add concepts and cases, then check.
+   The answer key is LAW_EXAM_LINKS for the topic; "why" explains each key item. */
+(function(root){
+"use strict";
+root.LAW_EXAM_PRACTICE={
+"constitution-u2-3":{
+ img:"./papers/constitution-2026-01-q3.jpg",
+ text:"Q. No. 3. Define the 'State'. Explain it with the help of decided cases. (Marks: 16)",
+ paper:"KSLU · Constitutional Law–I · January 2026 · 100-mark paper",
+ url:"https://github.com/bluecode3/kslucorner-papers/releases/download/llb-sem-1/llb__sem-1__constitutional-law-i__2026-01-100m-8183c749.pdf",
+ source:"Scan: kslucorner.in archive",
+ why:{
+  "'Other authorities' under Article 12":"Article 12 lists the Government, Parliament, State Legislatures and local authorities, then adds 'other authorities'. Most of the answer is about what these words cover.",
+  "Instrumentality or agency of the State":"A body counts as 'State' when it works as an arm of the Government, even if it is a company or a society.",
+  "Deep and pervasive control test":"Today's test: is the body financially, functionally and administratively controlled by the Government?",
+  "Rajasthan State Electricity Board v Mohan Lal (1967)":"A body created by a statute, with power to make binding rules, is an 'other authority'. It need not do government-like work.",
+  "R.D. Shetty v International Airport Authority (1979)":"Gave the signs of an instrumentality: Government share capital, funding, control, monopoly and public functions.",
+  "Ajay Hasia v Khalid Mujib Sehravardi (1981)":"A college run by a registered society was 'State'. How the body was formed does not matter; Government control does.",
+  "Pradeep Kumar Biswas v Indian Institute of Chemical Biology (2002)":"Seven judges held CSIR is 'State' and set the deep and pervasive control test.",
+  "Zee Telefilms v Union of India (2005)":"BCCI is not 'State' under Article 12, because the Government does not control it. Good for the limits of the rule."
+ }
+}
+};
+})(window);
